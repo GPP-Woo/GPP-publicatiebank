@@ -2316,10 +2316,12 @@ components:
       enum:
       - zienswijze
       - bezwaar
+      - ander
       type: string
       description: |-
         * `zienswijze` - Zienswijze
         * `bezwaar` - Bezwaar
+        * `ander` - Anders / Geen
     BlankEnum:
       enum:
       - ''
@@ -3170,6 +3172,7 @@ components:
 
             * `zienswijze` - Zienswijze
             * `bezwaar` - Bezwaar
+            * `ander` - Anders / Geen
         urlReactieformulier:
           type: string
           format: uri
@@ -3227,6 +3230,7 @@ components:
 
             * `zienswijze` - Zienswijze
             * `bezwaar` - Bezwaar
+            * `ander` - Anders / Geen
         urlReactieformulier:
           type: string
           format: uri
@@ -3676,6 +3680,7 @@ components:
 
             * `zienswijze` - Zienswijze
             * `bezwaar` - Bezwaar
+            * `ander` - Anders / Geen
         urlReactieformulier:
           type: string
           format: uri
