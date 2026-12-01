@@ -33,7 +33,6 @@ from woo_publications.metadata.constants import (
 from woo_publications.metadata.tests.factories import (
     InformationCategoryFactory,
     OrganisationFactory,
-    ThemeFactory,
 )
 from woo_publications.publications.constants import (
     LegalProcedureOptions,
@@ -141,7 +140,6 @@ class PublicationApiTestCase(TokenAuthMixin, APITestCase):
             "verkorteTitel": "Lose Yourself",
             "omschrijving": "Borrowed Time.",
             "informatieCategorieen": [str(ic.uuid)],
-            "diWooInformatieCategorieen": None,
             "onderwerpen": [str(published_topic.uuid)],
             "publisher": str(organisation.uuid),
             "verantwoordelijke": str(organisation.uuid),
@@ -268,7 +266,6 @@ class PublicationApiTestCase(TokenAuthMixin, APITestCase):
                 "verkorteTitel": "Lose Yourself",
                 "omschrijving": "Borrowed Time.",
                 "informatieCategorieen": [str(ic.uuid)],
-                "diWooInformatieCategorieen": None,
                 "onderwerpen": [str(published_topic.uuid)],
                 "publisher": str(organisation.uuid),
                 "verantwoordelijke": str(organisation.uuid),
@@ -558,7 +555,7 @@ class DocumentApiTestCase(VCRMixin, TokenAuthMixin, APITestCase):
         )
         endpoint = reverse("reuse:document-download", kwargs={"uuid": document.uuid})
 
-        response = self.client.get(endpoint, headers=AUDIT_HEADERS)
+        response = self.client.get(endpoint)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         assert isinstance(response, StreamingHttpResponse)
@@ -868,7 +865,7 @@ class InformationCategoryTests(TokenAuthMixin, APITestCase):
             kwargs={"uuid": str(information_category.uuid)},
         )
 
-        response = self.client.get(detail_url, headers=AUDIT_HEADERS)
+        response = self.client.get(detail_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         data = response.json()
@@ -883,81 +880,4 @@ class InformationCategoryTests(TokenAuthMixin, APITestCase):
             "order": 0,
             "oorsprong": InformationCategoryOrigins.value_list,
         }
-        self.assertEqual(data, expected_data)
-
-
-class ThemeApiAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITestCase):
-    def test_api_key_result_in_401_with_wrong_credentials(self):
-        theme = ThemeFactory.create()
-        list_url = reverse("reuse:theme-list")
-        detail_url = reverse(
-            "reuse:theme-detail",
-            kwargs={"uuid": str(theme.uuid)},
-        )
-
-        # read
-        self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url, ApiOptions.reuse)
-        self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url, ApiOptions.reuse)
-
-
-class ThemeTests(TokenAuthMixin, APITestCase):
-    def test_list_theme(self):
-        parent_theme = ThemeFactory.create(
-            identifier="https://www.example.com/thema/1",
-            naam="first item",
-        )
-        child_theme = ThemeFactory.create(
-            identifier="https://www.example.com/thema/2",
-            naam="second item",
-            parent=parent_theme,
-        )
-        list_url = reverse("reuse:theme-list")
-
-        response = self.client.get(list_url, headers=AUDIT_HEADERS)
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        data = response.json()
-        self.assertEqual(len(data["results"]), 1)
-
-        expected_second_item_data = {
-            "uuid": str(child_theme.uuid),
-            "identifier": "https://www.example.com/thema/2",
-            "naam": "second item",
-            "subThemes": [],
-        }
-
-        expected_first_item_data = {
-            "uuid": str(parent_theme.uuid),
-            "identifier": "https://www.example.com/thema/1",
-            "naam": "first item",
-            "subThemes": [
-                expected_second_item_data,
-            ],
-        }
-
-        with self.subTest("first item in response with expected_data"):
-            self.assertEqual(data["results"], [expected_first_item_data])
-
-    def test_detail_theme(self):
-        theme = ThemeFactory.create(
-            identifier="https://www.example.com/thema/1",
-            naam="item one",
-        )
-        list_url = reverse(
-            "reuse:theme-detail",
-            kwargs={"uuid": str(theme.uuid)},
-        )
-
-        response = self.client.get(list_url, headers=AUDIT_HEADERS)
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        data = response.json()
-
-        expected_data = {
-            "uuid": str(theme.uuid),
-            "identifier": "https://www.example.com/thema/1",
-            "naam": "item one",
-            "subThemes": [],
-        }
-
         self.assertEqual(data, expected_data)

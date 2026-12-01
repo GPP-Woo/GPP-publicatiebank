@@ -587,7 +587,6 @@ class PublicationReuseSerializer(PublicationSerializer):
             "verkorte_titel",
             "omschrijving",
             "informatie_categorieen",
-            "di_woo_informatie_categorieen",
             "onderwerpen",
             "publisher",
             "verantwoordelijke",
