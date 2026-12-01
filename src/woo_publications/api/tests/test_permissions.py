@@ -134,6 +134,16 @@ class ApiTokenAuthorizationAndPermissionTests(URLPatternsTestCase, APITestCase):
                 response.json()["detail"],
                 "Authentication credentials were not provided.",
             )
+            self.assertEqual(response.data["detail"].code, "not_authenticated")
+
+        with self.subTest("other scheme given"):
+            # bad credentials, not missing ones: never treated as anonymous
+            response = self.client.get(
+                "/whatever", headers={"Authorization": "Bearer junk"}
+            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+            self.assertEqual(response.json()["detail"], "Invalid authorization header.")
+            self.assertEqual(response.data["detail"].code, "authentication_failed")
 
 
 def subsets[T](items: Iterable[T]) -> list[list[T]]:
