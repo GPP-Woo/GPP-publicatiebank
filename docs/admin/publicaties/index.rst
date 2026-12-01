@@ -281,7 +281,7 @@ Op een *inzageprocedure*-registratie zijn de volgende metadata beschikbaar. Op h
 * ``Bekendmakings-URL``. De online locatie waar de bekendmaking gepubliceerd is,
   bijvoorbeeld op officielebekendmakingen.nl.
 * ``Omschrijving``. De toelichting bij de bekendmaking.
-* ``Beschikbaar rechtsmiddel``. Het rechtsmiddel ("zienswijze" of "bezwaar") waarmee
+* ``Beschikbaar rechtsmiddel``. Het rechtsmiddel ("zienswijze" of "bezwaar", "ander") waarmee
   burgers op het (voorgenomen) besluit kunnen reageren.
 * ``Reactieformulier-URL``. De URL van het webformulier waarmee het rechtsmiddel
   ingediend kan worden. Laat je dit veld leeg, dan wordt bij het opslaan de
