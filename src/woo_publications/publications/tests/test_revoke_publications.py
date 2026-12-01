@@ -26,7 +26,7 @@ class TestRevokePublications(TestCase):
             publicatie=should_revoke,
             automatisch_intrekken=True,
             datum_begin_inzagetermijn=datetime.date(2025, 1, 1),
-            datum_einde_inzagetermijn=datetime.date(2026, 9, 1),
+            datum_einde_inzagetermijn=datetime.date(2026, 8, 31),
         )
         # should_have_already_been_revoked
         should_have_already_been_revoked = PublicationFactory.create(
@@ -37,6 +37,16 @@ class TestRevokePublications(TestCase):
             automatisch_intrekken=True,
             datum_begin_inzagetermijn=datetime.date(2025, 1, 1),
             datum_einde_inzagetermijn=datetime.date(2026, 1, 1),
+        )
+        # revokes_tomorrow
+        revokes_tomorrow = PublicationFactory.create(
+            publicatiestatus=PublicationStatusOptions.published
+        )
+        InzageProcedureFactory.create(
+            publicatie=revokes_tomorrow,
+            automatisch_intrekken=True,
+            datum_begin_inzagetermijn=datetime.date(2025, 1, 1),
+            datum_einde_inzagetermijn=datetime.date(2026, 9, 1),
         )
         # does_not_automatically_revoke
         does_not_automatically_revoke = PublicationFactory.create(
@@ -92,6 +102,7 @@ class TestRevokePublications(TestCase):
 
         should_revoke.refresh_from_db()
         should_have_already_been_revoked.refresh_from_db()
+        revokes_tomorrow.refresh_from_db()
         does_not_automatically_revoke.refresh_from_db()
         date_does_not_match_today.refresh_from_db()
         concept.refresh_from_db()
@@ -114,6 +125,12 @@ class TestRevokePublications(TestCase):
             should_have_already_been_revoked.ingetrokken_op,
             datetime.datetime(2026, 9, 1, 0, 0, tzinfo=datetime.UTC),
         )
+        # revokes_tomorrow
+        self.assertNotEqual(
+            revokes_tomorrow.publicatiestatus,
+            PublicationStatusOptions.revoked,
+        )
+        self.assertEqual(revokes_tomorrow.ingetrokken_op, None)
         # does_not_automatically_revoke
         self.assertNotEqual(
             does_not_automatically_revoke.publicatiestatus,
@@ -221,3 +238,41 @@ class TestRevokePublications(TestCase):
         }
 
         self.assertEqual(timeline_object_2.extra_data, expected_data)
+
+    # Beat fires at 00:01 Europe/Amsterdam (Celery takes over TIME_ZONE); at that
+    # moment the UTC date is still the previous day.
+    @freeze_time("2026-08-31T22:01:00Z")  # 2026-09-01 00:01 CEST
+    def test_end_date_yesterday_is_revoked_at_beat_time(self):
+        publication = PublicationFactory.create(
+            publicatiestatus=PublicationStatusOptions.published
+        )
+        InzageProcedureFactory.create(
+            publicatie=publication,
+            automatisch_intrekken=True,
+            datum_begin_inzagetermijn=datetime.date(2025, 1, 1),
+            datum_einde_inzagetermijn=datetime.date(2026, 8, 31),
+        )
+
+        revoke_inzage_procedure_publications()
+
+        publication.refresh_from_db()
+        self.assertEqual(publication.publicatiestatus, PublicationStatusOptions.revoked)
+
+    @freeze_time("2026-08-31T22:01:00Z")  # 2026-09-01 00:01 CEST
+    def test_end_date_today_is_not_revoked_at_beat_time(self):
+        publication = PublicationFactory.create(
+            publicatiestatus=PublicationStatusOptions.published
+        )
+        InzageProcedureFactory.create(
+            publicatie=publication,
+            automatisch_intrekken=True,
+            datum_begin_inzagetermijn=datetime.date(2025, 1, 1),
+            datum_einde_inzagetermijn=datetime.date(2026, 9, 1),
+        )
+
+        revoke_inzage_procedure_publications()
+
+        publication.refresh_from_db()
+        self.assertEqual(
+            publication.publicatiestatus, PublicationStatusOptions.published
+        )
