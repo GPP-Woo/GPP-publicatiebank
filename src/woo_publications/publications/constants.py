@@ -16,6 +16,7 @@ class DocumentDeliveryMethods(models.TextChoices):
 class LegalProcedureOptions(models.TextChoices):
     perspective = "zienswijze", _("Perspective")
     objection = "bezwaar", _("Objection")
+    other = "ander", _("Other / Nothing")
 
 
 LEGACY_MS_OFFICE_MIMETYPES = [
