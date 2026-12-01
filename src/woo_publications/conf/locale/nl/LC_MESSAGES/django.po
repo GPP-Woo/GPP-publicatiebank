@@ -1863,6 +1863,10 @@ msgstr "Zienswijze"
 msgid "Objection"
 msgstr "Bezwaar"
 
+#: woo_publications/publications/constants.py:19
+msgid "Other / Nothing"
+msgstr "Anders / Geen"
+
 #: woo_publications/publications/forms.py:31
 msgid "Owner"
 msgstr "Eigenaar"
