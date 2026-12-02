@@ -62,6 +62,12 @@ class DocumentViewSet(
     lookup_field = "uuid"
     lookup_value_converter = "uuid"
 
+    def get_queryset(self):
+        if self.action == "download":
+            return Document.objects.filter(upload_complete=True)
+
+        return super().get_queryset()
+
 
 @extend_schema(tags=["Publicaties"])
 @extend_schema_view(

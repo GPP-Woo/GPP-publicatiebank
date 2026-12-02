@@ -2096,6 +2096,46 @@ class DocumentDownloadTests(VCRMixin, TokenAuthMixin, APITestCase):
         content = b"".join(response.streaming_content)
         self.assertEqual(content, b"aAaAa")
 
+        with self.subTest("Supplying ETag returns 204"):
+            etag = response.headers["ETag"]
+            response = self.client.get(
+                endpoint, headers=AUDIT_HEADERS | {"If-None-Match": etag}
+            )
+            self.assertEqual(response.status_code, status.HTTP_304_NOT_MODIFIED)
+            self.assertEqual(response.content, b"")
+
+    def test_download_concept_document(self):
+        document = DocumentFactory.create(
+            publicatie__informatie_categorieen=[self.information_category],
+            publicatie__publicatiestatus=PublicationStatusOptions.concept,
+            publicatiestatus=PublicationStatusOptions.concept,
+            bestandsomvang=5,
+        )
+        endpoint = reverse(
+            "application:document-download", kwargs={"uuid": document.uuid}
+        )
+
+        response = self.client.get(endpoint, headers=AUDIT_HEADERS)
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_download_revoked_document(self):
+        document = DocumentFactory.create(
+            publicatie__informatie_categorieen=[self.information_category],
+            publicatie__publicatiestatus=PublicationStatusOptions.published,
+            bestandsomvang=5,
+        )
+        # revoke document
+        document.revoke()
+        document.save()
+        endpoint = reverse(
+            "application:document-download", kwargs={"uuid": document.uuid}
+        )
+
+        response = self.client.get(endpoint, headers=AUDIT_HEADERS)
+
+        self.assertEqual(response.status_code, status.HTTP_410_GONE)
+
     def test_download_stripped_pdf_document(self):
         with get_client(self.service) as client:
             openzaak_document = client.create_document(
