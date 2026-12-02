@@ -348,6 +348,17 @@ SUBPATH = (
 # DJANGO REST FRAMEWORK
 #
 
+THROTTLE_RATES = config(
+    "THROTTLE_RATES",
+    default={"anon": "30/hour", "reuse": "200/hour"},
+    help_text=(
+        "The throttle rates per user type ('anon', and 'reuse') follow the "
+        "documentation at https://www.django-rest-framework.org/api-guide/throttling/#setting-the-throttling-policy"
+        " for the correct shape and lingo."
+    ),
+    group="DRF settings",
+)
+
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_RENDERER_CLASSES": (
@@ -378,7 +389,7 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "woo_publications.api.views.exception_handler",
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
     # Throttling
-    "DEFAULT_THROTTLE_RATES": {"anon": "30/hour", "reuse": "200/hour"},
+    "DEFAULT_THROTTLE_RATES": THROTTLE_RATES,
     "NUM_PROXIES": NUM_PROXIES,
 }
 
