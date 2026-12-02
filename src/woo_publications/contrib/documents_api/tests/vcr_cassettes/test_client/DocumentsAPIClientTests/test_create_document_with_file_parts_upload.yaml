@@ -1,8 +1,8 @@
 interactions:
 - request:
-    body: '{"identificatie": "2332d046-86d5-43d7-8235-1f3837784d5a", "bronorganisatie":
-      "123456782", "informatieobjecttype": "http://host.docker.internal:8000/catalogi/api/v1/informatieobjecttypen/9aeb7501-3f77-4f36-8c8f-d21f47c2d6e8",
-      "creatiedatum": "2025-07-10", "titel": "Sample document", "auteur": "WOO registrations",
+    body: '{"identificatie": "33d85a04-66e9-42ba-a9ec-5b16898e23ed", "bronorganisatie":
+      "123456782", "informatieobjecttype": "http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b",
+      "creatiedatum": "2026-12-02", "titel": "Sample document", "auteur": "WOO registrations",
       "status": "definitief", "formaat": "image/png", "taal": "dut", "bestandsnaam":
       "sample.png", "inhoud": null, "bestandsomvang": 1000, "beschrijving": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "indicatieGebruiksrecht": false}'
@@ -10,48 +10,45 @@ interactions:
       Accept:
       - '*/*'
       Accept-Encoding:
-      - gzip, deflate
-      Authorization:
-      - Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ3b28tcHVibGljYXRpb25zLWRldiIsImlhdCI6MTc1MjE0MTQ4NywiY2xpZW50X2lkIjoid29vLXB1YmxpY2F0aW9ucy1kZXYiLCJ1c2VyX2lkIjoiIiwidXNlcl9yZXByZXNlbnRhdGlvbiI6IiJ9.3TfTqWwD-AWdHQFiyIPkanmuqWNGEJadgRzxpceo0Vs
+      - gzip, deflate, br
       Connection:
       - keep-alive
       Content-Length:
-      - '1499'
+      - '1503'
       Content-Type:
       - application/json
       User-Agent:
-      - python-requests/2.32.4
+      - python-requests/2.33.1
     method: POST
     uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten
   response:
     body:
-      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/3093cc1a-dcd6-4088-a2ab-002a69b63d4a","identificatie":"2332d046-86d5-43d7-8235-1f3837784d5a","bronorganisatie":"123456782","creatiedatum":"2025-07-10","titel":"Sample
-        document","vertrouwelijkheidaanduiding":"openbaar","auteur":"WOO registrations","status":"definitief","formaat":"image/png","taal":"dut","versie":1,"beginRegistratie":"2025-07-10T09:58:07.314651Z","bestandsnaam":"sample.png","inhoud":null,"bestandsomvang":1000,"link":"","beschrijving":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":{"soort":"","datum":null},"integriteit":{"algoritme":"","waarde":"","datum":null},"informatieobjecttype":"http://host.docker.internal:8000/catalogi/api/v1/informatieobjecttypen/9aeb7501-3f77-4f36-8c8f-d21f47c2d6e8","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/41098ab2-f26d-4f33-9881-07a785c03a8e","volgnummer":1,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/935dfd53-a375-4b1d-8793-21d79417bf40","volgnummer":2,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/1d8d9b34-c588-46c6-af03-d6fa3305f5f4","volgnummer":3,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/6dc9dbc0-ba60-4411-8fb3-34a72bc4e336","volgnummer":4,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/01e5ab7f-d7d2-47a6-9f4d-3dfdcf44eb8f","volgnummer":5,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/8faebec8-53b3-4d90-a733-97cccb939cf4","volgnummer":6,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/a18f0889-f37c-4bca-8c2b-a0d01db0eb76","volgnummer":7,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/98470a4d-34e7-4bb9-9535-62bd78721e89","volgnummer":8,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/0134873f-3e6c-48d1-819d-c514767d1d57","volgnummer":9,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/cc2b20c9-f192-4402-9d23-e4ee6486720c","volgnummer":10,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"}],"trefwoorden":[],"lock":"545785eda0534d89af1d85f44fe14171"}'
+      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/fdc49325-386d-4207-aaa8-2eb1be5995c0","identificatie":"33d85a04-66e9-42ba-a9ec-5b16898e23ed","bronorganisatie":"123456782","creatiedatum":"2026-12-02","titel":"Sample
+        document","vertrouwelijkheidaanduiding":"openbaar","auteur":"WOO registrations","status":"definitief","formaat":"image/png","taal":"dut","versie":1,"beginRegistratie":"2026-12-02T12:46:45.812551Z","bestandsnaam":"sample.png","inhoud":null,"bestandsomvang":1000,"link":"","beschrijving":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":null,"integriteit":null,"informatieobjecttype":"http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/e0b0dad8-452e-4cde-9822-a877ae57c3fd","volgnummer":1,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/98474c47-8ad1-4f8a-b50a-c60a83284228","volgnummer":2,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/2cb1a4d4-88f5-49b9-b23d-5ca8d6f0bea2","volgnummer":3,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/c826acfe-4edd-482c-988a-a25d47fb51e6","volgnummer":4,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/f6d04aa0-1ebf-46ae-81f6-4d0bf57fa884","volgnummer":5,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/4cfbb087-c5e6-474d-b42f-213d6bb46f18","volgnummer":6,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/d7c94654-e836-47c5-815b-aac0908b3a87","volgnummer":7,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/2473aac8-a6c4-45a5-9650-1624420869ae","volgnummer":8,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/349d7245-906e-484c-9e48-cfa59ef30fbc","volgnummer":9,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/13909277-8dc0-475d-8b43-887bd348e08e","volgnummer":10,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"}],"trefwoorden":[],"inhoudIsVervallen":null,"tonenAanInitiator":false,"isGereedVoorPublicatie":null,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"}'
     headers:
       API-version:
-      - 1.4.2
+      - 1.7.0
       Allow:
       - GET, POST, HEAD, OPTIONS
       Content-Length:
-      - '3998'
+      - '4025'
       Content-Security-Policy:
-      - 'frame-ancestors ''none''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
-        cdn.jsdelivr.net; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly
-        cdnjs.cloudflare.com tile.openstreetmap.org; default-src ''self''; connect-src
-        ''self'' raw.githubusercontent.com; base-uri ''self''; worker-src ''self''
-        blob:; object-src ''none''; font-src ''self'' fonts.gstatic.com; style-src
-        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
-        form-action ''self'''
+      - 'base-uri ''self''; font-src ''self'' fonts.gstatic.com; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; frame-ancestors
+        ''none''; object-src ''none''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; default-src ''self''; frame-src ''self''; form-action ''self'';
+        style-src ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com
+        cdn.jsdelivr.net; worker-src ''self'' blob:'
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
       - same-origin
       Location:
-      - http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/3093cc1a-dcd6-4088-a2ab-002a69b63d4a
+      - http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/fdc49325-386d-4207-aaa8-2eb1be5995c0
       Referrer-Policy:
       - same-origin
       Vary:
-      - origin
+      - Accept, origin, Cookie
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
@@ -65,44 +62,41 @@ interactions:
       Accept:
       - '*/*'
       Accept-Encoding:
-      - gzip, deflate
-      Authorization:
-      - Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ3b28tcHVibGljYXRpb25zLWRldiIsImlhdCI6MTc1MjE0MTQ4NywiY2xpZW50X2lkIjoid29vLXB1YmxpY2F0aW9ucy1kZXYiLCJ1c2VyX2lkIjoiIiwidXNlcl9yZXByZXNlbnRhdGlvbiI6IiJ9.3TfTqWwD-AWdHQFiyIPkanmuqWNGEJadgRzxpceo0Vs
+      - gzip, deflate, br
       Connection:
       - keep-alive
       User-Agent:
-      - python-requests/2.32.4
+      - python-requests/2.33.1
     method: GET
-    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/3093cc1a-dcd6-4088-a2ab-002a69b63d4a
+    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/fdc49325-386d-4207-aaa8-2eb1be5995c0
   response:
     body:
-      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/3093cc1a-dcd6-4088-a2ab-002a69b63d4a","identificatie":"2332d046-86d5-43d7-8235-1f3837784d5a","bronorganisatie":"123456782","creatiedatum":"2025-07-10","titel":"Sample
-        document","vertrouwelijkheidaanduiding":"openbaar","auteur":"WOO registrations","status":"definitief","formaat":"image/png","taal":"dut","versie":1,"beginRegistratie":"2025-07-10T09:58:07.314651Z","bestandsnaam":"sample.png","inhoud":null,"bestandsomvang":1000,"link":"","beschrijving":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":{"soort":"","datum":null},"integriteit":{"algoritme":"","waarde":"","datum":null},"informatieobjecttype":"http://host.docker.internal:8000/catalogi/api/v1/informatieobjecttypen/9aeb7501-3f77-4f36-8c8f-d21f47c2d6e8","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/41098ab2-f26d-4f33-9881-07a785c03a8e","volgnummer":1,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/935dfd53-a375-4b1d-8793-21d79417bf40","volgnummer":2,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/1d8d9b34-c588-46c6-af03-d6fa3305f5f4","volgnummer":3,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/6dc9dbc0-ba60-4411-8fb3-34a72bc4e336","volgnummer":4,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/01e5ab7f-d7d2-47a6-9f4d-3dfdcf44eb8f","volgnummer":5,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/8faebec8-53b3-4d90-a733-97cccb939cf4","volgnummer":6,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/a18f0889-f37c-4bca-8c2b-a0d01db0eb76","volgnummer":7,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/98470a4d-34e7-4bb9-9535-62bd78721e89","volgnummer":8,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/0134873f-3e6c-48d1-819d-c514767d1d57","volgnummer":9,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/cc2b20c9-f192-4402-9d23-e4ee6486720c","volgnummer":10,"omvang":100,"voltooid":false,"lock":"545785eda0534d89af1d85f44fe14171"}],"trefwoorden":[],"_expand":{}}'
+      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/fdc49325-386d-4207-aaa8-2eb1be5995c0","identificatie":"33d85a04-66e9-42ba-a9ec-5b16898e23ed","bronorganisatie":"123456782","creatiedatum":"2026-12-02","titel":"Sample
+        document","vertrouwelijkheidaanduiding":"openbaar","auteur":"WOO registrations","status":"definitief","formaat":"image/png","taal":"dut","versie":1,"beginRegistratie":"2026-12-02T12:46:45.812551Z","bestandsnaam":"sample.png","inhoud":null,"bestandsomvang":1000,"link":"","beschrijving":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":null,"integriteit":null,"informatieobjecttype":"http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/e0b0dad8-452e-4cde-9822-a877ae57c3fd","volgnummer":1,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/98474c47-8ad1-4f8a-b50a-c60a83284228","volgnummer":2,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/2cb1a4d4-88f5-49b9-b23d-5ca8d6f0bea2","volgnummer":3,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/c826acfe-4edd-482c-988a-a25d47fb51e6","volgnummer":4,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/f6d04aa0-1ebf-46ae-81f6-4d0bf57fa884","volgnummer":5,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/4cfbb087-c5e6-474d-b42f-213d6bb46f18","volgnummer":6,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/d7c94654-e836-47c5-815b-aac0908b3a87","volgnummer":7,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/2473aac8-a6c4-45a5-9650-1624420869ae","volgnummer":8,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/349d7245-906e-484c-9e48-cfa59ef30fbc","volgnummer":9,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"},{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/13909277-8dc0-475d-8b43-887bd348e08e","volgnummer":10,"omvang":100,"voltooid":false,"lock":"c7b0dd06b1694262b28a28d7d99f3fcc"}],"trefwoorden":[],"inhoudIsVervallen":null,"tonenAanInitiator":false,"isGereedVoorPublicatie":null,"_expand":{}}'
     headers:
       API-version:
-      - 1.4.2
+      - 1.7.0
       Allow:
       - GET, PUT, PATCH, DELETE, HEAD, OPTIONS
       Content-Length:
-      - '3969'
+      - '3996'
       Content-Security-Policy:
-      - 'frame-ancestors ''none''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
-        cdn.jsdelivr.net; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly
-        cdnjs.cloudflare.com tile.openstreetmap.org; default-src ''self''; connect-src
-        ''self'' raw.githubusercontent.com; base-uri ''self''; worker-src ''self''
-        blob:; object-src ''none''; font-src ''self'' fonts.gstatic.com; style-src
-        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
-        form-action ''self'''
+      - 'base-uri ''self''; font-src ''self'' fonts.gstatic.com; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; frame-ancestors
+        ''none''; object-src ''none''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; default-src ''self''; frame-src ''self''; form-action ''self'';
+        style-src ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com
+        cdn.jsdelivr.net; worker-src ''self'' blob:'
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
       - same-origin
       ETag:
-      - '"cad24752a4563808044a1a8131b8e4d0"'
+      - '"a1cd7a5cd8996275309ee379ec0ed750"'
       Referrer-Policy:
       - same-origin
       Vary:
-      - origin
+      - Accept, origin, Cookie
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
