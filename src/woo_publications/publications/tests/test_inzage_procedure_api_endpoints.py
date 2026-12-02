@@ -459,6 +459,25 @@ class InzageProcedureApiTests(TokenAuthMixin, APITestCase):
             response_data["urlReactieformulier"], "http:www.example.com/perspective"
         )
 
+        with self.subTest(
+            "if using the 'other' option then it won't be automatically filled"
+        ):
+            inzage_procedure_will_not_update = InzageProcedureFactory.create()
+            detail_url = reverse(
+                "application:inzageprocedure-detail",
+                kwargs={"uuid": str(inzage_procedure_will_not_update.uuid)},
+            )
+
+            response = self.client.patch(
+                detail_url,
+                data={"beschikbaarRechtsmiddel": LegalProcedureOptions.other},
+                headers=AUDIT_HEADERS,
+            )
+
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            response_data = response.json()
+            self.assertEqual(response_data["urlReactieformulier"], "")
+
     def test_destroy_inzage_procedure(self):
         inzage_procedure = InzageProcedureFactory.create()
         detail_url = reverse(

@@ -355,10 +355,12 @@ components:
       enum:
       - zienswijze
       - bezwaar
+      - ander
       type: string
       description: |-
         * `zienswijze` - Zienswijze
         * `bezwaar` - Bezwaar
+        * `ander` - Anders / Geen
     DocumentIdentifier:
       type: object
       properties:
@@ -545,6 +547,7 @@ components:
 
             * `zienswijze` - Zienswijze
             * `bezwaar` - Bezwaar
+            * `ander` - Anders / Geen
         urlReactieformulier:
           type: string
           format: uri
