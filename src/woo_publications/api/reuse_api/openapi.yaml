@@ -72,6 +72,14 @@ paths:
         Je kan enkel bestanden downloaden waarvan de upload naar de achterliggende Documenten-API voltooid is.
       summary: Download de binaire bestandsdata
       parameters:
+      - in: header
+        name: If-None-Match
+        schema:
+          type: string
+        description: |-
+          Send Etags you have previously recorded to check if the data has changed. Only if the data has changed will you get a 200 response with the new document contents.
+
+           The shape provided shape should look as follows: `'"1230000", "4560000", "7890000"'`
       - in: path
         name: uuid
         schema:
@@ -94,16 +102,29 @@ paths:
                 type: string
               description: Markeert het bestand als 'bijlage' en bevat de bestandsnaam
                 van het document.
+            ETag:
+              schema:
+                type: string
+              description: A ETag (entity tag) is a identifier which marks the specific
+                version of the Documents content. With the ETag you can verify if
+                a document has changed or not.
+              required: true
           content:
             application/octet-stream:
               schema:
                 type: string
                 format: binary
           description: De binaire bestandsinhoud.
+        '404':
+          description: No response body
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.
+        '410':
+          description: Gone - Document has been revoked.
         '502':
           description: Bad gateway - kon de inhoud niet streamen.
+        '304':
+          description: No response body
   /informatiecategorieen:
     get:
       operationId: informatiecategorieenList

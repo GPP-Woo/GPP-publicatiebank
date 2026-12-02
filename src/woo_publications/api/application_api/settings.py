@@ -73,7 +73,6 @@ purposes:
     "VERSION": settings.API_VERSION,
     # TODO: remove this in favor for automated tag detection #478
     "TAGS": [
-        {"name": "Catalogi API"},
         {"name": "Documenten"},
         {"name": "Informatiecategorieën"},
         {"name": "Inzage Procedure"},
