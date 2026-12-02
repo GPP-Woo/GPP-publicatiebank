@@ -9,11 +9,10 @@ from drf_spectacular.utils import (
 )
 from rest_framework import status
 from rest_framework.decorators import action
-from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from woo_publications.api.exceptions import BadGateway, Conflict, Gone
+from woo_publications.api.exceptions import BadGateway, Conflict
 from woo_publications.contrib.documents_api.client import get_client
 from woo_publications.logging.api_tools import AuditTrailViewSetMixin
 from woo_publications.logging.service import (
@@ -21,7 +20,6 @@ from woo_publications.logging.service import (
     extract_audit_parameters,
 )
 
-from ..constants import PublicationStatusOptions
 from ..models import Document
 
 
@@ -39,14 +37,10 @@ class DocumentDownloadMixin:
                 description=_("The binary file contents."),
                 response=bytes,
             ),
-            status.HTTP_404_NOT_FOUND: OpenApiResponse(),
             status.HTTP_409_CONFLICT: OpenApiResponse(
                 description=_(
                     "Conflict - the document is not (yet) available for download."
                 ),
-            ),
-            status.HTTP_410_GONE: OpenApiResponse(
-                description=_("Gone - Document has been revoked."),
             ),
             status.HTTP_502_BAD_GATEWAY: OpenApiResponse(
                 description=_("Bad gateway - failure to stream content."),
@@ -103,12 +97,6 @@ class DocumentDownloadMixin:
     ) -> StreamingHttpResponse | Response:
         document = self.get_object()  # pyright: ignore[reportAttributeAccessIssue]
         assert isinstance(document, Document)
-
-        match document.publicatiestatus:
-            case PublicationStatusOptions.concept:
-                raise NotFound()
-            case PublicationStatusOptions.revoked:
-                raise Gone(detail=_("Document has been revoked."))
 
         if not document.upload_complete:
             raise Conflict(detail=_("The document upload is not yet completed."))

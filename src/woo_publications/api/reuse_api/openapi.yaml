@@ -115,12 +115,8 @@ paths:
                 type: string
                 format: binary
           description: De binaire bestandsinhoud.
-        '404':
-          description: No response body
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.
-        '410':
-          description: Gone - Document has been revoked.
         '502':
           description: Bad gateway - kon de inhoud niet streamen.
         '304':

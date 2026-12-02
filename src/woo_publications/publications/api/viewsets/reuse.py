@@ -8,7 +8,9 @@ from drf_spectacular.utils import (
     extend_schema_view,
 )
 from rest_framework import viewsets
+from rest_framework.exceptions import NotFound
 
+from woo_publications.api.exceptions import Gone
 from woo_publications.api.pagination import CursorPagination
 from woo_publications.api.permissions import ReuseTokenAuthPermission
 from woo_publications.api.throttling import AnonRateThrottle, ReuseRateThrottle
@@ -67,6 +69,23 @@ class DocumentViewSet(
             return Document.objects.filter(upload_complete=True)
 
         return super().get_queryset()
+
+    def get_object(self):
+        document = super().get_object()
+
+        if self.action == "download":
+            # The Reuse API's download endpoint may only work with Published Documents
+            # ensure that we raise the appropriate errors for the other 2 document
+            # statuses:
+            # Concept - 404 Not Found
+            # Revoked - 410 Gone
+            match document.publicatiestatus:
+                case PublicationStatusOptions.concept:
+                    raise NotFound()
+                case PublicationStatusOptions.revoked:
+                    raise Gone(detail=_("Document has been revoked."))
+
+        return document
 
 
 @extend_schema(tags=["Publicaties"])

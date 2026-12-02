@@ -2111,19 +2111,44 @@ class DocumentDownloadTests(VCRMixin, TokenAuthMixin, APITestCase):
             publicatiestatus=PublicationStatusOptions.concept,
             bestandsomvang=5,
         )
+        document.register_in_documents_api(
+            build_absolute_uri=lambda path: f"http://host.docker.internal:8000{path}",
+        )
+        assert document.zgw_document is not None
+        document.upload_part_data(
+            uuid=document.zgw_document.file_parts[0].uuid,
+            file=SimpleUploadedFile("dummy.txt", b"aAaAa"),
+        )
         endpoint = reverse(
             "application:document-download", kwargs={"uuid": document.uuid}
         )
 
         response = self.client.get(endpoint, headers=AUDIT_HEADERS)
 
-        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        assert isinstance(response, StreamingHttpResponse)
+        self.assertTrue(response.streaming)
+        self.assertEqual(response["Content-Length"], "5")
+        self.assertIn("Content-Disposition", response)
+        self.assertEqual(response["content-type"], "application/octet-stream")
+
+        assert isinstance(response.streaming_content, Iterator)
+        content = b"".join(response.streaming_content)
+        self.assertEqual(content, b"aAaAa")
 
     def test_download_revoked_document(self):
         document = DocumentFactory.create(
             publicatie__informatie_categorieen=[self.information_category],
             publicatie__publicatiestatus=PublicationStatusOptions.published,
             bestandsomvang=5,
+        )
+        document.register_in_documents_api(
+            build_absolute_uri=lambda path: f"http://host.docker.internal:8000{path}",
+        )
+        assert document.zgw_document is not None
+        document.upload_part_data(
+            uuid=document.zgw_document.file_parts[0].uuid,
+            file=SimpleUploadedFile("dummy.txt", b"aAaAa"),
         )
         # revoke document
         document.revoke()
@@ -2134,7 +2159,16 @@ class DocumentDownloadTests(VCRMixin, TokenAuthMixin, APITestCase):
 
         response = self.client.get(endpoint, headers=AUDIT_HEADERS)
 
-        self.assertEqual(response.status_code, status.HTTP_410_GONE)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        assert isinstance(response, StreamingHttpResponse)
+        self.assertTrue(response.streaming)
+        self.assertEqual(response["Content-Length"], "5")
+        self.assertIn("Content-Disposition", response)
+        self.assertEqual(response["content-type"], "application/octet-stream")
+
+        assert isinstance(response.streaming_content, Iterator)
+        content = b"".join(response.streaming_content)
+        self.assertEqual(content, b"aAaAa")
 
     def test_download_stripped_pdf_document(self):
         with get_client(self.service) as client:
