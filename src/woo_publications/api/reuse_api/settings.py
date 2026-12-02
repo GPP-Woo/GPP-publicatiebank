@@ -13,6 +13,5 @@ custom_settings = {
         {"name": "Onderwerpen"},
         {"name": "Organisaties"},
         {"name": "Publicaties"},
-        {"name": "Themas"},
     ],
 }

@@ -302,53 +302,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublicationReuse'
           description: ''
-  /themas:
-    get:
-      operationId: themasList
-      description: Geeft een resultatenlijst (met paginering) terug van de bestaande
-        thema's.
-      summary: Alle beschikbare thema's.
-      parameters:
-      - name: cursor
-        required: false
-        in: query
-        description: The pagination cursor value.
-        schema:
-          type: string
-      tags:
-      - Themas
-      security:
-      - tokenAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedThemeList'
-          description: ''
-  /themas/{uuid}:
-    get:
-      operationId: themasRetrieve
-      description: Haal een specifiek thema op.
-      summary: Haal een specifiek thema op.
-      parameters:
-      - in: path
-        name: uuid
-        schema:
-          type: string
-          format: uuid
-        required: true
-      tags:
-      - Themas
-      security:
-      - tokenAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Theme'
-          description: ''
 components:
   schemas:
     BeschikbaarRechtsmiddelEnum:
@@ -708,25 +661,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PublicationReuse'
-    PaginatedThemeList:
-      type: object
-      required:
-      - results
-      properties:
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?cursor=cD00ODY%3D
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Theme'
     PaginatedTopicReuseList:
       type: object
       required:
@@ -803,13 +737,6 @@ components:
             format: uuid
           description: De informatiecategorie verduidelijkt de soort informatie die
             in de publicatie voorkomt.
-        diWooInformatieCategorieen:
-          type: array
-          items:
-            type: string
-            format: uuid
-          readOnly: true
-          description: De informatiecategorieën voor in de sitemap.
         onderwerpen:
           type: array
           items:
@@ -873,7 +800,6 @@ components:
           title: inzageprocedure
           description: De inzageprocedure horend bij deze publicatie.
       required:
-      - diWooInformatieCategorieen
       - gepubliceerdOp
       - informatieCategorieen
       - inzageProcedure
@@ -883,31 +809,6 @@ components:
       - publisher
       - urlPublicatieExtern
       - uuid
-    Theme:
-      type: object
-      properties:
-        uuid:
-          type: string
-          format: uuid
-        identifier:
-          type: string
-          format: uri
-          readOnly: true
-          title: Identificatie
-          description: De unieke IRI waarmee het thema in de overheid.nl waardenlijst
-            gedefinieerd is. Voor zelf-toegevoegde items wordt een identificatie gegenereerd.
-        naam:
-          type: string
-          maxLength: 80
-        subThemes:
-          type: array
-          items:
-            $ref: '#/components/schemas/Theme'
-          description: De subthema's die binnen het huidige thema bestaan.
-      required:
-      - identifier
-      - naam
-      - subThemes
     TopicReuse:
       type: object
       properties:
@@ -959,7 +860,6 @@ tags:
 - name: Onderwerpen
 - name: Organisaties
 - name: Publicaties
-- name: Themas
 externalDocs:
   description: Functional and technical documentation
   url: https://gpp-publicatiebank.readthedocs.io/

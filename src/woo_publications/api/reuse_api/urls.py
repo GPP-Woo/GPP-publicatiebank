@@ -7,7 +7,6 @@ from rest_framework import routers
 from woo_publications.metadata.api.viewsets.reuse import (
     InformationCategoryViewSet,
     OrganisationViewSet,
-    ThemeViewSet,
 )
 from woo_publications.publications.api.viewsets.reuse import (
     DocumentViewSet,
@@ -26,7 +25,6 @@ router.register("documenten", DocumentViewSet)
 router.register("informatiecategorieen", InformationCategoryViewSet)
 router.register("organisaties", OrganisationViewSet)
 router.register("publicaties", PublicationViewSet)
-router.register("themas", ThemeViewSet)
 router.register("onderwerpen", TopicViewSet)
 
 urlpatterns = [
