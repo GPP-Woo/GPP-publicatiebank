@@ -265,7 +265,7 @@ class DocumentenClient(NLXClient):
         response.raise_for_status()
 
     def download_document(
-        self, *, uuid: UUID, etags: str
+        self, *, uuid: UUID, etags: str = ""
     ) -> tuple[Response, Iterable[bytes]]:
         endpoint = f"enkelvoudiginformatieobjecten/{uuid}/download"
         upstream_response = self.get(
