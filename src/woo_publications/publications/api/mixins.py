@@ -10,6 +10,7 @@ from drf_spectacular.utils import (
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.request import Request
+from rest_framework.response import Response
 
 from woo_publications.api.exceptions import BadGateway, Conflict
 from woo_publications.contrib.documents_api.client import get_client
@@ -44,6 +45,7 @@ class DocumentDownloadMixin:
             status.HTTP_502_BAD_GATEWAY: OpenApiResponse(
                 description=_("Bad gateway - failure to stream content."),
             ),
+            status.HTTP_304_NOT_MODIFIED: OpenApiResponse(),
         },
         parameters=[
             OpenApiParameter(
@@ -62,10 +64,37 @@ class DocumentDownloadMixin:
                 ),
                 response=[200],
             ),
+            OpenApiParameter(
+                name="ETag",
+                type=str,
+                location=OpenApiParameter.HEADER,
+                required=True,
+                description=_(
+                    "A ETag (entity tag) is a identifier which marks the specific "
+                    "version of the Documents content. With the ETag you can verify if "
+                    "a document has changed or not."
+                ),
+                response=[200],
+            ),
+            OpenApiParameter(
+                name="If-None-Match",
+                type=str,
+                location=OpenApiParameter.HEADER,
+                required=False,
+                description=_(
+                    "Send Etags you have previously recorded to check if "
+                    "the data has changed. Only if the data has changed will you "
+                    "get a 200 response with the new document contents."
+                    "\n\n The shape provided shape should look as follows: "
+                    '`\'"1230000", "4560000", "7890000"\'`'
+                ),
+            ),
         ],
     )
     @action(detail=True, methods=["get"], url_name="download")
-    def download(self, request: Request, *args, **kwargs) -> StreamingHttpResponse:
+    def download(
+        self, request: Request, *args, **kwargs
+    ) -> StreamingHttpResponse | Response:
         document = self.get_object()  # pyright: ignore[reportAttributeAccessIssue]
         assert isinstance(document, Document)
 
@@ -78,8 +107,12 @@ class DocumentDownloadMixin:
 
         with get_client(document.document_service) as client:
             upstream_response, streaming_content = client.download_document(
-                uuid=document.document_uuid
+                uuid=document.document_uuid,
+                etags=request.headers.get("If-None-Match", ""),
             )
+
+        if upstream_response.status_code == status.HTTP_304_NOT_MODIFIED:
+            return Response(status=status.HTTP_304_NOT_MODIFIED)
 
         if upstream_response.status_code != status.HTTP_200_OK:
             raise BadGateway(detail=_("Could not download from the upstream."))
@@ -104,6 +137,7 @@ class DocumentDownloadMixin:
                 # nginx-specific header that prevents files being buffered, instead
                 # they will be sent synchronously to the nginx client.
                 "X-Accel-Buffering": "no",
+                "ETag": upstream_response.headers.get("ETag"),
             },
         )
 
