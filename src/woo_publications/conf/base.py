@@ -10,7 +10,7 @@ from upgrade_check import UpgradeCheck, VersionRange
 
 from woo_publications.logging.processors import drop_user_agent_in_dev
 
-from .utils import config
+from .utils import config, throttle_rate
 
 django_stubs_ext.monkeypatch()
 
@@ -348,6 +348,28 @@ SUBPATH = (
 # DJANGO REST FRAMEWORK
 #
 
+REUSE_API_THROTTLE_RATE = config(  # pyright: ignore[reportCallIssue]
+    "REUSE_API_THROTTLE_RATE",
+    default="200/hour",
+    group="Reuse API",
+    help_text=(
+        "Maximum number of requests per API key to the reuse API, "
+        "as ``<number>/<second|minute|hour|day>``."
+    ),
+    cast=throttle_rate,
+)
+REUSE_API_ANON_THROTTLE_RATE = config(  # pyright: ignore[reportCallIssue]
+    "REUSE_API_ANON_THROTTLE_RATE",
+    default="30/hour",
+    group="Reuse API",
+    help_text=(
+        "Maximum number of anonymous requests per client IP to the reuse API, "
+        "as ``<number>/<second|minute|hour|day>``. The client IP is derived "
+        "using ``NUM_PROXIES``."
+    ),
+    cast=throttle_rate,
+)
+
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_RENDERER_CLASSES": (
@@ -378,7 +400,10 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "woo_publications.api.views.exception_handler",
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
     # Throttling
-    "DEFAULT_THROTTLE_RATES": {"anon": "30/hour", "reuse": "200/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": REUSE_API_ANON_THROTTLE_RATE,
+        "reuse": REUSE_API_THROTTLE_RATE,
+    },
     "NUM_PROXIES": NUM_PROXIES,
 }
 

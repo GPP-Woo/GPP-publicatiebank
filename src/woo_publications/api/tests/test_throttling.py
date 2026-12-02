@@ -1,3 +1,6 @@
+from itertools import product
+
+from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase
 from django.urls import path
 
@@ -11,6 +14,7 @@ from rest_framework.test import (
 )
 
 from woo_publications.api.reuse_api.urls import router
+from woo_publications.conf.utils import throttle_rate
 
 from ..authorization import TokenAuthentication
 from ..throttling import AnonRateThrottle, ReuseRateThrottle
@@ -147,3 +151,27 @@ class ReuseAPIThrottlingTests(SimpleTestCase):
                 # check to see if the Anon and Reuse throttling classes are registered.
                 self.assertIn(AnonRateThrottle, throttling_classes)
                 self.assertIn(ReuseRateThrottle, throttling_classes)
+
+
+class ThrottleRateSettingTests(SimpleTestCase):
+    def test_accepts_exactly_what_drf_parses(self):
+        nums = ["", "0", "200", "1.5", "x"]
+        separators = ["", "/", "//"]
+        periods = ["", "s", "min", "h", "hr", "hour", "day", "x", "Hour"]
+
+        for num, sep, period in product(nums, separators, periods):
+            rate = f"{num}{sep}{period}"
+            with self.subTest(rate=rate):
+                try:
+                    ReuseRateThrottle().parse_rate(rate)
+                except (ValueError, KeyError, IndexError):
+                    drf_parses = False
+                else:
+                    drf_parses = True
+
+                try:
+                    accepted = throttle_rate(rate) == rate
+                except ImproperlyConfigured:
+                    accepted = False
+
+                self.assertEqual(accepted, drf_parses)
