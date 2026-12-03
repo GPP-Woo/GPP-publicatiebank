@@ -566,6 +566,7 @@ class DocumentApiTestCase(VCRMixin, TokenAuthMixin, APITestCase):
         self.assertEqual(response["Content-Length"], "5")
         self.assertIn("Content-Disposition", response)
         self.assertEqual(response["content-type"], "application/octet-stream")
+        self.assertEqual(response["Cache-Control"], "public, must-revalidate")
 
         assert isinstance(response.streaming_content, Iterator)
         content = b"".join(response.streaming_content)
@@ -579,6 +580,17 @@ class DocumentApiTestCase(VCRMixin, TokenAuthMixin, APITestCase):
             self.assertEqual(response.status_code, status.HTTP_304_NOT_MODIFIED)
             self.assertEqual(response.content, b"")
             self.assertEqual(response["ETag"], etag)
+            self.assertEqual(response["Cache-Control"], "public, must-revalidate")
+
+        with self.subTest("Supplying wrong ETag returns 200"):
+            response = self.client.get(
+                endpoint, headers=AUDIT_HEADERS | {"If-None-Match": "'huh?'"}
+            )
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            assert isinstance(response, StreamingHttpResponse)
+            assert isinstance(response.streaming_content, Iterator)
+            content = b"".join(response.streaming_content)
+            self.assertEqual(content, b"aAaAa")
 
     def test_download_concept_document(self):
         document = DocumentFactory.create(

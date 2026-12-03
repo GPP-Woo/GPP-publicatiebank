@@ -317,6 +317,13 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
                 self.assertEqual(list(streaming_content), [b""])
                 self.assertEqual(upstream_response.headers["ETag"], etag)
 
+            with self.subTest("Supplying wrong ETag returns 200"):
+                upstream_response, streaming_content = client.download_document(
+                    uuid=document.uuid, etags="'huh?'"
+                )
+                self.assertEqual(upstream_response.status_code, 200)
+                self.assertEqual(list(streaming_content), [b"1234567890"])
+
     def test_download_document_none_200_returns_empty_binary(self):
         service = ServiceFactory.build(for_documents_api_docker_compose=True)
 
