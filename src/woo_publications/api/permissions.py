@@ -10,6 +10,7 @@ from rest_framework.permissions import SAFE_METHODS, BasePermission
 from rest_framework.request import Request
 
 from woo_publications.api.drf_spectacular.headers import ALL_AUDIT_PARAMETERS
+from woo_publications.config.models import GlobalConfiguration
 
 from .constants import ApiOptions, PermissionOptions
 from .models import Application
@@ -69,3 +70,12 @@ class ApplicationTokenAuthPermission(TokenAuthPermission):
 
 class ReuseTokenAuthPermission(TokenAuthPermission):
     api_name = ApiOptions.reuse
+
+    def has_permission(self, request, view):
+        config = GlobalConfiguration.get_solo()
+
+        # When enabled allow anonymous users to make GET requests to the reuse API.
+        if config.allow_anonymous_for_reuse and request.method in SAFE_METHODS:
+            return True
+
+        return super().has_permission(request, view)
