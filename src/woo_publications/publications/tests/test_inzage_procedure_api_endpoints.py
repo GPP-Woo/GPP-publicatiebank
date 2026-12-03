@@ -75,6 +75,10 @@ class InzageProcedureApiAuthorizationAndPermissionTests(
         self.assertWrongApiKeyProhibitsPatchEndpointAccess(detail_url)
         self.assertWrongApiKeyProhibitsPostEndpointAccess(list_url)
 
+    def test_anonymous_access_disabled(self):
+        list_url = reverse("application:inzageprocedure-list")
+        self.assertAnonymousUserAccess(list_url, False)
+
 
 class InzageProcedureApiTests(TokenAuthMixin, APITestCase):
     @classmethod

@@ -58,6 +58,10 @@ class TopicApiAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITestCa
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url)
 
+    def test_anonymous_access_disabled(self):
+        list_url = reverse("application:topic-list")
+        self.assertAnonymousUserAccess(list_url, False)
+
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class TopicApiTestsCase(TokenAuthMixin, APITestCaseMixin, APITestCase):

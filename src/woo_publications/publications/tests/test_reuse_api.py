@@ -68,6 +68,10 @@ class PublicationApiAuthorizationAndPermissionTests(
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url, ApiOptions.reuse)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url, ApiOptions.reuse)
 
+    def test_anonymous_access_enabled(self):
+        list_url = reverse("reuse:publication-list")
+        self.assertAnonymousUserAccess(list_url, True)
+
 
 class PublicationApiTestCase(TokenAuthMixin, APITestCase):
     @classmethod
@@ -314,6 +318,10 @@ class DocumentApiAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITes
         # read
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url, ApiOptions.reuse)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url, ApiOptions.reuse)
+
+    def test_anonymous_access_enabled(self):
+        list_url = reverse("reuse:document-list")
+        self.assertAnonymousUserAccess(list_url, True)
 
 
 class DocumentApiTestCase(VCRMixin, TokenAuthMixin, APITestCase):
@@ -624,8 +632,8 @@ class DocumentApiTestCase(VCRMixin, TokenAuthMixin, APITestCase):
         self.assertEqual(response.status_code, status.HTTP_410_GONE)
 
 
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class TopicApiAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITestCase):
-    @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
     def test_api_key_result_in_401_with_wrong_credentials(self):
         topic = TopicFactory.create()
         list_url = reverse("reuse:topic-list")
@@ -637,6 +645,10 @@ class TopicApiAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITestCa
         # read
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url, ApiOptions.reuse)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url, ApiOptions.reuse)
+
+    def test_anonymous_access_enabled(self):
+        list_url = reverse("reuse:topic-list")
+        self.assertAnonymousUserAccess(list_url, True)
 
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
@@ -774,6 +786,10 @@ class OrganisationApiAuthorizationAndPermissionTests(
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url, ApiOptions.reuse)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url, ApiOptions.reuse)
 
+    def test_anonymous_access_enabled(self):
+        list_url = reverse("reuse:organisation-list")
+        self.assertAnonymousUserAccess(list_url, True)
+
 
 class OrganisationApiTests(TokenAuthMixin, APITestCase):
     def test_list_organisations(self):
@@ -851,6 +867,10 @@ class InformationCategoryApiAuthorizationAndPermissionTests(
         # read
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url, ApiOptions.reuse)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url, ApiOptions.reuse)
+
+    def test_anonymous_access_enabled(self):
+        list_url = reverse("reuse:informationcategory-list")
+        self.assertAnonymousUserAccess(list_url, True)
 
 
 class InformationCategoryTests(TokenAuthMixin, APITestCase):
