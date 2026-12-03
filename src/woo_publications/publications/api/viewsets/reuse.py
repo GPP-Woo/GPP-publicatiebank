@@ -80,10 +80,14 @@ class DocumentViewSet(
             # Concept - 404 Not Found
             # Revoked - 410 Gone
             match document.publicatiestatus:
+                case PublicationStatusOptions.published:
+                    pass
                 case PublicationStatusOptions.concept:
                     raise NotFound()
                 case PublicationStatusOptions.revoked:
                     raise Gone(detail=_("Document has been revoked."))
+                case ever:  # pragma: no cover
+                    assert_never(ever)
 
         return document
 

@@ -10,7 +10,6 @@ from drf_spectacular.utils import (
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.request import Request
-from rest_framework.response import Response
 
 from woo_publications.api.exceptions import BadGateway, Conflict
 from woo_publications.contrib.documents_api.client import get_client
@@ -94,7 +93,7 @@ class DocumentDownloadMixin:
     @action(detail=True, methods=["get"], url_name="download")
     def download(
         self, request: Request, *args, **kwargs
-    ) -> StreamingHttpResponse | Response:
+    ) -> StreamingHttpResponse | HttpResponseNotModified:
         document = self.get_object()  # pyright: ignore[reportAttributeAccessIssue]
         assert isinstance(document, Document)
 
@@ -111,8 +110,13 @@ class DocumentDownloadMixin:
                 etags=request.headers.get("If-None-Match", ""),
             )
 
+        # forward the upstream validator, if any; a 304 must repeat it (RFC 9110 15.4.5)
+        etag_header = (
+            {"ETag": etag} if (etag := upstream_response.headers.get("ETag")) else {}
+        )
+
         if upstream_response.status_code == status.HTTP_304_NOT_MODIFIED:
-            return Response(status=status.HTTP_304_NOT_MODIFIED)
+            return HttpResponseNotModified(headers=etag_header)
 
         if upstream_response.status_code != status.HTTP_200_OK:
             raise BadGateway(detail=_("Could not download from the upstream."))
@@ -137,7 +141,7 @@ class DocumentDownloadMixin:
                 # nginx-specific header that prevents files being buffered, instead
                 # they will be sent synchronously to the nginx client.
                 "X-Accel-Buffering": "no",
-                "ETag": upstream_response.headers.get("ETag"),
+                **etag_header,
             },
         )
 
