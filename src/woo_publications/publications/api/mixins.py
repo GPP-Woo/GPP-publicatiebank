@@ -82,6 +82,13 @@ class DocumentDownloadMixin:
                 response=[200],
             ),
             OpenApiParameter(
+                name="Cache-Control",
+                type=str,
+                location=OpenApiParameter.HEADER,
+                default="public, must-revalidate",
+                response=[200, 304],
+            ),
+            OpenApiParameter(
                 name="If-None-Match",
                 type=str,
                 location=OpenApiParameter.HEADER,
@@ -117,7 +124,9 @@ class DocumentDownloadMixin:
 
         # forward the upstream validator, if any; a 304 must repeat it (RFC 9110 15.4.5)
         etag_header = (
-            {"ETag": etag} if (etag := upstream_response.headers.get("ETag")) else {}
+            {"ETag": etag, "Cache-Control": "public, must-revalidate"}
+            if (etag := upstream_response.headers.get("ETag"))
+            else {"Cache-Control": "public, must-revalidate"}
         )
 
         if upstream_response.status_code == status.HTTP_304_NOT_MODIFIED:

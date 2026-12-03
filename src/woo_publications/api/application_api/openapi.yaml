@@ -863,6 +863,10 @@ paths:
               description: Entity tag of this version of the document. It changes
                 whenever the content changes.
               required: true
+            Cache-Control:
+              schema:
+                type: string
+                default: public, must-revalidate
           content:
             application/octet-stream:
               schema:
@@ -870,6 +874,11 @@ paths:
                 format: binary
           description: De binaire bestandsinhoud.
         '304':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                default: public, must-revalidate
           description: Not modified - the content still matches an ETag from `If-None-Match`.
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.
