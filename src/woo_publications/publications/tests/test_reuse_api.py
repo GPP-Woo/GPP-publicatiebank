@@ -571,13 +571,14 @@ class DocumentApiTestCase(VCRMixin, TokenAuthMixin, APITestCase):
         content = b"".join(response.streaming_content)
         self.assertEqual(content, b"aAaAa")
 
-        with self.subTest("Supplying ETag returns 204"):
+        with self.subTest("Supplying ETag returns 304"):
             etag = response.headers["ETag"]
             response = self.client.get(
                 endpoint, headers=AUDIT_HEADERS | {"If-None-Match": etag}
             )
             self.assertEqual(response.status_code, status.HTTP_304_NOT_MODIFIED)
             self.assertEqual(response.content, b"")
+            self.assertEqual(response["ETag"], etag)
 
     def test_download_concept_document(self):
         document = DocumentFactory.create(
