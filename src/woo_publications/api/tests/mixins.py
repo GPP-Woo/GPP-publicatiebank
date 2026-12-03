@@ -3,6 +3,7 @@ from typing import Any, assert_never
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from woo_publications.config.models import GlobalConfiguration
 from woo_publications.typing import JSONObject
 
 from ..constants import ApiOptions
@@ -17,6 +18,10 @@ AUDIT_HEADERS = {
 
 class APIKeyUnAuthorizedMixin:
     client: APIClient
+
+    def setUp(self):
+        super().setUp()  # pyright: ignore[reportAttributeAccessIssue]
+        self.addCleanup(GlobalConfiguration.clear_cache)  # pyright: ignore[reportAttributeAccessIssue]
 
     def assertWrongApiKeyProhibitsGetEndpointAccess(
         self, url, api_access_granted: ApiOptions = ApiOptions.application
@@ -406,6 +411,31 @@ class APIKeyUnAuthorizedMixin:
             )
             self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
                 response.status_code, status.HTTP_403_FORBIDDEN
+            )
+
+    def assertAnonymousUserAccess(self, url: str, allowed_access: bool = False):
+        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
+            "anonymous user access disabled"
+        ):
+            response = self.client.get(url, headers=AUDIT_HEADERS)
+            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
+                response.status_code, status.HTTP_401_UNAUTHORIZED
+            )
+
+        GlobalConfiguration.objects.update_or_create(
+            pk=GlobalConfiguration.singleton_instance_id,
+            defaults={
+                "allow_anonymous_for_reuse": True,
+            },
+        )
+
+        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
+            "anonymous user access enabled"
+        ):
+            response = self.client.get(url, headers=AUDIT_HEADERS)
+            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
+                response.status_code,
+                status.HTTP_200_OK if allowed_access else status.HTTP_401_UNAUTHORIZED,
             )
 
 

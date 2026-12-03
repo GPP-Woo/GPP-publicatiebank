@@ -20,6 +20,8 @@ from rest_framework.test import (
     URLPatternsTestCase,
 )
 
+from woo_publications.config.models import GlobalConfiguration
+
 from ..authorization import TokenAuthentication
 from ..constants import ApiOptions, PermissionOptions
 from ..drf_spectacular.headers import ALL_AUDIT_PARAMETERS
@@ -113,19 +115,6 @@ class ApiTokenAuthorizationAndPermissionTests(URLPatternsTestCase, APITestCase):
         path("whatever", ApplicationTestAuthorizationAndPermissionView.as_view()),
     ]
 
-    @classmethod
-    def setUpTestData(cls):
-        super().setUpTestData()
-        cls.no_permission_token = TokenAuthFactory.create(permissions=[]).raw_token
-        cls.read_token = TokenAuthFactory.create(read_permission=True).raw_token
-        cls.write_token = TokenAuthFactory.create(write_permission=True).raw_token
-        cls.read_write_token = TokenAuthFactory.create(
-            read_write_permission=True
-        ).raw_token
-        cls.expired_token = TokenAuthFactory.create(
-            read_write_permission=True, expire_date=datetime.date(1970, 1, 1)
-        ).raw_token
-
     def test_get_endpoint(self):
         with self.subTest("no token given"):
             response = self.client.get("/whatever")
@@ -163,6 +152,10 @@ class TokenAuthPermissionTests(URLPatternsTestCase, APITestCase):
         ),
         path("test_reuse", ReuseTestAuthorizationAndPermissionView.as_view()),
     ]
+
+    def setUp(self):
+        super().setUp()
+        self.addCleanup(GlobalConfiguration.clear_cache)
 
     @parametrize(
         "api_access,permissions,api,method",
@@ -229,6 +222,58 @@ class TokenAuthPermissionTests(URLPatternsTestCase, APITestCase):
         request = getattr(self.client, action)
         response = request(url, headers={"Authorization": "Token does-not-exist"})
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_no_authentication(self):
+        def test_access(url: str, action_and_status_code_dict: dict):
+            for action, status_code in action_and_status_code_dict.items():
+                request = getattr(self.client, action)
+                response = request(url)
+                self.assertEqual(response.status_code, status_code)
+
+        with self.subTest("anonymous access disabled"):
+            for url in ["/test_application", "/test_reuse"]:
+                test_access(
+                    url=url,
+                    action_and_status_code_dict={
+                        "get": status.HTTP_401_UNAUTHORIZED,
+                        "post": status.HTTP_401_UNAUTHORIZED,
+                        "put": status.HTTP_401_UNAUTHORIZED,
+                        "patch": status.HTTP_401_UNAUTHORIZED,
+                        "delete": status.HTTP_401_UNAUTHORIZED,
+                    },
+                )
+
+        with self.subTest("anonymous access enabled"):
+            GlobalConfiguration.objects.update_or_create(
+                pk=GlobalConfiguration.singleton_instance_id,
+                defaults={
+                    "allow_anonymous_for_reuse": True,
+                },
+            )
+
+            # Application API
+            test_access(
+                url="/test_application",
+                action_and_status_code_dict={
+                    "get": status.HTTP_401_UNAUTHORIZED,
+                    "post": status.HTTP_401_UNAUTHORIZED,
+                    "put": status.HTTP_401_UNAUTHORIZED,
+                    "patch": status.HTTP_401_UNAUTHORIZED,
+                    "delete": status.HTTP_401_UNAUTHORIZED,
+                },
+            )
+
+            # Reuse API
+            test_access(
+                url="/test_reuse",
+                action_and_status_code_dict={
+                    "get": status.HTTP_200_OK,
+                    "post": status.HTTP_401_UNAUTHORIZED,
+                    "put": status.HTTP_401_UNAUTHORIZED,
+                    "patch": status.HTTP_401_UNAUTHORIZED,
+                    "delete": status.HTTP_401_UNAUTHORIZED,
+                },
+            )
 
 
 @override_settings(LANGUAGE_CODE="en")
