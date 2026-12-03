@@ -50,6 +50,10 @@ class InformationCategoryAPIAuthorizationAndPermissionTests(
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url)
 
+    def test_anonymous_access_disabled(self):
+        list_url = reverse("application:informationcategory-list")
+        self.assertAnonymousUserAccess(list_url, False)
+
 
 class InformationCategoryTests(TokenAuthMixin, APITestCase):
     def test_list_informatie_categorie(self):
