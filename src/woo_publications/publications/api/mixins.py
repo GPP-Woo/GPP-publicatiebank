@@ -1,4 +1,6 @@
-from django.http import StreamingHttpResponse
+from typing import Final
+
+from django.http import HttpResponseNotModified, StreamingHttpResponse
 from django.utils.http import content_disposition_header
 from django.utils.translation import gettext_lazy as _
 
@@ -21,6 +23,25 @@ from woo_publications.logging.service import (
 
 from ..models import Document
 
+"""Responses of the download action, shared by the application and reuse API."""
+DOWNLOAD_RESPONSES: Final[dict[int | tuple[int, str], OpenApiResponse]] = {
+    (status.HTTP_200_OK, "application/octet-stream"): OpenApiResponse(
+        description=_("The binary file contents."),
+        response=bytes,
+    ),
+    status.HTTP_304_NOT_MODIFIED: OpenApiResponse(
+        description=_(
+            "Not modified - the content still matches an ETag from `If-None-Match`."
+        ),
+    ),
+    status.HTTP_409_CONFLICT: OpenApiResponse(
+        description=_("Conflict - the document is not (yet) available for download."),
+    ),
+    status.HTTP_502_BAD_GATEWAY: OpenApiResponse(
+        description=_("Bad gateway - failure to stream content."),
+    ),
+}
+
 
 class DocumentDownloadMixin:
     @extend_schema(
@@ -31,21 +52,7 @@ class DocumentDownloadMixin:
             "You can only download the content of files that are completely uploaded "
             "in the upstream API."
         ),
-        responses={
-            (status.HTTP_200_OK, "application/octet-stream"): OpenApiResponse(
-                description=_("The binary file contents."),
-                response=bytes,
-            ),
-            status.HTTP_409_CONFLICT: OpenApiResponse(
-                description=_(
-                    "Conflict - the document is not (yet) available for download."
-                ),
-            ),
-            status.HTTP_502_BAD_GATEWAY: OpenApiResponse(
-                description=_("Bad gateway - failure to stream content."),
-            ),
-            status.HTTP_304_NOT_MODIFIED: OpenApiResponse(),
-        },
+        responses=DOWNLOAD_RESPONSES,
         parameters=[
             OpenApiParameter(
                 name="Content-Length",
@@ -69,9 +76,8 @@ class DocumentDownloadMixin:
                 location=OpenApiParameter.HEADER,
                 required=True,
                 description=_(
-                    "A ETag (entity tag) is a identifier which marks the specific "
-                    "version of the Documents content. With the ETag you can verify if "
-                    "a document has changed or not."
+                    "Entity tag of this version of the document. It changes whenever "
+                    "the content changes."
                 ),
                 response=[200],
             ),
@@ -81,11 +87,10 @@ class DocumentDownloadMixin:
                 location=OpenApiParameter.HEADER,
                 required=False,
                 description=_(
-                    "Send Etags you have previously recorded to check if "
-                    "the data has changed. Only if the data has changed will you "
-                    "get a 200 response with the new document contents."
-                    "\n\n The shape provided shape should look as follows: "
-                    '`\'"1230000", "4560000", "7890000"\'`'
+                    "ETags from earlier downloads of this document. If the content "
+                    "still matches one of them, the response is 304 Not Modified "
+                    "without a body; otherwise it is 200 with the content.\n\n"
+                    'Example: `"1230000", "4560000"`'
                 ),
             ),
         ],

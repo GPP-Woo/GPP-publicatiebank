@@ -77,9 +77,9 @@ paths:
         schema:
           type: string
         description: |-
-          Send Etags you have previously recorded to check if the data has changed. Only if the data has changed will you get a 200 response with the new document contents.
+          ETags from earlier downloads of this document. If the content still matches one of them, the response is 304 Not Modified without a body; otherwise it is 200 with the content.
 
-           The shape provided shape should look as follows: `'"1230000", "4560000", "7890000"'`
+          Example: `"1230000", "4560000"`
       - in: path
         name: uuid
         schema:
@@ -105,9 +105,8 @@ paths:
             ETag:
               schema:
                 type: string
-              description: A ETag (entity tag) is a identifier which marks the specific
-                version of the Documents content. With the ETag you can verify if
-                a document has changed or not.
+              description: Entity tag of this version of the document. It changes
+                whenever the content changes.
               required: true
           content:
             application/octet-stream:
@@ -115,12 +114,16 @@ paths:
                 type: string
                 format: binary
           description: De binaire bestandsinhoud.
+        '304':
+          description: Not modified - the content still matches an ETag from `If-None-Match`.
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.
         '502':
           description: Bad gateway - kon de inhoud niet streamen.
-        '304':
-          description: No response body
+        '404':
+          description: Not found - the document does not exist or is not published.
+        '410':
+          description: Gone - the document has been revoked.
   /informatiecategorieen:
     get:
       operationId: informatiecategorieenList

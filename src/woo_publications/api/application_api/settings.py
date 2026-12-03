@@ -36,15 +36,6 @@ in some resources also create/update) the available metadata.
 * [Documents](#tag/Documenten): the actual files/documents that are being
   made public and will be indexed in the search engine(s).
 
-**Catalogi API**
-
-The [Catalogi API](#tag/Catalogi-API) endpoint(s) are an implementation
-detail of how this API works. Client applications do not have to worry about
-them.
-
-They are required to be able to re-use the Documenten API for the actual
-document file storage.
-
 ### Authentication
 
 **API key**
