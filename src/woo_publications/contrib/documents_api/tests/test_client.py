@@ -34,15 +34,11 @@ from zgw_consumers.api_models.constants import VertrouwelijkheidsAanduidingen
 from woo_publications.contrib.catalogi_api.client import (
     get_client as get_catalogi_client,
 )
+from woo_publications.contrib.catalogi_api.tests.constants import DEFAULT_IOT
 from woo_publications.contrib.tests.factories import ServiceFactory
 from woo_publications.utils.tests.vcr import VCRMixin
 
 from ..client import DocumentenClient, DocumentsAPIError, get_client
-
-DOCUMENT_TYPE_URL = (
-    "http://host.docker.internal:8000/catalogi/api/v1/informatieobjecttypen/"
-    "9aeb7501-3f77-4f36-8c8f-d21f47c2d6e8"  # this UUID is in the fixture
-)
 
 
 class DocumentsAPIClientTests(VCRMixin, TestCase):
@@ -55,7 +51,7 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
                     uuid4()
                 ),  # must be unique for the source organisation
                 source_organisation="123456782",
-                document_type_url=DOCUMENT_TYPE_URL,
+                document_type_url=DEFAULT_IOT,
                 creation_date=date.today(),
                 title="Sample document",
                 filesize=1_000,  # in bytes
@@ -94,7 +90,7 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
                     uuid4()
                 ),  # must be unique for the source organisation
                 source_organisation="123456782",
-                document_type_url=DOCUMENT_TYPE_URL,
+                document_type_url=DEFAULT_IOT,
                 creation_date=date.today(),
                 title="File part test",
                 filesize=10,  # in bytes
@@ -131,7 +127,7 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
                     uuid4()
                 ),  # must be unique for the source organisation
                 source_organisation="123456782",
-                document_type_url=DOCUMENT_TYPE_URL,
+                document_type_url=DEFAULT_IOT,
                 creation_date=date.today(),
                 title="File part test",
                 filesize=3,  # in bytes
@@ -196,7 +192,7 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
                     uuid4()
                 ),  # must be unique for the source organisation
                 source_organisation="123456782",
-                document_type_url=DOCUMENT_TYPE_URL,
+                document_type_url=DEFAULT_IOT,
                 creation_date=date.today(),
                 title="Sample document",
                 filesize=1_000,  # in bytes
@@ -287,7 +283,7 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
                     uuid4()
                 ),  # must be unique for the source organisation
                 source_organisation="123456782",
-                document_type_url=DOCUMENT_TYPE_URL,
+                document_type_url=DEFAULT_IOT,
                 creation_date=date.today(),
                 title="File part test",
                 filesize=10,  # in bytes
@@ -312,6 +308,22 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
             self.assertEqual(upstream_response.status_code, 200)
             self.assertEqual(list(streaming_content), [b"1234567890"])
 
+            with self.subTest("Supplying ETag returns 304"):
+                etag = upstream_response.headers["ETag"]
+                upstream_response, streaming_content = client.download_document(
+                    uuid=document.uuid, etags=etag
+                )
+                self.assertEqual(upstream_response.status_code, 304)
+                self.assertEqual(list(streaming_content), [b""])
+                self.assertEqual(upstream_response.headers["ETag"], etag)
+
+            with self.subTest("Supplying wrong ETag returns 200"):
+                upstream_response, streaming_content = client.download_document(
+                    uuid=document.uuid, etags="'huh?'"
+                )
+                self.assertEqual(upstream_response.status_code, 200)
+                self.assertEqual(list(streaming_content), [b"1234567890"])
+
     def test_download_document_none_200_returns_empty_binary(self):
         service = ServiceFactory.build(for_documents_api_docker_compose=True)
 
@@ -322,7 +334,7 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
                     uuid4()
                 ),  # must be unique for the source organisation
                 source_organisation="123456782",
-                document_type_url=DOCUMENT_TYPE_URL,
+                document_type_url=DEFAULT_IOT,
                 creation_date=date.today(),
                 title="File part test",
                 filesize=10,  # in bytes
@@ -333,7 +345,7 @@ class DocumentsAPIClientTests(VCRMixin, TestCase):
             upstream_response, streaming_content = client.download_document(
                 uuid=document.uuid
             )
-            self.assertEqual(upstream_response.status_code, 500)
+            self.assertEqual(upstream_response.status_code, 204)
             self.assertEqual(streaming_content, (b"",))
 
 

@@ -1,14 +1,19 @@
+from typing import assert_never
+
 from django.contrib.postgres.expressions import ArraySubquery
 from django.db.models import OuterRef
 from django.utils.translation import gettext_lazy as _
 
 import structlog
 from drf_spectacular.utils import (
+    OpenApiResponse,
     extend_schema,
     extend_schema_view,
 )
-from rest_framework import viewsets
+from rest_framework import status, viewsets
+from rest_framework.exceptions import NotFound
 
+from woo_publications.api.exceptions import Gone
 from woo_publications.api.pagination import CursorPagination
 from woo_publications.api.permissions import ReuseTokenAuthPermission
 from woo_publications.api.throttling import AnonRateThrottle, ReuseRateThrottle
@@ -20,7 +25,7 @@ from ...models import (
     Topic,
 )
 from ..filters import LastModifiedFilterSet
-from ..mixins import DocumentDownloadMixin
+from ..mixins import DOWNLOAD_RESPONSES, DocumentDownloadMixin
 from ..serializers.document import (
     DocumentReuseSerializer,
 )
@@ -44,6 +49,19 @@ logger = structlog.stdlib.get_logger(__name__)
         summary=_("Retrieve a specific document."),
         description=_("Retrieve a specific document."),
     ),
+    download=extend_schema(
+        responses={
+            **DOWNLOAD_RESPONSES,
+            status.HTTP_404_NOT_FOUND: OpenApiResponse(
+                description=_(
+                    "Not found - the document does not exist or is not published."
+                ),
+            ),
+            status.HTTP_410_GONE: OpenApiResponse(
+                description=_("Gone - the document has been revoked."),
+            ),
+        },
+    ),
 )
 class DocumentViewSet(
     DocumentDownloadMixin,
@@ -61,6 +79,33 @@ class DocumentViewSet(
     pagination_class = CursorPagination
     lookup_field = "uuid"
     lookup_value_converter = "uuid"
+
+    def get_queryset(self):
+        if self.action == "download":
+            return Document.objects.filter(upload_complete=True)
+
+        return super().get_queryset()
+
+    def get_object(self):
+        document = super().get_object()
+
+        if self.action == "download":
+            # The Reuse API's download endpoint may only work with Published Documents
+            # ensure that we raise the appropriate errors for the other 2 document
+            # statuses:
+            # Concept - 404 Not Found
+            # Revoked - 410 Gone
+            match document.publicatiestatus:
+                case PublicationStatusOptions.published:
+                    pass
+                case PublicationStatusOptions.concept:
+                    raise NotFound()
+                case PublicationStatusOptions.revoked:
+                    raise Gone(detail=_("Document has been revoked."))
+                case ever:  # pragma: no cover
+                    assert_never(ever)
+
+        return document
 
 
 @extend_schema(tags=["Publicaties"])

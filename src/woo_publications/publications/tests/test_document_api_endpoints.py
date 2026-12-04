@@ -2091,6 +2091,97 @@ class DocumentDownloadTests(VCRMixin, TokenAuthMixin, APITestCase):
         self.assertEqual(response["Content-Length"], "5")
         self.assertIn("Content-Disposition", response)
         self.assertEqual(response["content-type"], "application/octet-stream")
+        self.assertEqual(
+            response["Cache-Control"], "public, must-revalidate, max-age=0"
+        )
+
+        assert isinstance(response.streaming_content, Iterator)
+        content = b"".join(response.streaming_content)
+        self.assertEqual(content, b"aAaAa")
+
+        with self.subTest("Supplying ETag returns 304"):
+            etag = response.headers["ETag"]
+            response = self.client.get(
+                endpoint, headers=AUDIT_HEADERS | {"If-None-Match": etag}
+            )
+            self.assertEqual(response.status_code, status.HTTP_304_NOT_MODIFIED)
+            self.assertEqual(response.content, b"")
+            self.assertEqual(response["ETag"], etag)
+            self.assertEqual(
+                response["Cache-Control"], "public, must-revalidate, max-age=0"
+            )
+
+        with self.subTest("Supplying wrong ETag returns 200"):
+            response = self.client.get(
+                endpoint, headers=AUDIT_HEADERS | {"If-None-Match": "'huh?'"}
+            )
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            assert isinstance(response, StreamingHttpResponse)
+            assert isinstance(response.streaming_content, Iterator)
+            content = b"".join(response.streaming_content)
+            self.assertEqual(content, b"aAaAa")
+
+    def test_download_concept_document(self):
+        document = DocumentFactory.create(
+            publicatie__informatie_categorieen=[self.information_category],
+            publicatie__publicatiestatus=PublicationStatusOptions.concept,
+            publicatiestatus=PublicationStatusOptions.concept,
+            bestandsomvang=5,
+        )
+        document.register_in_documents_api(
+            build_absolute_uri=lambda path: f"http://host.docker.internal:8000{path}",
+        )
+        assert document.zgw_document is not None
+        document.upload_part_data(
+            uuid=document.zgw_document.file_parts[0].uuid,
+            file=SimpleUploadedFile("dummy.txt", b"aAaAa"),
+        )
+        endpoint = reverse(
+            "application:document-download", kwargs={"uuid": document.uuid}
+        )
+
+        response = self.client.get(endpoint, headers=AUDIT_HEADERS)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        assert isinstance(response, StreamingHttpResponse)
+        self.assertTrue(response.streaming)
+        self.assertEqual(response["Content-Length"], "5")
+        self.assertIn("Content-Disposition", response)
+        self.assertEqual(response["content-type"], "application/octet-stream")
+
+        assert isinstance(response.streaming_content, Iterator)
+        content = b"".join(response.streaming_content)
+        self.assertEqual(content, b"aAaAa")
+
+    def test_download_revoked_document(self):
+        document = DocumentFactory.create(
+            publicatie__informatie_categorieen=[self.information_category],
+            publicatie__publicatiestatus=PublicationStatusOptions.published,
+            bestandsomvang=5,
+        )
+        document.register_in_documents_api(
+            build_absolute_uri=lambda path: f"http://host.docker.internal:8000{path}",
+        )
+        assert document.zgw_document is not None
+        document.upload_part_data(
+            uuid=document.zgw_document.file_parts[0].uuid,
+            file=SimpleUploadedFile("dummy.txt", b"aAaAa"),
+        )
+        # revoke document
+        document.revoke()
+        document.save()
+        endpoint = reverse(
+            "application:document-download", kwargs={"uuid": document.uuid}
+        )
+
+        response = self.client.get(endpoint, headers=AUDIT_HEADERS)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        assert isinstance(response, StreamingHttpResponse)
+        self.assertTrue(response.streaming)
+        self.assertEqual(response["Content-Length"], "5")
+        self.assertIn("Content-Disposition", response)
+        self.assertEqual(response["content-type"], "application/octet-stream")
 
         assert isinstance(response.streaming_content, Iterator)
         content = b"".join(response.streaming_content)

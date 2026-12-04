@@ -1,8 +1,8 @@
 interactions:
 - request:
-    body: '{"identificatie": "f0adde27-1302-48d4-90e3-a5a2f48f7db4", "bronorganisatie":
+    body: '{"identificatie": "802280a7-c956-4275-ac07-db281adef3e0", "bronorganisatie":
       "000000000", "informatieobjecttype": "http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b",
-      "creatiedatum": "2026-09-27", "titel": "teacher", "auteur": "GPP-Woo/GPP-publicatiebank",
+      "creatiedatum": "2026-11-20", "titel": "fine", "auteur": "GPP-Woo/GPP-publicatiebank",
       "status": "definitief", "formaat": "application/octet-stream", "taal": "dut",
       "bestandsnaam": "unknown.bin", "inhoud": null, "bestandsomvang": 5, "beschrijving":
       "", "indicatieGebruiksrecht": false}'
@@ -14,40 +14,40 @@ interactions:
       Connection:
       - keep-alive
       Content-Length:
-      - '517'
+      - '514'
       Content-Type:
       - application/json
       User-Agent:
-      - python-requests/2.34.2
+      - python-requests/2.33.1
     method: POST
     uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten
   response:
     body:
-      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/7ded13aa-b23b-4ef9-bbdc-f21a7236d6ae","identificatie":"f0adde27-1302-48d4-90e3-a5a2f48f7db4","bronorganisatie":"000000000","creatiedatum":"2026-09-27","titel":"teacher","vertrouwelijkheidaanduiding":"openbaar","auteur":"GPP-Woo/GPP-publicatiebank","status":"definitief","formaat":"application/octet-stream","taal":"dut","versie":1,"beginRegistratie":"2026-10-09T18:02:24.867732Z","bestandsnaam":"unknown.bin","inhoud":null,"bestandsomvang":5,"link":"","beschrijving":"","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":null,"integriteit":null,"informatieobjecttype":"http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/4f93af39-8340-4554-ac5a-907120672712","volgnummer":1,"omvang":5,"voltooid":false,"lock":"0461009ebfe340cc90c391efc7a09e99"}],"trefwoorden":[],"lock":"0461009ebfe340cc90c391efc7a09e99"}'
+      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679","identificatie":"802280a7-c956-4275-ac07-db281adef3e0","bronorganisatie":"000000000","creatiedatum":"2026-11-20","titel":"fine","vertrouwelijkheidaanduiding":"openbaar","auteur":"GPP-Woo/GPP-publicatiebank","status":"definitief","formaat":"application/octet-stream","taal":"dut","versie":1,"beginRegistratie":"2026-12-03T11:29:13.926247Z","bestandsnaam":"unknown.bin","inhoud":null,"bestandsomvang":5,"link":"","beschrijving":"","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":null,"integriteit":null,"informatieobjecttype":"http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/e49d196b-49b9-4085-9848-87d16b0433d6","volgnummer":1,"omvang":5,"voltooid":false,"lock":"2f11cb578f31410b92b1d9bfdaf7991e"}],"trefwoorden":[],"inhoudIsVervallen":null,"tonenAanInitiator":false,"isGereedVoorPublicatie":null,"lock":"2f11cb578f31410b92b1d9bfdaf7991e"}'
     headers:
       API-version:
-      - 1.4.2
+      - 1.7.0
       Allow:
       - GET, POST, HEAD, OPTIONS
       Content-Length:
-      - '1128'
+      - '1206'
       Content-Security-Policy:
-      - 'object-src ''none''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com
-        cdnjs.cloudflare.com cdn.jsdelivr.net; default-src ''self''; font-src ''self''
-        fonts.gstatic.com; frame-ancestors ''none''; form-action ''self''; script-src
-        ''self'' ''unsafe-inline'' cdnjs.cloudflare.com cdn.jsdelivr.net; worker-src
-        ''self'' blob:; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly cdnjs.cloudflare.com
-        tile.openstreetmap.org; base-uri ''self'''
+      - 'base-uri ''self''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; object-src ''none''; frame-ancestors ''none''; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; style-src
+        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
+        font-src ''self'' fonts.gstatic.com; frame-src ''self''; default-src ''self'';
+        form-action ''self''; worker-src ''self'' blob:'
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
       - same-origin
       Location:
-      - http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/7ded13aa-b23b-4ef9-bbdc-f21a7236d6ae
+      - http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679
       Referrer-Policy:
       - same-origin
       Vary:
-      - origin, Cookie
+      - Accept, origin, Cookie
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
@@ -59,12 +59,12 @@ interactions:
     body: !!python/object/new:_io.BytesIO
       state: !!python/tuple
       - !!binary |
-        LS0wYzFlODNiOTY5YWQ0YmJjYWZiMmYxODUzMTUwMzhjNA0KQ29udGVudC1EaXNwb3NpdGlvbjog
-        Zm9ybS1kYXRhOyBuYW1lPSJsb2NrIg0KDQowNDYxMDA5ZWJmZTM0MGNjOTBjMzkxZWZjN2EwOWU5
-        OQ0KLS0wYzFlODNiOTY5YWQ0YmJjYWZiMmYxODUzMTUwMzhjNA0KQ29udGVudC1EaXNwb3NpdGlv
+        LS1iNTg4M2U0NmViYzY0Y2FiYWY3NzQ5OTNmMTNjNTJlMw0KQ29udGVudC1EaXNwb3NpdGlvbjog
+        Zm9ybS1kYXRhOyBuYW1lPSJsb2NrIg0KDQoyZjExY2I1NzhmMzE0MTBiOTJiMWQ5YmZkYWY3OTkx
+        ZQ0KLS1iNTg4M2U0NmViYzY0Y2FiYWY3NzQ5OTNmMTNjNTJlMw0KQ29udGVudC1EaXNwb3NpdGlv
         bjogZm9ybS1kYXRhOyBuYW1lPSJpbmhvdWQiOyBmaWxlbmFtZT0icGFydC5iaW4iDQpDb250ZW50
-        LVR5cGU6IGFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbQ0KDQphQWFBYQ0KLS0wYzFlODNiOTY5YWQ0
-        YmJjYWZiMmYxODUzMTUwMzhjNC0tDQo=
+        LVR5cGU6IGFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbQ0KDQphQWFBYQ0KLS1iNTg4M2U0NmViYzY0
+        Y2FiYWY3NzQ5OTNmMTNjNTJlMy0tDQo=
       - 0
       - null
     headers:
@@ -77,28 +77,28 @@ interactions:
       Content-Length:
       - '308'
       Content-Type:
-      - multipart/form-data; boundary=0c1e83b969ad4bbcafb2f185315038c4
+      - multipart/form-data; boundary=b5883e46ebc64cabaf774993f13c52e3
       User-Agent:
-      - python-requests/2.34.2
+      - python-requests/2.33.1
     method: PUT
-    uri: http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/4f93af39-8340-4554-ac5a-907120672712
+    uri: http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/e49d196b-49b9-4085-9848-87d16b0433d6
   response:
     body:
-      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/4f93af39-8340-4554-ac5a-907120672712","volgnummer":1,"omvang":5,"voltooid":true,"lock":"0461009ebfe340cc90c391efc7a09e99"}'
+      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/e49d196b-49b9-4085-9848-87d16b0433d6","volgnummer":1,"omvang":5,"voltooid":true,"lock":"2f11cb578f31410b92b1d9bfdaf7991e"}'
     headers:
       API-version:
-      - 1.4.2
+      - 1.7.0
       Allow:
       - PUT, OPTIONS
       Content-Length:
       - '199'
       Content-Security-Policy:
-      - 'object-src ''none''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com
-        cdnjs.cloudflare.com cdn.jsdelivr.net; default-src ''self''; font-src ''self''
-        fonts.gstatic.com; frame-ancestors ''none''; form-action ''self''; script-src
-        ''self'' ''unsafe-inline'' cdnjs.cloudflare.com cdn.jsdelivr.net; worker-src
-        ''self'' blob:; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly cdnjs.cloudflare.com
-        tile.openstreetmap.org; base-uri ''self'''
+      - 'base-uri ''self''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; object-src ''none''; frame-ancestors ''none''; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; style-src
+        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
+        font-src ''self'' fonts.gstatic.com; frame-src ''self''; default-src ''self'';
+        form-action ''self''; worker-src ''self'' blob:'
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
@@ -124,36 +124,36 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - python-requests/2.34.2
+      - python-requests/2.33.1
     method: GET
-    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/7ded13aa-b23b-4ef9-bbdc-f21a7236d6ae
+    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679
   response:
     body:
-      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/7ded13aa-b23b-4ef9-bbdc-f21a7236d6ae","identificatie":"f0adde27-1302-48d4-90e3-a5a2f48f7db4","bronorganisatie":"000000000","creatiedatum":"2026-09-27","titel":"teacher","vertrouwelijkheidaanduiding":"openbaar","auteur":"GPP-Woo/GPP-publicatiebank","status":"definitief","formaat":"application/octet-stream","taal":"dut","versie":1,"beginRegistratie":"2026-10-09T18:02:24.867732Z","bestandsnaam":"unknown.bin","inhoud":null,"bestandsomvang":5,"link":"","beschrijving":"","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":null,"integriteit":null,"informatieobjecttype":"http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/4f93af39-8340-4554-ac5a-907120672712","volgnummer":1,"omvang":5,"voltooid":true,"lock":"0461009ebfe340cc90c391efc7a09e99"}],"trefwoorden":[],"_expand":{}}'
+      string: '{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679","identificatie":"802280a7-c956-4275-ac07-db281adef3e0","bronorganisatie":"000000000","creatiedatum":"2026-11-20","titel":"fine","vertrouwelijkheidaanduiding":"openbaar","auteur":"GPP-Woo/GPP-publicatiebank","status":"definitief","formaat":"application/octet-stream","taal":"dut","versie":1,"beginRegistratie":"2026-12-03T11:29:13.926247Z","bestandsnaam":"unknown.bin","inhoud":null,"bestandsomvang":5,"link":"","beschrijving":"","ontvangstdatum":null,"verzenddatum":null,"indicatieGebruiksrecht":false,"verschijningsvorm":"","ondertekening":null,"integriteit":null,"informatieobjecttype":"http://openzaak.docker.internal:8001/catalogi/api/v1/informatieobjecttypen/ed78b0dc-e5d6-4259-9eae-04e02be2167b","locked":true,"bestandsdelen":[{"url":"http://openzaak.docker.internal:8001/documenten/api/v1/bestandsdelen/e49d196b-49b9-4085-9848-87d16b0433d6","volgnummer":1,"omvang":5,"voltooid":true,"lock":"2f11cb578f31410b92b1d9bfdaf7991e"}],"trefwoorden":[],"inhoudIsVervallen":null,"tonenAanInitiator":false,"isGereedVoorPublicatie":null,"_expand":{}}'
     headers:
       API-version:
-      - 1.4.2
+      - 1.7.0
       Allow:
       - GET, PUT, PATCH, DELETE, HEAD, OPTIONS
       Content-Length:
-      - '1098'
+      - '1176'
       Content-Security-Policy:
-      - 'object-src ''none''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com
-        cdnjs.cloudflare.com cdn.jsdelivr.net; default-src ''self''; font-src ''self''
-        fonts.gstatic.com; frame-ancestors ''none''; form-action ''self''; script-src
-        ''self'' ''unsafe-inline'' cdnjs.cloudflare.com cdn.jsdelivr.net; worker-src
-        ''self'' blob:; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly cdnjs.cloudflare.com
-        tile.openstreetmap.org; base-uri ''self'''
+      - 'base-uri ''self''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; object-src ''none''; frame-ancestors ''none''; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; style-src
+        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
+        font-src ''self'' fonts.gstatic.com; frame-src ''self''; default-src ''self'';
+        form-action ''self''; worker-src ''self'' blob:'
       Content-Type:
       - application/json
       Cross-Origin-Opener-Policy:
       - same-origin
       ETag:
-      - '"183168ce61b1c1b5bb5ce8aec6cd4f84"'
+      - '"857c39ef7103fb3261b57ff5b76d902d"'
       Referrer-Policy:
       - same-origin
       Vary:
-      - origin, Cookie
+      - Accept, origin, Cookie
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
@@ -162,7 +162,7 @@ interactions:
       code: 200
       message: OK
 - request:
-    body: '{"lock": "0461009ebfe340cc90c391efc7a09e99"}'
+    body: '{"lock": "2f11cb578f31410b92b1d9bfdaf7991e"}'
     headers:
       Accept:
       - '*/*'
@@ -175,32 +175,32 @@ interactions:
       Content-Type:
       - application/json
       User-Agent:
-      - python-requests/2.34.2
+      - python-requests/2.33.1
     method: POST
-    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/7ded13aa-b23b-4ef9-bbdc-f21a7236d6ae/unlock
+    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679/unlock
   response:
     body:
       string: ''
     headers:
       API-version:
-      - 1.4.2
+      - 1.7.0
       Allow:
       - POST, OPTIONS
       Content-Length:
       - '0'
       Content-Security-Policy:
-      - 'object-src ''none''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com
-        cdnjs.cloudflare.com cdn.jsdelivr.net; default-src ''self''; font-src ''self''
-        fonts.gstatic.com; frame-ancestors ''none''; form-action ''self''; script-src
-        ''self'' ''unsafe-inline'' cdnjs.cloudflare.com cdn.jsdelivr.net; worker-src
-        ''self'' blob:; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly cdnjs.cloudflare.com
-        tile.openstreetmap.org; base-uri ''self'''
+      - 'base-uri ''self''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; object-src ''none''; frame-ancestors ''none''; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; style-src
+        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
+        font-src ''self'' fonts.gstatic.com; frame-src ''self''; default-src ''self'';
+        form-action ''self''; worker-src ''self'' blob:'
       Cross-Origin-Opener-Policy:
       - same-origin
       Referrer-Policy:
       - same-origin
       Vary:
-      - origin, Cookie
+      - Accept, origin, Cookie
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
@@ -218,9 +218,9 @@ interactions:
       Connection:
       - keep-alive
       User-Agent:
-      - python-requests/2.34.2
+      - python-requests/2.33.1
     method: GET
-    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/7ded13aa-b23b-4ef9-bbdc-f21a7236d6ae/download
+    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679/download
   response:
     body:
       string: aAaAa
@@ -228,28 +228,130 @@ interactions:
       Allow:
       - GET, HEAD, OPTIONS
       Content-Disposition:
-      - attachment; filename="unknown_v9ZcQx2.bin"
+      - attachment; filename="unknown.bin"
       Content-Length:
       - '5'
       Content-Security-Policy:
-      - 'object-src ''none''; style-src ''self'' ''unsafe-inline'' fonts.googleapis.com
-        cdnjs.cloudflare.com cdn.jsdelivr.net; default-src ''self''; font-src ''self''
-        fonts.gstatic.com; frame-ancestors ''none''; form-action ''self''; script-src
-        ''self'' ''unsafe-inline'' cdnjs.cloudflare.com cdn.jsdelivr.net; worker-src
-        ''self'' blob:; frame-src ''self''; img-src ''self'' data: cdn.redoc.ly cdnjs.cloudflare.com
-        tile.openstreetmap.org; base-uri ''self'''
+      - 'base-uri ''self''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; object-src ''none''; frame-ancestors ''none''; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; style-src
+        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
+        font-src ''self'' fonts.gstatic.com; frame-src ''self''; default-src ''self'';
+        form-action ''self''; worker-src ''self'' blob:'
       Content-Type:
       - application/octet-stream
       Cross-Origin-Opener-Policy:
       - same-origin
       ETag:
-      - '"bfc2bf317a4168f132982a7d797bab8a"'
+      - '"d570e30fb2fdbe5cdcbfaaa72d7f82c9"'
       Last-Modified:
-      - Fri, 09 Oct 2026 18:02:24 GMT
+      - Thu, 03 Dec 2026 11:29:14 GMT
       Referrer-Policy:
       - same-origin
       Vary:
-      - origin, Cookie
+      - Accept, origin, Cookie
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate, br
+      Connection:
+      - keep-alive
+      If-None-Match:
+      - '"d570e30fb2fdbe5cdcbfaaa72d7f82c9"'
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679/download
+  response:
+    body:
+      string: ''
+    headers:
+      Allow:
+      - GET, HEAD, OPTIONS
+      Content-Disposition:
+      - attachment; filename="unknown.bin"
+      Content-Length:
+      - '5'
+      Content-Security-Policy:
+      - 'base-uri ''self''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; object-src ''none''; frame-ancestors ''none''; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; style-src
+        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
+        font-src ''self'' fonts.gstatic.com; frame-src ''self''; default-src ''self'';
+        form-action ''self''; worker-src ''self'' blob:'
+      Content-Type:
+      - application/octet-stream
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      ETag:
+      - '"d570e30fb2fdbe5cdcbfaaa72d7f82c9"'
+      Last-Modified:
+      - Thu, 03 Dec 2026 11:29:14 GMT
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept, origin, Cookie
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - DENY
+    status:
+      code: 304
+      message: Not Modified
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate, br
+      Connection:
+      - keep-alive
+      If-None-Match:
+      - '''huh?'''
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: http://openzaak.docker.internal:8001/documenten/api/v1/enkelvoudiginformatieobjecten/6e2a58fc-f4da-4286-8fac-edd1dcbb7679/download
+  response:
+    body:
+      string: aAaAa
+    headers:
+      Allow:
+      - GET, HEAD, OPTIONS
+      Content-Disposition:
+      - attachment; filename="unknown.bin"
+      Content-Length:
+      - '5'
+      Content-Security-Policy:
+      - 'base-uri ''self''; script-src ''self'' ''unsafe-inline'' cdnjs.cloudflare.com
+        cdn.jsdelivr.net; object-src ''none''; frame-ancestors ''none''; img-src ''self''
+        data: cdn.redoc.ly cdnjs.cloudflare.com tile.openstreetmap.org; style-src
+        ''self'' ''unsafe-inline'' fonts.googleapis.com cdnjs.cloudflare.com cdn.jsdelivr.net;
+        font-src ''self'' fonts.gstatic.com; frame-src ''self''; default-src ''self'';
+        form-action ''self''; worker-src ''self'' blob:'
+      Content-Type:
+      - application/octet-stream
+      Cross-Origin-Opener-Policy:
+      - same-origin
+      ETag:
+      - '"d570e30fb2fdbe5cdcbfaaa72d7f82c9"'
+      Last-Modified:
+      - Thu, 03 Dec 2026 11:29:14 GMT
+      Referrer-Policy:
+      - same-origin
+      Vary:
+      - Accept, origin, Cookie
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:

@@ -264,9 +264,13 @@ class DocumentenClient(NLXClient):
         )
         response.raise_for_status()
 
-    def download_document(self, *, uuid: UUID) -> tuple[Response, Iterable[bytes]]:
+    def download_document(
+        self, *, uuid: UUID, etags: str = ""
+    ) -> tuple[Response, Iterable[bytes]]:
         endpoint = f"enkelvoudiginformatieobjecten/{uuid}/download"
-        upstream_response = self.get(endpoint, stream=True)
+        upstream_response = self.get(
+            endpoint, stream=True, headers={"If-None-Match": etags} if etags else {}
+        )
 
         if upstream_response.status_code != status.HTTP_200_OK:
             return upstream_response, (b"",)

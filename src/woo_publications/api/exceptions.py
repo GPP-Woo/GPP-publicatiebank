@@ -12,3 +12,8 @@ class Conflict(APIException):
 class BadGateway(APIException):
     status_code = status.HTTP_502_BAD_GATEWAY
     default_detail = _("Bad gateway.")
+
+
+class Gone(APIException):
+    status_code = status.HTTP_410_GONE
+    default_detail = _("Gone")

@@ -72,6 +72,20 @@ paths:
         Je kan enkel bestanden downloaden waarvan de upload naar de achterliggende Documenten-API voltooid is.
       summary: Download de binaire bestandsdata
       parameters:
+      - in: header
+        name: If-None-Match
+        schema:
+          type: string
+        description: |+
+          ETags from earlier downloads of this document. If the content still matches one of them, the response is 304 Not Modified without a body; otherwise it is 200 with the content.
+
+        examples:
+          SingularETags:
+            value: '"a8f3c91d7e2b6045f9a1d83c6b7e204f"'
+            summary: Singular ETags
+          MultipleETags:
+            value: '"4d92e7a1c8f3056b2e9d41a7f6c8305b", "b7e1d4c9038a62f5d1b9e740c6a3285f"'
+            summary: Multiple ETags
       - in: path
         name: uuid
         schema:
@@ -94,16 +108,37 @@ paths:
                 type: string
               description: Markeert het bestand als 'bijlage' en bevat de bestandsnaam
                 van het document.
+            ETag:
+              schema:
+                type: string
+              description: Entity tag of this version of the document. It changes
+                whenever the content changes.
+              required: true
+            Cache-Control:
+              schema:
+                type: string
+              description: '`public, must-revalidate, max-age=0`'
           content:
             application/octet-stream:
               schema:
                 type: string
                 format: binary
           description: De binaire bestandsinhoud.
+        '304':
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: '`public, must-revalidate, max-age=0`'
+          description: Not modified - the content still matches an ETag from `If-None-Match`.
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.
         '502':
           description: Bad gateway - kon de inhoud niet streamen.
+        '404':
+          description: Not found - the document does not exist or is not published.
+        '410':
+          description: Gone - the document has been revoked.
   /informatiecategorieen:
     get:
       operationId: informatiecategorieenList
