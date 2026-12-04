@@ -628,8 +628,10 @@ def update_document_informatieobjecttype(
 
 @app.task
 def revoke_inzage_procedure_publications():
+    # The inzagetermijn runs up to and including datum_einde_inzagetermijn (#548),
+    # so revoke from the next (local) day on.
     publications = Publication.objects.filter(
-        inzageprocedure__datum_einde_inzagetermijn__lte=timezone.now(),
+        inzageprocedure__datum_einde_inzagetermijn__lt=timezone.now(),
         inzageprocedure__automatisch_intrekken=True,
         publicatiestatus=PublicationStatusOptions.published,
     )
