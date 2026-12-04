@@ -76,10 +76,16 @@ paths:
         name: If-None-Match
         schema:
           type: string
-        description: |-
+        description: |+
           ETags from earlier downloads of this document. If the content still matches one of them, the response is 304 Not Modified without a body; otherwise it is 200 with the content.
 
-          Example: `"1230000", "4560000"`
+        examples:
+          SingularETags:
+            value: '"a8f3c91d7e2b6045f9a1d83c6b7e204f"'
+            summary: Singular ETags
+          MultipleETags:
+            value: '"4d92e7a1c8f3056b2e9d41a7f6c8305b", "b7e1d4c9038a62f5d1b9e740c6a3285f"'
+            summary: Multiple ETags
       - in: path
         name: uuid
         schema:
@@ -111,7 +117,7 @@ paths:
             Cache-Control:
               schema:
                 type: string
-                default: public, must-revalidate
+              description: '`public, must-revalidate, max-age=0`'
           content:
             application/octet-stream:
               schema:
@@ -123,7 +129,7 @@ paths:
             Cache-Control:
               schema:
                 type: string
-                default: public, must-revalidate
+              description: '`public, must-revalidate, max-age=0`'
           description: Not modified - the content still matches an ETag from `If-None-Match`.
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.

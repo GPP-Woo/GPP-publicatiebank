@@ -5,6 +5,7 @@ from django.utils.http import content_disposition_header
 from django.utils.translation import gettext_lazy as _
 
 from drf_spectacular.utils import (
+    OpenApiExample,
     OpenApiParameter,
     OpenApiResponse,
     extend_schema,
@@ -85,7 +86,7 @@ class DocumentDownloadMixin:
                 name="Cache-Control",
                 type=str,
                 location=OpenApiParameter.HEADER,
-                default="public, must-revalidate",
+                description=_("`public, must-revalidate, max-age=0`"),
                 response=[200, 304],
             ),
             OpenApiParameter(
@@ -97,8 +98,20 @@ class DocumentDownloadMixin:
                     "ETags from earlier downloads of this document. If the content "
                     "still matches one of them, the response is 304 Not Modified "
                     "without a body; otherwise it is 200 with the content.\n\n"
-                    'Example: `"1230000", "4560000"`'
                 ),
+                examples=[
+                    OpenApiExample(
+                        value='"a8f3c91d7e2b6045f9a1d83c6b7e204f"',
+                        name="Singular ETags",
+                    ),
+                    OpenApiExample(
+                        value=(
+                            '"4d92e7a1c8f3056b2e9d41a7f6c8305b", '
+                            '"b7e1d4c9038a62f5d1b9e740c6a3285f"'
+                        ),
+                        name="Multiple ETags",
+                    ),
+                ],
             ),
         ],
     )
@@ -124,7 +137,10 @@ class DocumentDownloadMixin:
 
         # forward the upstream validator, if any; a 304 must repeat it (RFC 9110 15.4.5)
         etag_header = (
-            {"ETag": etag, "Cache-Control": "public, must-revalidate"}
+            {
+                "ETag": etag,
+                "Cache-Control": "public, must-revalidate, max-age=0",
+            }
             if (etag := upstream_response.headers.get("ETag"))
             else {"Cache-Control": "public, must-revalidate"}
         )
