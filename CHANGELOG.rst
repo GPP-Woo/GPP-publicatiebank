@@ -2,6 +2,32 @@
 Release notes
 =============
 
+3.0.1 (2026-12-07)
+==================
+
+Bugfix release. Publications with an inspection procedure are no longer revoked a day
+early, inspection procedures can have "Anders / Geen" as available legal procedure and
+Pillow is upgraded for security fixes.
+
+Features
+--------
+
+* [:issue:`547`] Inspection procedures can now have "Anders / Geen" (``ander``) as
+  available legal procedure, in the admin and the API. For it, the reaction form URL is
+  not filled in from the global configuration.
+
+Bugfixes
+--------
+
+* [:issue:`548`] Publications are now revoked automatically on the day after the
+  inspection period ends. Before, they were revoked on its last day.
+
+Project maintenance
+-------------------
+
+* [:issue:`538`] Upgraded Pillow to 13.0.0, which fixes critical heap overflows in the
+  JPEG and FlashPix decoders (GHSA-8g5g-8vmr-9782, GHSA-5x8w-8jj5-q52h).
+
 3.0.0 (2026-10-26)
 ==================
 
