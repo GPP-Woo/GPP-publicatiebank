@@ -464,7 +464,7 @@ class InzageProcedureApiTests(TokenAuthMixin, APITestCase):
         ):
             inzage_procedure_will_not_update = InzageProcedureFactory.create()
             detail_url = reverse(
-                "application:inzageprocedure-detail",
+                "api:inzageprocedure-detail",
                 kwargs={"uuid": str(inzage_procedure_will_not_update.uuid)},
             )
 
