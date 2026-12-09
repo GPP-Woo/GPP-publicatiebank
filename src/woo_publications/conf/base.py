@@ -391,6 +391,7 @@ SPECTACULAR_SETTINGS = {
         "drf_spectacular.hooks.postprocess_schema_enums",
         "drf_spectacular.contrib.djangorestframework_camel_case.camelize_serializer_fields",
         "maykin_common.drf_spectacular.hooks.remove_invalid_url_defaults",
+        "woo_publications.api.drf_spectacular.hooks.automatic_tag_inclusion",
     ],
     "SERVE_INCLUDE_SCHEMA": False,
     "CAMELIZE_NAMES": True,
