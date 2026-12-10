@@ -1,8 +1,10 @@
-from typing import Any, assert_never
+import unittest
+from typing import TYPE_CHECKING, Any, assert_never
 
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from woo_publications.config.models import GlobalConfiguration
 from woo_publications.typing import JSONObject
 
 from ..constants import ApiOptions
@@ -14,9 +16,15 @@ AUDIT_HEADERS = {
     "AUDIT_REMARKS": "remark",
 }
 
+_TestCaseMixinBase = unittest.TestCase if TYPE_CHECKING else object
 
-class APIKeyUnAuthorizedMixin:
+
+class APIKeyUnAuthorizedMixin(_TestCaseMixinBase):
     client: APIClient
+
+    def setUp(self):
+        super().setUp()
+        self.addCleanup(GlobalConfiguration.clear_cache)
 
     def assertWrongApiKeyProhibitsGetEndpointAccess(
         self, url, api_access_granted: ApiOptions = ApiOptions.application
@@ -40,27 +48,17 @@ class APIKeyUnAuthorizedMixin:
             case _:
                 assert_never(api_access_granted)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "no token given"
-        ):
+        with self.subTest("no token given"):
             response = self.client.get(url, headers=AUDIT_HEADERS)
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "none existing token"
-        ):
+        with self.subTest("none existing token"):
             response = self.client.get(
                 url, headers={"Authorization": "Token broken", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with no permission"
-        ):
+        with self.subTest("token with no permission"):
             response = self.client.get(
                 url,
                 headers={
@@ -68,23 +66,15 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong permission"
-        ):
+        with self.subTest("token with wrong permission"):
             response = self.client.get(
                 url, headers={"Authorization": f"Token {write_token}", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong api access"
-        ):
+        with self.subTest("token with wrong api access"):
             response = self.client.get(
                 url,
                 headers={
@@ -92,9 +82,7 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
     def assertWrongApiKeyProhibitsPostEndpointAccess(
         self, url, api_access_granted: ApiOptions = ApiOptions.application
@@ -118,27 +106,17 @@ class APIKeyUnAuthorizedMixin:
             case _:
                 assert_never(api_access_granted)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "no token given"
-        ):
+        with self.subTest("no token given"):
             response = self.client.post(url, headers=AUDIT_HEADERS)
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "none existing token"
-        ):
+        with self.subTest("none existing token"):
             response = self.client.post(
                 url, headers={"Authorization": "Token broken", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with no permission"
-        ):
+        with self.subTest("token with no permission"):
             response = self.client.post(
                 url,
                 headers={
@@ -146,23 +124,15 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong permission"
-        ):
+        with self.subTest("token with wrong permission"):
             response = self.client.post(
                 url, headers={"Authorization": f"Token {read_token}", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong api access"
-        ):
+        with self.subTest("token with wrong api access"):
             response = self.client.post(
                 url,
                 headers={
@@ -170,9 +140,7 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
     def assertWrongApiKeyProhibitsPatchEndpointAccess(
         self, url, api_access_granted: ApiOptions = ApiOptions.application
@@ -196,27 +164,17 @@ class APIKeyUnAuthorizedMixin:
             case _:
                 assert_never(api_access_granted)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "no token given"
-        ):
+        with self.subTest("no token given"):
             response = self.client.patch(url, headers=AUDIT_HEADERS)
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "none existing token"
-        ):
+        with self.subTest("none existing token"):
             response = self.client.patch(
                 url, headers={"Authorization": "Token broken", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with no permission"
-        ):
+        with self.subTest("token with no permission"):
             response = self.client.patch(
                 url,
                 headers={
@@ -224,23 +182,15 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong permission"
-        ):
+        with self.subTest("token with wrong permission"):
             response = self.client.patch(
                 url, headers={"Authorization": f"Token {read_token}", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong api access"
-        ):
+        with self.subTest("token with wrong api access"):
             response = self.client.patch(
                 url,
                 headers={
@@ -248,9 +198,7 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
     def assertWrongApiKeyProhibitsPutEndpointAccess(
         self, url, api_access_granted: ApiOptions = ApiOptions.application
@@ -274,27 +222,17 @@ class APIKeyUnAuthorizedMixin:
             case _:
                 assert_never(api_access_granted)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "no token given"
-        ):
+        with self.subTest("no token given"):
             response = self.client.put(url, headers=AUDIT_HEADERS)
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "none existing token"
-        ):
+        with self.subTest("none existing token"):
             response = self.client.put(
                 url, headers={"Authorization": "Token broken", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with no permission"
-        ):
+        with self.subTest("token with no permission"):
             response = self.client.put(
                 url,
                 headers={
@@ -302,23 +240,15 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong permission"
-        ):
+        with self.subTest("token with wrong permission"):
             response = self.client.put(
                 url, headers={"Authorization": f"Token {read_token}", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong api access"
-        ):
+        with self.subTest("token with wrong api access"):
             response = self.client.put(
                 url,
                 headers={
@@ -326,9 +256,7 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
     def assertWrongApiKeyProhibitsDeleteEndpointAccess(
         self, url, api_access_granted: ApiOptions = ApiOptions.application
@@ -352,27 +280,17 @@ class APIKeyUnAuthorizedMixin:
             case _:
                 assert_never(api_access_granted)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "no token given"
-        ):
+        with self.subTest("no token given"):
             response = self.client.delete(url, headers=AUDIT_HEADERS)
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "none existing token"
-        ):
+        with self.subTest("none existing token"):
             response = self.client.delete(
                 url, headers={"Authorization": "Token broken", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_401_UNAUTHORIZED
-            )
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with no permission"
-        ):
+        with self.subTest("token with no permission"):
             response = self.client.delete(
                 url,
                 headers={
@@ -380,23 +298,15 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong permission"
-        ):
+        with self.subTest("token with wrong permission"):
             response = self.client.delete(
                 url, headers={"Authorization": f"Token {read_token}", **AUDIT_HEADERS}
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
-            )
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
-        with self.subTest(  # pyright: ignore[reportAttributeAccessIssue]
-            "token with wrong api access"
-        ):
+        with self.subTest("token with wrong api access"):
             response = self.client.delete(
                 url,
                 headers={
@@ -404,8 +314,25 @@ class APIKeyUnAuthorizedMixin:
                     **AUDIT_HEADERS,
                 },
             )
-            self.assertEqual(  # pyright: ignore[reportAttributeAccessIssue]
-                response.status_code, status.HTTP_403_FORBIDDEN
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+    def assertAnonymousUserAccess(self, url: str, allowed_access: bool = False):
+        with self.subTest("anonymous user access disabled"):
+            response = self.client.get(url, headers=AUDIT_HEADERS)
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+        GlobalConfiguration.objects.update_or_create(
+            pk=GlobalConfiguration.singleton_instance_id,
+            defaults={
+                "allow_anonymous_for_reuse": True,
+            },
+        )
+
+        with self.subTest("anonymous user access enabled"):
+            response = self.client.get(url, headers=AUDIT_HEADERS)
+            self.assertEqual(
+                response.status_code,
+                status.HTTP_200_OK if allowed_access else status.HTTP_401_UNAUTHORIZED,
             )
 
 
@@ -440,7 +367,7 @@ class APITestCaseMixin:
             )
 
 
-class TokenAuthMixin:
+class TokenAuthMixin(_TestCaseMixinBase):
     client: APIClient
 
     @classmethod
@@ -452,6 +379,6 @@ class TokenAuthMixin:
         )
 
     def setUp(self):
-        super().setUp()  # pyright: ignore[reportAttributeAccessIssue]
+        super().setUp()
 
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token_auth.raw_token}")

@@ -110,6 +110,10 @@ class DocumentApiAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITes
         self.assertWrongApiKeyProhibitsPatchEndpointAccess(detail_url)
         self.assertWrongApiKeyProhibitsPostEndpointAccess(list_url)
 
+    def test_anonymous_access_disabled(self):
+        list_url = reverse("application:document-list")
+        self.assertAnonymousUserAccess(list_url, False)
+
 
 class DocumentApiReadTestsCase(TokenAuthMixin, APITestCaseMixin, APITestCase):
     @classmethod

@@ -47,6 +47,10 @@ class ThemeAPIAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITestCa
         self.assertWrongApiKeyProhibitsGetEndpointAccess(list_url)
         self.assertWrongApiKeyProhibitsGetEndpointAccess(detail_url)
 
+    def test_anonymous_access_disabled(self):
+        list_url = reverse("application:theme-list")
+        self.assertAnonymousUserAccess(list_url, False)
+
 
 class ThemeTests(TokenAuthMixin, APITestCase):
     def test_list_theme(self):
