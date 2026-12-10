@@ -3,12 +3,12 @@ from tempfile import NamedTemporaryFile
 
 from django.conf import settings
 from django.core.management import call_command
-from django.test import SimpleTestCase
+from django.test import TestCase
 
 from parametrize.parametrize import parametrize
 
 
-class SpectacularForApiTestCase(SimpleTestCase):
+class SpectacularForApiTestCase(TestCase):
     @parametrize("component", ["application", "reuse"])
     def test_oas_generation(self, component: str):
         oas_file = (

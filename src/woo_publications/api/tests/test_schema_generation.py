@@ -1,10 +1,10 @@
 from rest_framework import status
-from rest_framework.test import APISimpleTestCase
+from rest_framework.test import APITestCase
 
 from woo_publications.api.utils import api_reverse
 
 
-class APIschemaGenerationTests(APISimpleTestCase):
+class APIschemaGenerationTests(APITestCase):
     def test_schema_endpoint(self):
         # kitchensink test - request the API schema which should process all (custom)
         # hooks and extensions
