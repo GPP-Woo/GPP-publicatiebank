@@ -158,14 +158,13 @@ class TokenAuthPermissionTests(URLPatternsTestCase, APITestCase):
         self.addCleanup(GlobalConfiguration.clear_cache)
 
     @parametrize(
-        "api_access,permissions,api,method",
-        list(
-            product(
-                subsets(ApiOptions),
-                subsets(PermissionOptions),
-                ApiOptions,
-                ["GET", "HEAD", "OPTIONS", "POST", "PUT", "PATCH", "DELETE"],
-            )
+        "api_access,permissions,api,method,allow_anonymous",
+        product(
+            subsets(ApiOptions),
+            subsets(PermissionOptions),
+            ApiOptions,
+            ["GET", "HEAD", "OPTIONS", "POST", "PUT", "PATCH", "DELETE"],
+            [False, True],
         ),
     )
     def test_has_permission(
@@ -174,7 +173,13 @@ class TokenAuthPermissionTests(URLPatternsTestCase, APITestCase):
         permissions: list[PermissionOptions],
         api: ApiOptions,
         method: str,
+        allow_anonymous: bool,
     ):
+        GlobalConfiguration.objects.update_or_create(
+            pk=GlobalConfiguration.singleton_instance_id,
+            defaults={"allow_anonymous_for_reuse": allow_anonymous},
+        )
+
         match api:
             case ApiOptions.application:
                 permission_class = (
@@ -207,7 +212,15 @@ class TokenAuthPermissionTests(URLPatternsTestCase, APITestCase):
             request=request, view=permission_view
         )
 
-        self.assertEqual(result, api in api_access and permission in permissions)
+        self.assertEqual(
+            result,
+            (api in api_access and permission in permissions)
+            or (
+                allow_anonymous
+                and api == ApiOptions.reuse
+                and permission == PermissionOptions.read
+            ),
+        )
 
     @parametrize(
         "action,url",
