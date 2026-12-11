@@ -3,9 +3,12 @@ from datetime import date
 from django.urls import reverse
 
 from freezegun.api import freeze_time
+from parametrize.parametrize import parametrize
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+from ..constants import ApiOptions, PermissionOptions
+from ..models import Application
 from .factories import TokenAuthFactory
 
 TODAY = date(2026, 12, 2)
@@ -29,25 +32,42 @@ class LastUsedTests(APITestCase):
         self.assertEqual(application.last_used_on, TODAY)
 
     def test_unknown_key_stamps_nothing(self):
-        # a fix that stamps on every attempt passes the other tests
-        application = TokenAuthFactory.create(
-            read_permission=True, reuse_api_access=True
-        )
+        # a fix that stamps every key on any request passes the other tests
+        TokenAuthFactory.create(read_permission=True, reuse_api_access=True)
 
         response = self.client.get(
             reverse("reuse:publication-list"),
             headers={"Authorization": "Token does-not-exist"},
         )
 
+        # refused at authentication, not before it, or nothing below is checked
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-        application.refresh_from_db()
-        self.assertIsNone(application.last_used_on)
+        self.assertEqual(
+            list(Application.objects.values_list("last_used_on", flat=True)), [None]
+        )
 
-    def test_expired_key_is_stamped(self):
+    @parametrize(
+        "permission,api,expire_date,status_code",
+        [
+            # expired
+            (PermissionOptions.read, ApiOptions.reuse, TODAY, 401),
+            # no access to this API
+            (PermissionOptions.read, ApiOptions.application, None, 403),
+            # no read permission
+            (PermissionOptions.write, ApiOptions.reuse, None, 403),
+        ],
+    )
+    def test_refused_key_is_stamped(
+        self,
+        permission: PermissionOptions,
+        api: ApiOptions,
+        expire_date: date | None,
+        status_code: int,
+    ):
         # use is counted at authentication, so after a rotation the Beheerder sees a
         # client that still sends the old key
         application = TokenAuthFactory.create(
-            read_permission=True, reuse_api_access=True, expire_date=TODAY
+            permissions=[permission], api_access=[api], expire_date=expire_date
         )
 
         response = self.client.get(
@@ -55,6 +75,6 @@ class LastUsedTests(APITestCase):
             headers={"Authorization": f"Token {application.raw_token}"},
         )
 
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(response.status_code, status_code)
         application.refresh_from_db()
         self.assertEqual(application.last_used_on, TODAY)
