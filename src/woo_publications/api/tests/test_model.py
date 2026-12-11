@@ -60,6 +60,9 @@ class RecordUseTests(TestCase):
 
         with self.assertNumQueries(queries):
             application.record_use(TODAY)
+        # the instance holds the new date now, so a second call doesn't query
+        with self.assertNumQueries(0):
+            application.record_use(TODAY)
 
         application.refresh_from_db()
         bystander.refresh_from_db()
