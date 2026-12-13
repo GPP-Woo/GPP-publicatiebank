@@ -9,7 +9,6 @@ from urllib.parse import urljoin
 
 from django.conf import settings
 from django.db import transaction
-from django.urls import reverse
 
 import pikepdf
 import structlog
@@ -17,6 +16,7 @@ from celery import chain
 from lxml import html
 from santanico import RtfStreamFilter
 
+from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.config.models import GlobalConfiguration
 
 from .constants import PublicationStatusOptions
@@ -79,7 +79,7 @@ def strip_all_files(base_url: str) -> int:
     ).iterator():
         if document.has_to_strip_metadata:
             # Create the full document url.
-            download_url = reverse(
+            download_url = api_reverse(
                 "application:document-download", kwargs={"uuid": str(document.uuid)}
             )
             document_url = urljoin(base_url, download_url)

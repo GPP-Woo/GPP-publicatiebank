@@ -1,5 +1,4 @@
-from django.urls import include, path
-from django.views.generic import RedirectView
+from django.urls import include, path, re_path
 
 from drf_spectacular.views import (
     SpectacularJSONAPIView,
@@ -37,16 +36,14 @@ router.register("themas", ThemeViewSet)
 router.register("onderwerpen", TopicViewSet)
 
 urlpatterns = [
-    path(
-        "docs/",
-        RedirectView.as_view(pattern_name="application:schema-redoc-application"),
-    ),
-    path(
-        "v3/",
+    # TODO remove v2 in future release (6.0.1+)
+    re_path(
+        "^(?P<version>(v2|v3))/",
         include(
             [
+                re_path(r"^", include(router.urls)),
                 path(
-                    "",
+                    "openapi.json",
                     SpectacularJSONAPIView.as_view(
                         schema=None,
                         urlconf="woo_publications.api.application_api.urls",
@@ -64,7 +61,4 @@ urlpatterns = [
             ]
         ),
     ),
-    # TODO remove in future release
-    path("v2/", include(router.urls)),
-    path("v3/", include(router.urls)),
 ]

@@ -29,11 +29,11 @@ from django_fsm import (
     Transition,
     transition,
 )
-from rest_framework.reverse import reverse
 from typing_extensions import deprecated
 from zgw_consumers.constants import APITypes
 
 from woo_publications.accounts.models import User
+from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.constants import (
     ArchiveNominationChoices,
@@ -67,7 +67,6 @@ from .constants import (
 )
 
 logger = structlog.stdlib.get_logger(__name__)
-
 
 # when the document isn't specified both the service and uuid needs to be unset
 _DOCUMENT_NOT_SET = models.Q(document_service=None, document_uuid=None)
@@ -1042,10 +1041,11 @@ class Document(ConcurrentTransitionMixin, models.Model):
         """
         Creates the absolute document URI for the document-download endpoint.
         """
-        return reverse(
-            "application:document-download",
-            kwargs={"uuid": str(self.uuid)},
-            request=request,
+        return request.build_absolute_uri(
+            api_reverse(
+                "application:document-download",
+                kwargs={"uuid": str(self.uuid)},
+            )
         )
 
     @property
@@ -1072,8 +1072,7 @@ class Document(ConcurrentTransitionMixin, models.Model):
 
     @transaction.atomic()
     def register_in_documents_api(
-        self,
-        build_absolute_uri: Callable[[str], str],
+        self, build_absolute_uri: Callable[[str], str], version: str | None = None
     ) -> None:
         """
         Create the matching document in the Documents API and store the references.
@@ -1110,11 +1109,12 @@ class Document(ConcurrentTransitionMixin, models.Model):
             # but we need to know the document UUID *and* the part UUID
             for part in zgw_document.file_parts:
                 part.url = build_absolute_uri(
-                    reverse(
+                    api_reverse(
                         "application:document-filepart-detail",
                         kwargs={
                             "uuid": self.uuid,
                             "part_uuid": part.uuid,
+                            "version": version,
                         },
                     )
                 )

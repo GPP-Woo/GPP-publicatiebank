@@ -1,9 +1,10 @@
 from urllib.parse import urljoin
 
 from django.core.management import BaseCommand
-from django.urls import reverse
 
 import requests
+
+from woo_publications.api.tests.test_tools import api_reverse
 
 from ...file_processing import strip_all_files
 
@@ -27,7 +28,7 @@ class Command(BaseCommand):
 
         # Check if the provided base_url is correct.
         try:
-            test_url = urljoin(base_url, reverse("application:api-root"))
+            test_url = urljoin(base_url, api_reverse("application:api-root"))
             response = requests.get(test_url)
             response.raise_for_status()
         except requests.RequestException:
