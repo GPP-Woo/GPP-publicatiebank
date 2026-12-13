@@ -4,7 +4,6 @@ from datetime import date
 from unittest.mock import patch
 
 from django.test import override_settings
-from django.urls import reverse
 
 from freezegun import freeze_time
 from rest_framework import status
@@ -12,6 +11,7 @@ from rest_framework.test import APITestCase
 
 from woo_publications.accounts.tests.factories import OrganisationMemberFactory
 from woo_publications.api.tests.mixins import TokenAuthMixin
+from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.constants import ArchiveNominationChoices
 from woo_publications.logging.constants import Events
 from woo_publications.logging.models import TimelineLogProxy
@@ -61,7 +61,7 @@ class PublicationLoggingTests(TokenAuthMixin, APITestCase):
                 verkorte_titel="one",
                 omschrijving="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -89,7 +89,7 @@ class PublicationLoggingTests(TokenAuthMixin, APITestCase):
         )
         topic = TopicFactory.create()
         organisation = OrganisationFactory.create(is_actief=True)
-        url = reverse("application:publication-list")
+        url = api_reverse("application:publication-list")
         data = {
             "informatieCategorieen": [str(ic.uuid)],
             "onderwerpen": [str(topic.uuid)],
@@ -167,7 +167,7 @@ class PublicationLoggingTests(TokenAuthMixin, APITestCase):
                 verkorte_titel="one",
                 omschrijving="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -259,7 +259,7 @@ class PublicationLoggingTests(TokenAuthMixin, APITestCase):
                 publicatiestatus=PublicationStatusOptions.revoked,
             )
 
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -398,7 +398,7 @@ class PublicationLoggingTests(TokenAuthMixin, APITestCase):
                 creatiedatum="2024-10-17",
             )
 
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -517,7 +517,7 @@ class PublicationLoggingTests(TokenAuthMixin, APITestCase):
                 archiefactiedatum=date(2025, 1, 1),
                 toelichting_bewaartermijn="extra data",
             )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -577,7 +577,7 @@ class DocumentLoggingTests(TokenAuthMixin, APITestCase):
     def test_detail_logging(self):
         assert not TimelineLogProxy.objects.exists()
         document = DocumentFactory.create(officiele_titel="title one")
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:document-detail",
             kwargs={"uuid": str(document.uuid)},
         )
@@ -610,7 +610,7 @@ class DocumentLoggingTests(TokenAuthMixin, APITestCase):
                 creatiedatum="2024-01-01",
             )
 
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:document-detail",
             kwargs={"uuid": str(document.uuid)},
         )
@@ -681,7 +681,7 @@ class DocumentLoggingTests(TokenAuthMixin, APITestCase):
             with_registered_document=True,
             upload_complete=True,
         )
-        endpoint = reverse(
+        endpoint = api_reverse(
             "application:document-download", kwargs={"uuid": document.uuid}
         )
 
@@ -713,7 +713,7 @@ class InzageProcedureApiLoggingTests(TokenAuthMixin, APITestCase):
             datum_begin_inzagetermijn=datetime.date(2020, 1, 1),
             datum_einde_inzagetermijn=datetime.date(2025, 1, 1),
         )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:inzageprocedure-detail",
             kwargs={"uuid": str(inzage_procedure.uuid)},
         )
@@ -735,7 +735,7 @@ class InzageProcedureApiLoggingTests(TokenAuthMixin, APITestCase):
         assert InzageProcedure.objects.count() == 0
 
         publication = PublicationFactory.create(officiele_titel="Lorem Ipsum")
-        url = reverse("application:inzageprocedure-list")
+        url = api_reverse("application:inzageprocedure-list")
         body = {
             "publicatie": str(publication.uuid),
             "urlBekendmaking": "https://www.example.com/bekendmaking",
@@ -789,7 +789,7 @@ class InzageProcedureApiLoggingTests(TokenAuthMixin, APITestCase):
             datum_einde_inzagetermijn=datetime.date(2025, 1, 1),
             automatisch_intrekken=False,
         )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:inzageprocedure-detail",
             kwargs={"uuid": str(inzage_procedure.uuid)},
         )
@@ -846,7 +846,7 @@ class InzageProcedureApiLoggingTests(TokenAuthMixin, APITestCase):
             automatisch_intrekken=True,
         )
 
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:inzageprocedure-detail",
             kwargs={"uuid": str(inzage_procedure.uuid)},
         )
@@ -901,7 +901,9 @@ class ReuseApiLoggingTests(TokenAuthMixin, APITestCase):
             with_registered_document=True,
             upload_complete=True,
         )
-        endpoint = reverse("reuse:document-download", kwargs={"uuid": document.uuid})
+        endpoint = api_reverse(
+            "reuse:document-download", kwargs={"uuid": document.uuid}
+        )
 
         response = self.client.get(endpoint, headers=AUDIT_HEADERS)
 

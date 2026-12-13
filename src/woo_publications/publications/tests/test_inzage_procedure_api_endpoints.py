@@ -1,7 +1,6 @@
 import datetime
 from uuid import uuid4
 
-from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from rest_framework import status
@@ -12,6 +11,7 @@ from woo_publications.api.tests.mixins import (
     APIKeyUnAuthorizedMixin,
     TokenAuthMixin,
 )
+from woo_publications.api.tests.test_tools import api_reverse as reverse
 from woo_publications.config.models import GlobalConfiguration
 
 from ..constants import LegalProcedureOptions

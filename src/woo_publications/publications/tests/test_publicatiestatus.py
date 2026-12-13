@@ -22,6 +22,7 @@ from woo_publications.api.tests.mixins import (
     APITestCaseMixin,
     TokenAuthMixin,
 )
+from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.logging.constants import Events
 from woo_publications.logging.models import TimelineLogProxy
 from woo_publications.metadata.tests.factories import (
@@ -49,7 +50,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
         """
         Assert that a publication can be created with an initial status.
         """
-        endpoint = reverse("application:publication-list")
+        endpoint = api_reverse("application:publication-list")
         information_category = InformationCategoryFactory.create()
         organisation = OrganisationFactory.create(is_actief=True)
         base = {
@@ -111,7 +112,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 publicatiestatus=PublicationStatusOptions.concept,
                 informatie_categorieen=[information_category],
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication1.uuid}
             )
 
@@ -137,7 +138,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 publicatiestatus=PublicationStatusOptions.concept,
                 informatie_categorieen=[information_category],
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication2.uuid}
             )
 
@@ -157,7 +158,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 publicatiestatus=PublicationStatusOptions.concept,
                 informatie_categorieen=[information_category],
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication3.uuid}
             )
             body = self.client.get(endpoint, headers=AUDIT_HEADERS).json()
@@ -179,7 +180,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 publicatiestatus=PublicationStatusOptions.published,
                 informatie_categorieen=[information_category],
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication1.uuid}
             )
 
@@ -200,7 +201,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 publicatiestatus=PublicationStatusOptions.published,
                 informatie_categorieen=[information_category],
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication2.uuid}
             )
 
@@ -221,7 +222,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                     publicatiestatus=PublicationStatusOptions.published,
                     informatie_categorieen=[information_category],
                 )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication3.uuid}
             )
             body = self.client.get(endpoint, headers=AUDIT_HEADERS).json()
@@ -245,7 +246,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 revoked=True,
                 informatie_categorieen=[information_category],
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication1.uuid}
             )
 
@@ -263,7 +264,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 revoked=True,
                 informatie_categorieen=[information_category],
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:publication-detail", kwargs={"uuid": publication2.uuid}
             )
 
@@ -299,7 +300,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
             publicatie=publication,
             publicatiestatus=PublicationStatusOptions.concept,
         )
-        endpoint = reverse(
+        endpoint = api_reverse(
             "application:publication-detail", kwargs={"uuid": publication.uuid}
         )
 
@@ -319,7 +320,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
         document.refresh_from_db()
         self.assertEqual(document.publicatiestatus, PublicationStatusOptions.published)
         mock_index_publication.assert_called_once_with(publication_id=publication.pk)
-        download_path = reverse(
+        download_path = api_reverse(
             "application:document-download", kwargs={"uuid": str(document.uuid)}
         )
         mock_index_document.assert_called_once_with(
@@ -355,7 +356,7 @@ class PublicationStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITe
                 publicatie=publication,
                 publicatiestatus=PublicationStatusOptions.revoked,
             )
-        endpoint = reverse(
+        endpoint = api_reverse(
             "application:publication-detail", kwargs={"uuid": publication.uuid}
         )
 
@@ -419,7 +420,7 @@ class DocumentStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITestC
         documents in a revoked publication must not be possible at all.
         """
         information_category = InformationCategoryFactory.create()
-        endpoint = reverse("application:document-list")
+        endpoint = api_reverse("application:document-list")
         base = {
             "officieleTitel": "Test",
             "creatiedatum": "2024-11-05",
@@ -509,7 +510,7 @@ class DocumentStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITestC
             publicatie__informatie_categorieen=[information_category],
             publicatiestatus=PublicationStatusOptions.concept,
         )
-        endpoint = reverse(
+        endpoint = api_reverse(
             "application:document-detail", kwargs={"uuid": concept_document.uuid}
         )
 
@@ -560,7 +561,7 @@ class DocumentStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITestC
                 publicatie__informatie_categorieen=[information_category],
                 publicatiestatus=PublicationStatusOptions.published,
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:document-detail", kwargs={"uuid": published_document1.uuid}
             )
 
@@ -579,7 +580,7 @@ class DocumentStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITestC
                 publicatie__informatie_categorieen=[information_category],
                 publicatiestatus=PublicationStatusOptions.published,
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:document-detail", kwargs={"uuid": published_document2.uuid}
             )
 
@@ -606,7 +607,7 @@ class DocumentStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITestC
                 publicatie__informatie_categorieen=[information_category],
                 publicatiestatus=PublicationStatusOptions.published,
             )
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:document-detail", kwargs={"uuid": published_document3.uuid}
             )
             body = self.client.get(endpoint, headers=AUDIT_HEADERS).json()
@@ -640,7 +641,7 @@ class DocumentStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITestC
             document_subtest_kwargs = {
                 "publication_status": document.publicatie.publicatiestatus
             }
-            endpoint = reverse(
+            endpoint = api_reverse(
                 "application:document-detail", kwargs={"uuid": document.uuid}
             )
 
@@ -690,7 +691,7 @@ class DocumentStateTransitionAPITests(TokenAuthMixin, APITestCaseMixin, APITestC
                 publicatie__publicatiestatus=PublicationStatusOptions.published,
                 publicatiestatus=PublicationStatusOptions.published,
             )
-        endpoint = reverse(
+        endpoint = api_reverse(
             "application:document-detail", kwargs={"uuid": document.uuid}
         )
 
@@ -856,7 +857,7 @@ class PublicationStateTransitionAdminTests(WebTest):
         self.assertEqual(add_response.status_code, 302)
         publication.refresh_from_db()
         document.refresh_from_db()
-        download_url = reverse(
+        download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(document.uuid)}
         )
         self.assertEqual(
@@ -1027,7 +1028,7 @@ class PublicationStateTransitionAdminTests(WebTest):
 
         self.assertEqual(add_response.status_code, 302)
         added_item = Document.objects.get()
-        download_url = reverse(
+        download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(added_item.uuid)}
         )
         self.assertEqual(
@@ -1093,7 +1094,7 @@ class PublicationStateTransitionAdminTests(WebTest):
         self.assertEqual(publication.ingetrokken_op, None)
         self.assertEqual(str(document.gepubliceerd_op), "2024-09-25 14:00:00+00:00")
         self.assertEqual(document.ingetrokken_op, None)
-        download_url = reverse(
+        download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(document.uuid)}
         )
         self.assertEqual(document.publicatiestatus, PublicationStatusOptions.published)

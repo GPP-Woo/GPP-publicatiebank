@@ -1,7 +1,5 @@
 from uuid import uuid4
 
-from django.urls import reverse
-
 from rest_framework import status
 from rest_framework.test import APITestCase
 
@@ -9,6 +7,7 @@ from woo_publications.api.tests.mixins import (
     APIKeyUnAuthorizedMixin,
     TokenAuthMixin,
 )
+from woo_publications.api.tests.test_tools import api_reverse
 
 from .factories import OrganisationUnitFactory, UserFactory
 
@@ -25,8 +24,8 @@ class OrganisationUnitApiAuthorizationAndPermissionTests(
     def test_403_when_audit_headers_are_missing(self):
         user = UserFactory.create()
         self.client.force_authenticate(user=user)
-        list_endpoint = reverse("application:organisationunit-list")
-        detail_endpoint = reverse(
+        list_endpoint = api_reverse("application:organisationunit-list")
+        detail_endpoint = api_reverse(
             "application:organisationunit-detail", kwargs={"identifier": str(uuid4())}
         )
 
@@ -57,9 +56,9 @@ class OrganisationUnitApiAuthorizationAndPermissionTests(
 
     def test_api_key_result_in_301_with_wrong_credentials(self):
         org_unit = OrganisationUnitFactory.create()
-        list_url = reverse("application:organisationunit-list")
+        list_url = api_reverse("application:organisationunit-list")
 
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:organisationunit-detail",
             kwargs={"identifier": str(org_unit.identifier)},
         )
@@ -74,7 +73,7 @@ class OrganisationUnitApiAuthorizationAndPermissionTests(
 class OrganisationUnitApiReadTests(TokenAuthMixin, APITestCase):
     def test_list_returns_paginated_response_with_existing_organisation_units(self):
         OrganisationUnitFactory.create_batch(5)
-        endpoint = reverse("application:organisationunit-list")
+        endpoint = api_reverse("application:organisationunit-list")
 
         response = self.client.get(endpoint, headers=AUDIT_HEADERS)
 
@@ -87,7 +86,7 @@ class OrganisationUnitApiReadTests(TokenAuthMixin, APITestCase):
         organisation_unit = OrganisationUnitFactory.create(
             naam="VTH", identifier="org-unit-42"
         )
-        endpoint = reverse(
+        endpoint = api_reverse(
             "application:organisationunit-detail",
             kwargs={"identifier": organisation_unit.identifier},
         )
@@ -109,7 +108,7 @@ class OrganisationUnitApiWriteTests(TokenAuthMixin, APITestCase):
         """
         Assert that creation of organisation units is prohibited.
         """
-        endpoint = reverse("application:organisationunit-list")
+        endpoint = api_reverse("application:organisationunit-list")
 
         response = self.client.post(endpoint, headers=AUDIT_HEADERS)
 
@@ -125,7 +124,7 @@ class OrganisationUnitApiWriteTests(TokenAuthMixin, APITestCase):
             naam="VTH", identifier="org-unit-42"
         )
         original_uuid = organisation_unit.identifier
-        endpoint = reverse(
+        endpoint = api_reverse(
             "application:organisationunit-detail",
             kwargs={"identifier": organisation_unit.identifier},
         )

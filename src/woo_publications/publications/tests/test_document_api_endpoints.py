@@ -12,11 +12,11 @@ from django.core.files import File
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.http import StreamingHttpResponse
 from django.test import override_settings
-from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from freezegun import freeze_time
+from parametrize.parametrize import parametrize
 from requests.exceptions import ConnectionError
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -30,6 +30,7 @@ from woo_publications.api.tests.mixins import (
     APITestCaseMixin,
     TokenAuthMixin,
 )
+from woo_publications.api.tests.test_tools import api_reverse as reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.contrib.catalogi_api.tests.constants import (
     DEFAULT_CATALOGUS,
@@ -1370,18 +1371,19 @@ class DocumentApiCreateTests(VCRMixin, TokenAuthMixin, APITestCase):
         kwargs.setdefault("ignore_hosts", ("invalid-domain",))
         return super()._get_vcr_kwargs(**kwargs)
 
+    @parametrize("version", ["v2", "v3"])
     @patch(
         "woo_publications.publications.api.viewsets.application.process_source_document.delay"
     )
     def test_create_document_results_in_document_in_external_api(
-        self, mock_process_source_document_delay: MagicMock
+        self, mock_process_source_document_delay: MagicMock, version: str
     ):
         organisation = OrganisationFactory.create()
         publication = PublicationFactory.create(
             informatie_categorieen=[self.information_category],
             verantwoordelijke=organisation,
         )
-        endpoint = reverse("application:document-list")
+        endpoint = reverse("application:document-list", kwargs={"version": version})
         body = {
             "identifier": "WOO-P/0042",
             "publicatie": publication.uuid,
@@ -1419,7 +1421,7 @@ class DocumentApiCreateTests(VCRMixin, TokenAuthMixin, APITestCase):
             file_part_url = file_parts[0]["url"]
             self.assertEqual(
                 file_part_url,
-                "http://host.docker.internal:8000/api/v3/documenten/"
+                f"http://host.docker.internal:8000/api/{version}/documenten/"
                 f"{document.uuid}/bestandsdelen/{file_parts[0]['uuid']}",
             )
 

@@ -11,6 +11,7 @@ from zgw_consumers.constants import APITypes
 from zgw_consumers.test.factories import ServiceFactory
 
 from woo_publications.accounts.tests.factories import UserFactory
+from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.contrib.documents_api.client import DocumentsAPIError
 
 from ..constants import PublicationStatusOptions
@@ -341,7 +342,7 @@ class TestDocumentAdmin(WebTest):
         )
         added_item = Document.objects.order_by("-pk").first()
         assert added_item is not None
-        download_url = reverse(
+        download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(added_item.uuid)}
         )
         mock_index_document_delay.assert_called_once_with(
@@ -410,7 +411,7 @@ class TestDocumentAdmin(WebTest):
             "admin:publications_document_change",
             kwargs={"object_id": document.id},
         )
-        download_url = reverse(
+        download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(document.uuid)}
         )
 
@@ -604,7 +605,7 @@ class TestDocumentAdmin(WebTest):
             reverse("admin:publications_document_changelist"),
             user=self.user,
         )
-        download_url = reverse(
+        download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(published_doc.uuid)}
         )
         form = changelist.forms["changelist-form"]

@@ -2,8 +2,8 @@ import uuid
 from unittest.mock import MagicMock, call, patch
 
 from django.test import TestCase, override_settings
-from django.urls import reverse
 
+from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.contrib.tests.factories import ServiceFactory
 from woo_publications.publications.constants import PublicationStatusOptions
@@ -91,10 +91,10 @@ class StripAllFilesTestCase(TestCase):
             ],
             any_order=True,
         )
-        complete_download_url = reverse(
+        complete_download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(upload_complete.uuid)}
         )
-        incomplete_download_url = reverse(
+        incomplete_download_url = api_reverse(
             "application:document-download",
             kwargs={"uuid": str(upload_incomplete.uuid)},
         )

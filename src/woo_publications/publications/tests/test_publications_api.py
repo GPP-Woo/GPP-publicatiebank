@@ -6,7 +6,6 @@ from uuid import uuid4
 from django.conf import settings
 from django.core.cache import cache
 from django.test import override_settings
-from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from freezegun import freeze_time
@@ -24,6 +23,7 @@ from woo_publications.api.tests.mixins import (
     APITestCaseMixin,
     TokenAuthMixin,
 )
+from woo_publications.api.tests.test_tools import api_reverse as reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.constants import ArchiveNominationChoices
 from woo_publications.metadata.constants import InformationCategoryOrigins

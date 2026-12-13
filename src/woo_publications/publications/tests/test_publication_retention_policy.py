@@ -13,6 +13,7 @@ from woo_publications.accounts.tests.factories import (
     UserFactory,
 )
 from woo_publications.api.tests.mixins import APITestCaseMixin, TokenAuthMixin
+from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.constants import ArchiveNominationChoices
 from woo_publications.metadata.tests.factories import (
     InformationCategoryFactory,
@@ -378,7 +379,7 @@ class TestPublicationsApiRetentionPolicy(TokenAuthMixin, APITestCaseMixin, APITe
             toelichting_bewaartermijn="toelichting",
         )
         organisation = OrganisationFactory.create(is_actief=True)
-        url = reverse("application:publication-list")
+        url = api_reverse("application:publication-list")
 
         data = {
             "informatieCategorieen": [str(ic.uuid)],
@@ -419,7 +420,7 @@ class TestPublicationsApiRetentionPolicy(TokenAuthMixin, APITestCaseMixin, APITe
             toelichting_bewaartermijn="toelichting",
         )
         organisation = OrganisationFactory.create(is_actief=True)
-        url = reverse("application:publication-list")
+        url = api_reverse("application:publication-list")
 
         data = {
             "informatieCategorieen": [str(ic.uuid)],
@@ -474,7 +475,7 @@ class TestPublicationsApiRetentionPolicy(TokenAuthMixin, APITestCaseMixin, APITe
             archiefactiedatum=date(2000, 1, 1),
             toelichting_bewaartermijn="NOT REPLACED",
         )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -531,7 +532,7 @@ class TestPublicationsApiRetentionPolicy(TokenAuthMixin, APITestCaseMixin, APITe
                 archiefactiedatum=date(2000, 1, 1),
                 toelichting_bewaartermijn="NOT REPLACED",
             )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -590,7 +591,7 @@ class TestPublicationsApiRetentionPolicy(TokenAuthMixin, APITestCaseMixin, APITe
                 archiefactiedatum=date(2000, 1, 1),
                 toelichting_bewaartermijn="NOT REPLACED",
             )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
@@ -648,7 +649,7 @@ class TestPublicationsApiRetentionPolicy(TokenAuthMixin, APITestCaseMixin, APITe
                 archiefactiedatum=date(2000, 1, 1),
                 toelichting_bewaartermijn="NOT REPLACED",
             )
-        detail_url = reverse(
+        detail_url = api_reverse(
             "application:publication-detail",
             kwargs={"uuid": str(publication.uuid)},
         )
