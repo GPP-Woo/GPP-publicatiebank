@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Required, TypedDict
 
 from django.http import HttpRequest
 
@@ -6,12 +6,26 @@ from drf_spectacular.generators import SchemaGenerator
 from glom import Iter, T, glom
 
 
+class Tag(TypedDict, total=False):
+    name: Required[str]
+    description: str
+
+
+class Operation(TypedDict, total=False):
+    tags: list[str]
+
+
+class Schema(TypedDict, total=False):
+    paths: dict[str, dict[str, Operation]]
+    tags: list[Tag]
+
+
 def automatic_tag_inclusion(
-    result: dict[str, Any],
+    result: Schema,
     generator: SchemaGenerator,
     request: HttpRequest | None,
     public: bool,
-) -> dict[str, Any]:
+) -> Schema:
     result["tags"] = glom(
         result,
         (
