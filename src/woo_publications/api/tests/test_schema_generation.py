@@ -1,5 +1,4 @@
 from rest_framework import status
-from rest_framework.reverse import reverse
 from rest_framework.test import APISimpleTestCase
 
 from woo_publications.api.tests.test_tools import api_reverse
@@ -25,9 +24,9 @@ class APIschemaGenerationTests(APISimpleTestCase):
 
     def test_tags_get_automatically_included_schema(self):
         application_schema = self.client.get(
-            reverse("application:schema-json-application")
+            api_reverse("application:schema-json-application")
         ).json()
-        reuse_schema = self.client.get(reverse("reuse:schema-json-reuse")).json()
+        reuse_schema = self.client.get(api_reverse("reuse:schema-json-reuse")).json()
 
         self.assertIsNotNone(application_schema["tags"])
         self.assertIsNotNone(reuse_schema["tags"])
