@@ -6,12 +6,4 @@ custom_settings = {
     "DESCRIPTION": _("TODO"),
     "SERVERS": [{"url": "/hergebruik/api/v1"}],
     "VERSION": settings.REUSE_API_VERSION,
-    # TODO: remove this in favor for automated tag detection #478
-    "TAGS": [
-        {"name": "Documenten"},
-        {"name": "Informatiecategorieën"},
-        {"name": "Onderwerpen"},
-        {"name": "Organisaties"},
-        {"name": "Publicaties"},
-    ],
 }

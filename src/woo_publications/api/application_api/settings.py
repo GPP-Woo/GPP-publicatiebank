@@ -62,15 +62,4 @@ purposes:
     ),
     "SERVERS": [{"url": "/api/v3"}],
     "VERSION": settings.API_VERSION,
-    # TODO: remove this in favor for automated tag detection #478
-    "TAGS": [
-        {"name": "Documenten"},
-        {"name": "Informatiecategorieën"},
-        {"name": "Inzage Procedure"},
-        {"name": "Onderwerpen"},
-        {"name": "Organisatie-eenheden"},
-        {"name": "Organisaties"},
-        {"name": "Publicaties"},
-        {"name": "Themas"},
-    ],
 }

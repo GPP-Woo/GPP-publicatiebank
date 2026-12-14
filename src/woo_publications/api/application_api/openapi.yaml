@@ -4472,15 +4472,15 @@ components:
       description: Token-based authentication with required prefix "Token"
 servers:
 - url: /api/v3
+externalDocs:
+  description: Functional and technical documentation
+  url: https://gpp-publicatiebank.readthedocs.io/
 tags:
+- name: Organisatie-eenheden
 - name: Documenten
 - name: Informatiecategorieën
 - name: Inzage Procedure
 - name: Onderwerpen
-- name: Organisatie-eenheden
 - name: Organisaties
 - name: Publicaties
 - name: Themas
-externalDocs:
-  description: Functional and technical documentation
-  url: https://gpp-publicatiebank.readthedocs.io/

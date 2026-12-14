@@ -889,12 +889,12 @@ components:
       description: Token-based authentication with required prefix "Token"
 servers:
 - url: /hergebruik/api/v1
+externalDocs:
+  description: Functional and technical documentation
+  url: https://gpp-publicatiebank.readthedocs.io/
 tags:
 - name: Documenten
 - name: Informatiecategorieën
 - name: Onderwerpen
 - name: Organisaties
 - name: Publicaties
-externalDocs:
-  description: Functional and technical documentation
-  url: https://gpp-publicatiebank.readthedocs.io/
