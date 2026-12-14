@@ -5,6 +5,46 @@
         "name": "TechnischBeheer",
         "permissions": [
             [
+                "add_organisationmember",
+                "accounts",
+                "organisationmember"
+            ],
+            [
+                "change_organisationmember",
+                "accounts",
+                "organisationmember"
+            ],
+            [
+                "delete_organisationmember",
+                "accounts",
+                "organisationmember"
+            ],
+            [
+                "view_organisationmember",
+                "accounts",
+                "organisationmember"
+            ],
+            [
+                "add_organisationunit",
+                "accounts",
+                "organisationunit"
+            ],
+            [
+                "change_organisationunit",
+                "accounts",
+                "organisationunit"
+            ],
+            [
+                "delete_organisationunit",
+                "accounts",
+                "organisationunit"
+            ],
+            [
+                "view_organisationunit",
+                "accounts",
+                "organisationunit"
+            ],
+            [
                 "add_user",
                 "accounts",
                 "user"
@@ -230,6 +270,26 @@
                 "document"
             ],
             [
+                "add_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
+                "change_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
+                "delete_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
+                "view_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
                 "add_inzageprocedure",
                 "publications",
                 "inzageprocedure"
@@ -268,6 +328,26 @@
                 "view_publication",
                 "publications",
                 "publication"
+            ],
+            [
+                "add_publicationidentifier",
+                "publications",
+                "publicationidentifier"
+            ],
+            [
+                "change_publicationidentifier",
+                "publications",
+                "publicationidentifier"
+            ],
+            [
+                "delete_publicationidentifier",
+                "publications",
+                "publicationidentifier"
+            ],
+            [
+                "view_publicationidentifier",
+                "publications",
+                "publicationidentifier"
             ],
             [
                 "add_topic",
@@ -508,6 +588,26 @@
                 "document"
             ],
             [
+                "add_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
+                "change_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
+                "delete_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
+                "view_documentidentifier",
+                "publications",
+                "documentidentifier"
+            ],
+            [
                 "add_inzageprocedure",
                 "publications",
                 "inzageprocedure"
@@ -546,6 +646,26 @@
                 "view_publication",
                 "publications",
                 "publication"
+            ],
+            [
+                "add_publicationidentifier",
+                "publications",
+                "publicationidentifier"
+            ],
+            [
+                "change_publicationidentifier",
+                "publications",
+                "publicationidentifier"
+            ],
+            [
+                "delete_publicationidentifier",
+                "publications",
+                "publicationidentifier"
+            ],
+            [
+                "view_publicationidentifier",
+                "publications",
+                "publicationidentifier"
             ],
             [
                 "add_topic",
