@@ -1,3 +1,4 @@
+from datetime import date
 from hashlib import sha256
 from secrets import token_hex
 from typing import Literal, TypedDict
@@ -109,6 +110,13 @@ class Application(models.Model):  # noqa: DJ008
         blank=True,
         null=True,
     )
+    last_used_on = models.DateField(
+        _("last used on"),
+        help_text=_("Date of the last request with this token."),
+        blank=True,
+        null=True,
+        editable=False,
+    )
 
     class Meta:
         verbose_name = _("application API key")
@@ -126,3 +134,22 @@ class Application(models.Model):  # noqa: DJ008
         token = generate_token()
         self.token = hash_token(token)
         return token
+
+    def record_use(self, today: date) -> None:
+        """
+        Set :attr:`last_used_on` to ``today``, writing at most once per token per day.
+
+        Only the first request of the day writes; later ones see a fresh
+        ``last_used_on`` on the instance they already loaded and skip the query. The
+        database checks again, so a request that loaded the row before another one
+        wrote it can't move the date back. ``update()`` bypasses ``save()``:
+        ``last_modified`` keeps meaning "changed by the Beheerder".
+        """
+        if self.last_used_on is not None and self.last_used_on >= today:
+            return
+
+        Application.objects.filter(
+            models.Q(last_used_on__isnull=True) | models.Q(last_used_on__lt=today),
+            pk=self.pk,
+        ).update(last_used_on=today)
+        self.last_used_on = today

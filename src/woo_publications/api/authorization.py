@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import exceptions
@@ -39,4 +40,7 @@ class TokenAuthentication(_TokenAuthentication):
         except Application.DoesNotExist as exc:
             raise exceptions.AuthenticationFailed(_("Invalid token.")) from exc
 
+        # also when the request is refused afterwards (expired, no access): after a
+        # rotation, the Beheerder sees that a client still sends the old key
+        token.record_use(timezone.localdate())
         return (None, token)

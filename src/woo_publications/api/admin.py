@@ -21,6 +21,7 @@ class ApplicationAdmin(AdminAuditLogMixin, admin.ModelAdmin):
         "email",
         "phone_number",
         "created",
+        "last_used_on",
         "active",
     )
     exclude = (

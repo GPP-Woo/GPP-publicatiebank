@@ -5,12 +5,17 @@ from rest_framework.exceptions import AuthenticationFailed
 
 from ..authorization import TokenAuthentication
 from ..constants import PermissionOptions
-from ..models import generate_token
+from ..models import generate_token, hash_token
 
 
 class HashTokenMigrationTest(MigratorTestCase):
     migrate_from = ("api", "0005_application_viewed_token_at")
-    migrate_to = ("api", "0006_alter_application_token")
+    migrate_to = ("api", "0007_application_last_used_on")
+    """
+    The newest migration, not 0006 which hashes the tokens: :class:`TokenAuthentication`
+    queries the current model, so the schema must match it. When a migration adds a
+    column, ``test_0005_alter_application_token`` crashes: move this up to that one.
+    """
 
     def prepare(self):
         Application = self.old_state.apps.get_model("api", "application")
@@ -43,3 +48,11 @@ class HashTokenMigrationTest(MigratorTestCase):
         for token in self.tokens:
             authenticate = auth.authenticate_credentials(token)
             self.assertTrue(Application.objects.get(pk=authenticate[1].pk))
+
+    def test_stored_token_is_hash_of_key(self):
+        Application = self.new_state.apps.get_model("api", "application")
+
+        self.assertEqual(
+            set(Application.objects.values_list("token", flat=True)),
+            {hash_token(token) for token in self.tokens},
+        )
