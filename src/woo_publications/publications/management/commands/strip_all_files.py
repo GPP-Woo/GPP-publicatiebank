@@ -28,7 +28,10 @@ class Command(BaseCommand):
 
         # Check if the provided base_url is correct.
         try:
-            test_url = urljoin(base_url, api_reverse("application:api-root"))
+            # the schema is public; the API root needs a key
+            test_url = urljoin(
+                base_url, api_reverse("application:schema-json-application")
+            )
             response = requests.get(test_url)
             response.raise_for_status()
         except requests.RequestException:

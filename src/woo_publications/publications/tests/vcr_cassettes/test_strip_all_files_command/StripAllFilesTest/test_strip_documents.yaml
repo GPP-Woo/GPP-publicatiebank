@@ -11,40 +11,36 @@ interactions:
       User-Agent:
       - python-requests/2.33.1
     method: GET
-    uri: http://host.docker.internal:8000/api/v3/
+    uri: http://host.docker.internal:8000/api/v3/openapi.json
   response:
     body:
       string: "{\n    \"openapi\": \"3.0.3\",\n    \"info\": {\n        \"title\":
-        \"GPP Publications\",\n        \"version\": \"3.0.0 (1)\",\n        \"description\":
-        \"\\n## Documentatie\\n\\nDe GPP-publicatiebank API stelt client-applicaties
-        in staat om publicaties van documenten te raadplegen en te beheren in het
-        kader van een open overheid. Deze API-documentatie bevat drie logische 'domeinen'.\\n\\n###
-        Domeinen\\n\\n**Metadata**\\n\\nPublicaties en hun gerelateerde documenten
-        moeten bepaalde metadata hebben. De metadata-endpoints stellen client-applicaties
-        in staat om beschikbare metadata op te halen (en in sommige resources ook
-        aan te maken of bij te werken).\\n\\n* [Organisaties](#tag/Organisaties):
-        bekende overheidsorganisaties, zoals gemeentes, provincies...\\n* [Informatiecategorie\xEBn](#tag/Informatiecategorieen):
-        de voorgeschreven categorie\xEBn voor de [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)-standaard,
-        optioneel uitgebreid met organisatiespecifieke categorie\xEBn.\\n* [Thema's](#tag/Themas):
-        een boomstructuur van ouder/kind-thema's om verder te beschrijven waar publicaties
-        over gaan.\\n\\n**Publicaties**\\n\\n* [Publicaties](#tag/Publicaties): een
-        publicatie is een logische eenheid van informatie die openbaar gemaakt moet
-        worden - die kan \xE9\xE9n of meerdere documenten bevatten. Metadata wordt
-        typisch gekoppeld aan de publicatie in plaats van aan de documenten die erin
-        zitten.\\n* [Documenten](#tag/Documenten): de daadwerkelijke bestanden/documenten
-        die openbaar worden gemaakt en ge\xEFndexeerd in zoekmachines.\\n\\n**Catalogi
-        API**\\n\\nDe [Catalogi API](#tag/Catalogi-API)-eindpunten zijn een implementatiedetail
-        van hoe deze API werkt. Client-applicaties hoeven hier niets mee te doen.\\nZe
-        zijn nodig om de Documenten API te kunnen hergebruiken voor de daadwerkelijke
-        opslag van bestanden.\\n\\n### Authenticatie\\n\\n**API-sleutel**\\n\\nDe
-        API-endpoints vereisen authenticatie waarvoor je een API-sleutel moet hebben.
-        API-sleutels worden aangemaakt in de beheerinterface (zie de functionele documentatie).\\n\\nWanneer
-        je een API-sleutel hebt, dan moet je deze meesturen in elk verzoek in een
-        request header:\\n\\n```\\nAuthorization: Token mijn-voorbeeld-api-sleutel\\n```\\n\\nVervang
-        `mijn-voorbeeld-api-sleutel` door je eigen API-sleutel.\\n\\n**Audit-headers**\\n\\nDaarnaast
-        vereisen de meeste endpoints dat er request headers worden meegestuurd voor
-        de audit logs:\\n\\n```\\nAudit-User-ID: unieke-identificatie@example.com\\nAudit-User-Representation:
-        Alice B. Tables\\nAudit-Remarks: Eigen publicaties ophalen\\n```\\n\",\n        \"contact\":
+        \"GPP Publications\",\n        \"version\": \"3.0.0 (v3)\",\n        \"description\":
+        \"\\n## Documentation\\n\\nThe GPP-Publications API enables client applications
+        to consult and manage\\nthe publications of documents for transparency of
+        governance. This API\\ndocumentation contains three logical 'domains'.\\n\\n###
+        Domains\\n\\n**Metadata**\\n\\nPublications and their related documents must
+        have certain metadata attached\\nto them. The metadata endpoints allow client
+        applications to retrieve (and\\nin some resources also create/update) the
+        available metadata.\\n\\n* [Organisations](#tag/Organisaties): known government
+        organisations, such\\n  as municipalities, provices...\\n* [Information categories](#tag/Informatiecategorieen):
+        the prescribed\\n  categories for the [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)\\n
+        \ standard, optionally extended with organization-specific categories.\\n*
+        [Themes](#tag/Themas): a tree structure of parent/child themes to further\\n
+        \ describe what publications are about\\n\\n**Publications**\\n\\n* [Publications](#tag/Publicaties):
+        a publication is a logical unit of\\n  information to be made public. It may
+        contain one or more documents.\\n  Metadata is typically attached to a publication
+        rather than the contained\\n  documents.\\n* [Documents](#tag/Documenten):
+        the actual files/documents that are being\\n  made public and will be indexed
+        in the search engine(s).\\n\\n### Authentication\\n\\n**API key**\\n\\nThe
+        API endpoints require authentication, for which you need an API key. API\\nkeys
+        are managed in the admin interface (see the functional documentation).\\n\\nOnce
+        you have an API key, ensure every request has the necessary header:\\n\\n
+        \   Authorization: Token my-example-api-key\\n\\nReplace `my-example-api-key`
+        with your actual API key.\\n\\n**Audit headers**\\n\\nAdditionally, most endpoints
+        require request headers to be set for audit\\npurposes:\\n\\n    Audit-User-ID:
+        unique-identifier@example.com\\n    Audit-User-Representation: Alice B. Tables\\n
+        \   Audit-Remarks: Retrieving own publications\\n\\n\",\n        \"contact\":
         {\n            \"url\": \"https://github.com/GPP-Woo/GPP-publicatiebank\",\n
         \           \"email\": \"support@maykinmedia.nl\"\n        },\n        \"license\":
         {\n            \"name\": \"EUPL\",\n            \"url\": \"https://github.com/GPP-Woo/GPP-publicatiebank/blob/main/LICENSE.md\"\n
@@ -580,27 +576,54 @@ interactions:
         \"string\"\n                        },\n                        \"description\":
         \"\\nThe display name of the user performing the action, to make them recognizable.\\n\",\n
         \                       \"required\": true\n                    },\n                    {\n
-        \                       \"in\": \"path\",\n                        \"name\":
-        \"uuid\",\n                        \"schema\": {\n                            \"type\":
-        \"string\",\n                            \"format\": \"uuid\"\n                        },\n
-        \                       \"required\": true\n                    }\n                ],\n
-        \               \"tags\": [\n                    \"Documenten\"\n                ],\n
-        \               \"security\": [\n                    {\n                        \"tokenAuth\":
-        []\n                    }\n                ],\n                \"responses\":
-        {\n                    \"200\": {\n                        \"headers\": {\n
-        \                           \"Content-Length\": {\n                                \"schema\":
-        {\n                                    \"type\": \"string\"\n                                },\n
-        \                               \"description\": \"Totale grootte (in bytes)
-        van de download.\"\n                            },\n                            \"Content-Disposition\":
+        \                       \"in\": \"header\",\n                        \"name\":
+        \"If-None-Match\",\n                        \"schema\": {\n                            \"type\":
+        \"string\"\n                        },\n                        \"description\":
+        \"ETags from earlier downloads of this document. If the content still matches
+        one of them, the response is 304 Not Modified without a body; otherwise it
+        is 200 with the content.\\n\\n\",\n                        \"examples\": {\n
+        \                           \"SingularETags\": {\n                                \"value\":
+        \"\\\"a8f3c91d7e2b6045f9a1d83c6b7e204f\\\"\",\n                                \"summary\":
+        \"Singular ETags\"\n                            },\n                            \"MultipleETags\":
+        {\n                                \"value\": \"\\\"4d92e7a1c8f3056b2e9d41a7f6c8305b\\\",
+        \\\"b7e1d4c9038a62f5d1b9e740c6a3285f\\\"\",\n                                \"summary\":
+        \"Multiple ETags\"\n                            }\n                        }\n
+        \                   },\n                    {\n                        \"in\":
+        \"path\",\n                        \"name\": \"uuid\",\n                        \"schema\":
+        {\n                            \"type\": \"string\",\n                            \"format\":
+        \"uuid\"\n                        },\n                        \"required\":
+        true\n                    }\n                ],\n                \"tags\":
+        [\n                    \"Documenten\"\n                ],\n                \"security\":
+        [\n                    {\n                        \"tokenAuth\": []\n                    }\n
+        \               ],\n                \"responses\": {\n                    \"200\":
+        {\n                        \"headers\": {\n                            \"Content-Length\":
         {\n                                \"schema\": {\n                                    \"type\":
         \"string\"\n                                },\n                                \"description\":
-        \"Markeert het bestand als 'bijlage' en bevat de bestandsnaam van het document.\"\n
-        \                           }\n                        },\n                        \"content\":
-        {\n                            \"application/octet-stream\": {\n                                \"schema\":
-        {\n                                    \"type\": \"string\",\n                                    \"format\":
-        \"binary\"\n                                }\n                            }\n
-        \                       },\n                        \"description\": \"De
-        binaire bestandsinhoud.\"\n                    },\n                    \"409\":
+        \"Totale grootte (in bytes) van de download.\"\n                            },\n
+        \                           \"Content-Disposition\": {\n                                \"schema\":
+        {\n                                    \"type\": \"string\"\n                                },\n
+        \                               \"description\": \"Markeert het bestand als
+        'bijlage' en bevat de bestandsnaam van het document.\"\n                            },\n
+        \                           \"ETag\": {\n                                \"schema\":
+        {\n                                    \"type\": \"string\"\n                                },\n
+        \                               \"description\": \"Entity tag of this version
+        of the document. It changes whenever the content changes.\",\n                                \"required\":
+        true\n                            },\n                            \"Cache-Control\":
+        {\n                                \"schema\": {\n                                    \"type\":
+        \"string\"\n                                },\n                                \"description\":
+        \"`public, must-revalidate, max-age=0`\"\n                            }\n
+        \                       },\n                        \"content\": {\n                            \"application/octet-stream\":
+        {\n                                \"schema\": {\n                                    \"type\":
+        \"string\",\n                                    \"format\": \"binary\"\n
+        \                               }\n                            }\n                        },\n
+        \                       \"description\": \"De binaire bestandsinhoud.\"\n
+        \                   },\n                    \"304\": {\n                        \"headers\":
+        {\n                            \"Cache-Control\": {\n                                \"schema\":
+        {\n                                    \"type\": \"string\"\n                                },\n
+        \                               \"description\": \"`public, must-revalidate,
+        max-age=0`\"\n                            }\n                        },\n
+        \                       \"description\": \"Not modified - the content still
+        matches an ETag from `If-None-Match`.\"\n                    },\n                    \"409\":
         {\n                        \"description\": \"Conflict - het document is (nog)
         niet beschikbaar voor download.\"\n                    },\n                    \"502\":
         {\n                        \"description\": \"Bad gateway - kon de inhoud
@@ -1595,16 +1618,17 @@ interactions:
         \                   \"vernietigen\"\n                ],\n                \"type\":
         \"string\",\n                \"description\": \"* `blijvend_bewaren` - Blijvend
         bewaren\\n* `vernietigen` - Vernietigen\"\n            },\n            \"BeschikbaarRechtsmiddelEnum\":
-        {\n                \"enum\": [\n                    \"zienswijze\",\n                    \"bezwaar\"\n
-        \               ],\n                \"type\": \"string\",\n                \"description\":
-        \"* `zienswijze` - Zienswijze\\n* `bezwaar` - Bezwaar\"\n            },\n
-        \           \"BlankEnum\": {\n                \"enum\": [\n                    \"\"\n
-        \               ]\n            },\n            \"ConceptPublicationWrite\":
-        {\n                \"type\": \"object\",\n                \"description\":
-        \"Base serializer for publication read and write operations.\\n\\nThis base
-        class defines the shared logic that should be kept in sync between read\\nand
-        write operations for consistent API documentation (and behaviour).\",\n                \"properties\":
-        {\n                    \"uuid\": {\n                        \"type\": \"string\",\n
+        {\n                \"enum\": [\n                    \"zienswijze\",\n                    \"bezwaar\",\n
+        \                   \"ander\"\n                ],\n                \"type\":
+        \"string\",\n                \"description\": \"* `zienswijze` - Zienswijze\\n*
+        `bezwaar` - Bezwaar\\n* `ander` - Anders / Geen\"\n            },\n            \"BlankEnum\":
+        {\n                \"enum\": [\n                    \"\"\n                ]\n
+        \           },\n            \"ConceptPublicationWrite\": {\n                \"type\":
+        \"object\",\n                \"description\": \"Base serializer for publication
+        read and write operations.\\n\\nThis base class defines the shared logic that
+        should be kept in sync between read\\nand write operations for consistent
+        API documentation (and behaviour).\",\n                \"properties\": {\n
+        \                   \"uuid\": {\n                        \"type\": \"string\",\n
         \                       \"format\": \"uuid\",\n                        \"readOnly\":
         true\n                    },\n                    \"urlPublicatieIntern\":
         {\n                        \"oneOf\": [\n                            {\n                                \"type\":
@@ -2179,8 +2203,8 @@ interactions:
         \"#/components/schemas/BeschikbaarRechtsmiddelEnum\"\n                            }\n
         \                       ],\n                        \"description\": \"Het
         rechtsmiddel dat een burger kan inzetten tegen het (voorgenomen) besluit.\\n\\n*
-        `zienswijze` - Zienswijze\\n* `bezwaar` - Bezwaar\"\n                    },\n
-        \                   \"urlReactieformulier\": {\n                        \"type\":
+        `zienswijze` - Zienswijze\\n* `bezwaar` - Bezwaar\\n* `ander` - Anders / Geen\"\n
+        \                   },\n                    \"urlReactieformulier\": {\n                        \"type\":
         \"string\",\n                        \"format\": \"uri\",\n                        \"title\":
         \"Reactieformulier-URL\",\n                        \"description\": \"De URL
         naar het webformulier waarmee burgers het rechtsmiddel kunnen indienen. \\n\\n
@@ -2219,8 +2243,8 @@ interactions:
         \"#/components/schemas/BeschikbaarRechtsmiddelEnum\"\n                            }\n
         \                       ],\n                        \"description\": \"Het
         rechtsmiddel dat een burger kan inzetten tegen het (voorgenomen) besluit.\\n\\n*
-        `zienswijze` - Zienswijze\\n* `bezwaar` - Bezwaar\"\n                    },\n
-        \                   \"urlReactieformulier\": {\n                        \"type\":
+        `zienswijze` - Zienswijze\\n* `bezwaar` - Bezwaar\\n* `ander` - Anders / Geen\"\n
+        \                   },\n                    \"urlReactieformulier\": {\n                        \"type\":
         \"string\",\n                        \"format\": \"uri\",\n                        \"title\":
         \"Reactieformulier-URL\",\n                        \"description\": \"De URL
         naar het webformulier waarmee burgers het rechtsmiddel kunnen indienen. \\n\\n
@@ -2507,8 +2531,8 @@ interactions:
         \"#/components/schemas/BeschikbaarRechtsmiddelEnum\"\n                            }\n
         \                       ],\n                        \"description\": \"Het
         rechtsmiddel dat een burger kan inzetten tegen het (voorgenomen) besluit.\\n\\n*
-        `zienswijze` - Zienswijze\\n* `bezwaar` - Bezwaar\"\n                    },\n
-        \                   \"urlReactieformulier\": {\n                        \"type\":
+        `zienswijze` - Zienswijze\\n* `bezwaar` - Bezwaar\\n* `ander` - Anders / Geen\"\n
+        \                   },\n                    \"urlReactieformulier\": {\n                        \"type\":
         \"string\",\n                        \"format\": \"uri\",\n                        \"title\":
         \"Reactieformulier-URL\",\n                        \"description\": \"De URL
         naar het webformulier waarmee burgers het rechtsmiddel kunnen indienen. \\n\\n
@@ -3044,47 +3068,36 @@ interactions:
         \       \"securitySchemes\": {\n            \"tokenAuth\": {\n                \"type\":
         \"apiKey\",\n                \"in\": \"header\",\n                \"name\":
         \"Authorization\",\n                \"description\": \"Token-based authentication
-        with required prefix \\\"Token\\\"\"\n            }\n        }\n    },\n    \"tags\":
-        [\n        {\n            \"name\": \"Catalogi API\"\n        },\n        {\n
-        \           \"name\": \"Documenten\"\n        },\n        {\n            \"name\":
-        \"Informatiecategorie\xEBn\"\n        },\n        {\n            \"name\":
-        \"Inzage Procedure\"\n        },\n        {\n            \"name\": \"Onderwerpen\"\n
-        \       },\n        {\n            \"name\": \"Organisatie-eenheden\"\n        },\n
-        \       {\n            \"name\": \"Organisaties\"\n        },\n        {\n
-        \           \"name\": \"Publicaties\"\n        },\n        {\n            \"name\":
-        \"Themas\"\n        }\n    ],\n    \"externalDocs\": {\n        \"description\":
-        \"Functional and technical documentation\",\n        \"url\": \"https://gpp-publicatiebank.readthedocs.io/\"\n
-        \   }\n}"
+        with required prefix \\\"Token\\\"\"\n            }\n        }\n    },\n    \"servers\":
+        [\n        {\n            \"url\": \"/api/v3\"\n        }\n    ],\n    \"externalDocs\":
+        {\n        \"description\": \"Functional and technical documentation\",\n
+        \       \"url\": \"https://gpp-publicatiebank.readthedocs.io/\"\n    },\n
+        \   \"tags\": [\n        {\n            \"name\": \"Organisatie-eenheden\"\n
+        \       },\n        {\n            \"name\": \"Documenten\"\n        },\n
+        \       {\n            \"name\": \"Informatiecategorie\xEBn\"\n        },\n
+        \       {\n            \"name\": \"Inzage Procedure\"\n        },\n        {\n
+        \           \"name\": \"Onderwerpen\"\n        },\n        {\n            \"name\":
+        \"Organisaties\"\n        },\n        {\n            \"name\": \"Publicaties\"\n
+        \       },\n        {\n            \"name\": \"Themas\"\n        }\n    ]\n}"
     headers:
       Allow:
       - GET, HEAD, OPTIONS
       Content-Disposition:
-      - inline; filename="GPP Publications (1).json"
+      - inline; filename="GPP Publications (v3).json"
       Content-Length:
-      - '246175'
+      - '248121'
       Content-Type:
       - application/vnd.oai.openapi+json
       Cross-Origin-Opener-Policy:
       - same-origin
-      Date:
-      - Thu, 05 Nov 2026 17:00:29 GMT
       Referrer-Policy:
       - same-origin
-      Server:
-      - WSGIServer/0.2 CPython/3.12.7
-      Server-Timing:
-      - TimerPanel_utime;dur=66.19600000000148;desc="User CPU time", TimerPanel_stime;dur=8.122999999999436;desc="System
-        CPU time", TimerPanel_total;dur=74.31900000000091;desc="Total CPU time", TimerPanel_total_time;dur=70.81363299948862;desc="Elapsed
-        time", SQLPanel_sql_time;dur=0;desc="SQL 0 queries", CachePanel_total_time;dur=0;desc="Cache
-        0 Calls"
       Vary:
       - Accept
       X-Content-Type-Options:
       - nosniff
       X-Frame-Options:
       - DENY
-      djdt-request-id:
-      - 6f16d282285d4566880dd757c412cc37
     status:
       code: 200
       message: OK
