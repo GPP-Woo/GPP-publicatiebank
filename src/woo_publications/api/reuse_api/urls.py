@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.urls import include, path, re_path
+from django.views.generic.base import RedirectView
 
 from drf_spectacular.views import SpectacularJSONAPIView, SpectacularRedocView
 from rest_framework import routers
@@ -27,6 +29,11 @@ router.register("publicaties", PublicationViewSet)
 router.register("onderwerpen", TopicViewSet)
 
 urlpatterns = [
+    path(
+        "docs/",
+        RedirectView.as_view(pattern_name="reuse:schema-redoc-reuse"),
+        {"version": settings.REUSE_API_DEFAULT_VERSION},
+    ),
     re_path(
         "^(?P<version>(v1))/",
         include(
