@@ -344,6 +344,7 @@ class DocumentApiTestCase(VCRMixin, TokenAuthMixin, APITestCase):
         config.catalogus_url = DEFAULT_CATALOGUS
         config.default_iot_url = DEFAULT_IOT
         config.save()
+        cls.addClassCleanup(GlobalConfiguration.clear_cache)
 
         cls.information_category = InformationCategoryFactory.create(
             uuid="ed78b0dc-e5d6-4259-9eae-04e02be2167b",
