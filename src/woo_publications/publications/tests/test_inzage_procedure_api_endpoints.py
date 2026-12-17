@@ -1,7 +1,6 @@
 import datetime
 from uuid import uuid4
 
-from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from rest_framework import status
@@ -14,6 +13,7 @@ from woo_publications.api.tests.mixins import (
 )
 from woo_publications.config.models import GlobalConfiguration
 
+from ...api.utils import api_reverse as reverse
 from ..constants import LegalProcedureOptions
 from ..models import InzageProcedure
 from .factories import InzageProcedureFactory, PublicationFactory

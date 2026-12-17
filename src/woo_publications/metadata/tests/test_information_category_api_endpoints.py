@@ -1,13 +1,12 @@
 import uuid
 
-from django.urls import reverse
-
 from rest_framework import status
 from rest_framework.test import APITestCase
 
 from woo_publications.accounts.tests.factories import UserFactory
 from woo_publications.api.tests.mixins import APIKeyUnAuthorizedMixin, TokenAuthMixin
 
+from ...api.utils import api_reverse as reverse
 from ..constants import InformationCategoryOrigins
 from .factories import InformationCategoryFactory
 

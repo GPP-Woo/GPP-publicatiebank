@@ -2,7 +2,6 @@ import tempfile
 from uuid import uuid4
 
 from django.test import override_settings
-from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from freezegun import freeze_time
@@ -16,6 +15,7 @@ from woo_publications.api.tests.mixins import (
     TokenAuthMixin,
 )
 
+from ...api.utils import api_reverse as reverse
 from ..constants import PublicationStatusOptions
 from .factories import PublicationFactory, TopicFactory
 

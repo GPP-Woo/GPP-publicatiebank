@@ -6,7 +6,6 @@ from uuid import uuid4
 from django.conf import settings
 from django.core.cache import cache
 from django.test import override_settings
-from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from freezegun import freeze_time
@@ -32,6 +31,7 @@ from woo_publications.metadata.tests.factories import (
     OrganisationFactory,
 )
 
+from ...api.utils import api_reverse as reverse
 from ..constants import LegalProcedureOptions, PublicationStatusOptions
 from ..models import Publication, PublicationIdentifier
 from .factories import (

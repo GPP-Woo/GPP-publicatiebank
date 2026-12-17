@@ -37,6 +37,7 @@ urlpatterns = [
         ComponentIndexView.as_view(
             template_name="api_index.html",
             component="application",
+            api_version=settings.API_DEFAULT_VERSION,
         ),
         name="index-application",
     ),
@@ -45,6 +46,7 @@ urlpatterns = [
         ComponentIndexView.as_view(
             template_name="api_index.html",
             component="reuse",
+            api_version=settings.REUSE_API_DEFAULT_VERSION,
         ),
         name="index-reuse",
     ),

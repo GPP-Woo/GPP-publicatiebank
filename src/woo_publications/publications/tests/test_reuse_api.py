@@ -6,7 +6,6 @@ from collections.abc import Iterator
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.http import StreamingHttpResponse
 from django.test import override_settings
-from django.urls import reverse
 from django.utils import timezone
 
 from freezegun import freeze_time
@@ -19,6 +18,7 @@ from woo_publications.accounts.tests.factories import (
 )
 from woo_publications.api.constants import ApiOptions
 from woo_publications.api.tests.mixins import APIKeyUnAuthorizedMixin, TokenAuthMixin
+from woo_publications.api.utils import api_reverse as reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.constants import ArchiveNominationChoices
 from woo_publications.contrib.catalogi_api.tests.constants import (

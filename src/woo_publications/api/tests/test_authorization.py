@@ -3,7 +3,7 @@ from typing import Final
 from uuid import uuid4
 
 from django.test import RequestFactory, tag
-from django.urls import URLPattern, reverse
+from django.urls import URLPattern
 from django.urls.resolvers import RoutePattern
 
 from hypothesis import example, given, strategies as st
@@ -17,6 +17,7 @@ from woo_publications.api.reuse_api.urls import router
 
 from ..authorization import TokenAuthentication
 from ..models import Application
+from ..utils import api_reverse
 from .factories import TokenAuthFactory
 
 request_factory = RequestFactory()
@@ -61,7 +62,7 @@ def reuse_endpoints() -> Iterator[tuple[str, str]]:
             continue
 
         kwargs = {name: uuid4() for name in pattern.pattern.converters}
-        yield pattern.name, reverse(f"reuse:{pattern.name}", kwargs=kwargs)
+        yield pattern.name, api_reverse(f"reuse:{pattern.name}", kwargs=kwargs)
 
 
 class TokenAuthenticationTests(TestCase):
@@ -111,7 +112,7 @@ class ReuseAPIAuthenticationTests(APITestCase):
         # The schema is public, but on the reuse host a junk header still claims a key
         # holder's slot, and generating the schema is the costliest anonymous request.
         response = self.client.get(
-            reverse("reuse:schema-json-reuse"),
+            api_reverse("reuse:schema-json-reuse"),
             headers={"Authorization": "Bearer junk"},
         )
 
@@ -121,6 +122,6 @@ class ReuseAPIAuthenticationTests(APITestCase):
     def test_schema_stays_public(self):
         # a schema view that refuses every request passes the test above; this
         # catches it
-        response = self.client.get(reverse("reuse:schema-json-reuse"))
+        response = self.client.get(api_reverse("reuse:schema-json-reuse"))
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)

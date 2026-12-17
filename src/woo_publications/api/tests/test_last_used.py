@@ -1,7 +1,5 @@
 from datetime import date
 
-from django.urls import reverse
-
 from freezegun.api import freeze_time
 from parametrize.parametrize import parametrize
 from rest_framework import status
@@ -9,6 +7,7 @@ from rest_framework.test import APITestCase
 
 from ..constants import ApiOptions, PermissionOptions
 from ..models import Application
+from ..utils import api_reverse
 from .factories import TokenAuthFactory
 
 TODAY = date(2026, 12, 2)
@@ -23,7 +22,7 @@ class LastUsedTests(APITestCase):
         )
 
         response = self.client.get(
-            reverse("reuse:publication-list"),
+            api_reverse("reuse:publication-list"),
             headers={"Authorization": f"Token {application.raw_token}"},
         )
 
@@ -36,7 +35,7 @@ class LastUsedTests(APITestCase):
         TokenAuthFactory.create(read_permission=True, reuse_api_access=True)
 
         response = self.client.get(
-            reverse("reuse:publication-list"),
+            api_reverse("reuse:publication-list"),
             headers={"Authorization": "Token does-not-exist"},
         )
 
@@ -71,7 +70,7 @@ class LastUsedTests(APITestCase):
         )
 
         response = self.client.get(
-            reverse("reuse:publication-list"),
+            api_reverse("reuse:publication-list"),
             headers={"Authorization": f"Token {application.raw_token}"},
         )
 

@@ -4,12 +4,12 @@ from unittest.mock import MagicMock, call, patch
 
 from django.core.management import call_command
 from django.test import TestCase, override_settings
-from django.urls import reverse
 
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.contrib.tests.factories import ServiceFactory
 from woo_publications.utils.tests.vcr import VCRMixin
 
+from ...api.utils import api_reverse
 from .factories import DocumentFactory
 
 
@@ -161,22 +161,22 @@ class StripAllFilesTest(VCRMixin, TestCase):
             any_order=True,
         )
 
-        pdf_download_url = reverse(
+        pdf_download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(pdf.uuid)}
         )
-        open_document_download_url = reverse(
+        open_document_download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(open_document.uuid)}
         )
-        ms_document_download_url = reverse(
+        ms_document_download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(ms_document.uuid)}
         )
-        zip_file_download_url = reverse(
+        zip_file_download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(zip_file.uuid)}
         )
-        html_file_download_url = reverse(
+        html_file_download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(html_file.uuid)}
         )
-        rtf_file_download_url = reverse(
+        rtf_file_download_url = api_reverse(
             "application:document-download", kwargs={"uuid": str(rtf_file.uuid)}
         )
 

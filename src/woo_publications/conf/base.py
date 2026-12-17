@@ -400,8 +400,8 @@ REST_FRAMEWORK = {
     #
     # Versioning
     # NOT to be confused with API_VERSION - it's the major version part.
-    "DEFAULT_VERSION": "1",
-    "ALLOWED_VERSIONS": ("1", "2", "3"),
+    "DEFAULT_VERSION": "v1",
+    "ALLOWED_VERSIONS": ("v1", "v2", "v3"),
     "VERSION_PARAM": "version",
     #
     # Exception handling
@@ -417,6 +417,9 @@ REST_FRAMEWORK = {
 
 API_VERSION = "3.0.0"
 REUSE_API_VERSION = "1.0.0"
+
+API_DEFAULT_VERSION = "v3"
+REUSE_API_DEFAULT_VERSION = "v1"
 
 SPECTACULAR_SETTINGS = {
     "REDOC_DIST": "SIDECAR",

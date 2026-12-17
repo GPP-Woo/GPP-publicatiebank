@@ -131,6 +131,7 @@ class DocumentViewSet(
             case DocumentDeliveryMethods.receive_upload:
                 woo_document.register_in_documents_api(
                     build_absolute_uri=self.request.build_absolute_uri,
+                    version=self.request.version,
                 )
             case DocumentDeliveryMethods.retrieve_url:
                 base_url = self.request.build_absolute_uri("/")
