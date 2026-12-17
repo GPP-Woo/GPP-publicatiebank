@@ -30,5 +30,6 @@ class Migration(migrations.Migration):
             name="token",
             field=models.CharField(max_length=64, verbose_name="token"),
         ),
-        migrations.RunPython(hash_passwords, migrations.RunPython.noop),
+        # irreversible: the plaintext tokens are gone, restore a backup to downgrade
+        migrations.RunPython(hash_passwords),
     ]
