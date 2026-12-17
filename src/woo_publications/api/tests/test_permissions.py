@@ -212,15 +212,8 @@ class TokenAuthPermissionTests(URLPatternsTestCase, APITestCase):
             request=request, view=permission_view
         )
 
-        self.assertEqual(
-            result,
-            (api in api_access and permission in permissions)
-            or (
-                allow_anonymous
-                and api == ApiOptions.reuse
-                and permission == PermissionOptions.read
-            ),
-        )
+        # a key gets what it was given, whether anonymous access is allowed or not
+        self.assertEqual(result, api in api_access and permission in permissions)
 
     @parametrize(
         "action,url",

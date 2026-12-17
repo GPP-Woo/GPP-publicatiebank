@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, ClassVar, override
 
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -71,11 +71,14 @@ class ApplicationTokenAuthPermission(TokenAuthPermission):
 class ReuseTokenAuthPermission(TokenAuthPermission):
     api_name = ApiOptions.reuse
 
-    def has_permission(self, request, view):
-        config = GlobalConfiguration.get_solo()
-
-        # When enabled allow anonymous users to make GET requests to the reuse API.
-        if config.allow_anonymous_for_reuse and request.method in SAFE_METHODS:
-            return True
+    @override
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        # the setting only opens the API to requests without a key; a key is
+        # always checked in full, also when anonymous access is allowed
+        if request.auth is None:
+            return (
+                request.method in SAFE_METHODS
+                and GlobalConfiguration.get_solo().allow_anonymous_for_reuse
+            )
 
         return super().has_permission(request, view)

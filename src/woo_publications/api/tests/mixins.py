@@ -1,6 +1,8 @@
 import unittest
 from typing import TYPE_CHECKING, Any, assert_never
 
+from django.core.cache import cache
+
 from rest_framework import status
 from rest_framework.test import APIClient
 
@@ -25,6 +27,9 @@ class APIKeyUnAuthorizedMixin(_TestCaseMixinBase):
     def setUp(self):
         super().setUp()
         self.addCleanup(GlobalConfiguration.clear_cache)
+        # the anonymous 200s below leave throttle history in the default cache, which
+        # the test's rollback doesn't touch
+        self.addCleanup(cache.clear)
 
     def assertWrongApiKeyProhibitsGetEndpointAccess(
         self, url, api_access_granted: ApiOptions = ApiOptions.application
