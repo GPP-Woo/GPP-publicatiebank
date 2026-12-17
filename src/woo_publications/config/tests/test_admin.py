@@ -17,6 +17,8 @@ from woo_publications.contrib.catalogi_api.tests.constants import (
     DEFAULT_IOT,
 )
 from woo_publications.contrib.tests.factories import ServiceFactory
+from woo_publications.logging.constants import Events
+from woo_publications.logging.models import TimelineLogProxy
 from woo_publications.publications.constants import LegalProcedureOptions
 from woo_publications.publications.tests.factories import InzageProcedureFactory
 from woo_publications.utils.tests.vcr import VCRMixin
@@ -423,3 +425,51 @@ class GlobalConfigCatalogiTestCase(VCRMixin, TestCase):
                 "correctly and make sure that it is running correctly."
             ),
         )
+
+
+@disable_admin_mfa()
+class GlobalConfigurationAuditLogTests(WebTest):
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.user = UserFactory.create(superuser=True)
+        # a complete configuration, so the form saves without side effects
+        GlobalConfiguration.objects.create(
+            pk=GlobalConfiguration.singleton_instance_id,
+            documents_api_service=ServiceFactory.create(
+                for_documents_api_docker_compose=True
+            ),
+            organisation_rsin="000000000",
+            gpp_search_service=ServiceFactory.create(
+                for_gpp_search_docker_compose=True
+            ),
+            catalogi_api_service=ServiceFactory.create(
+                for_catalogi_api_docker_compose=True
+            ),
+            catalogus_url=DEFAULT_CATALOGUS,
+            default_iot_url=DEFAULT_IOT,
+            perspective_reaction_form_url="http://www.example.com/perspective",
+            objection_reaction_form_url="http://www.example.com/objection",
+        )
+
+    def setUp(self):
+        super().setUp()
+        self.addCleanup(GlobalConfiguration.clear_cache)
+
+    def test_changes_are_audit_logged(self):
+        url = reverse("admin:config_globalconfiguration_change")
+        for allow_anonymous in [True, False]:
+            form = self.app.get(url, user=self.user).forms["globalconfiguration_form"]
+            form["allow_anonymous_for_reuse"] = allow_anonymous
+            form.submit(name="_save")
+
+        # who changed it, and to what; the previous entry says what it was before
+        updates = (
+            TimelineLogProxy.objects.filter(extra_data__event=Events.update)
+            .order_by("pk")
+            .values_list(
+                "extra_data__acting_user__identifier",
+                "extra_data__object_data__allow_anonymous_for_reuse",
+            )
+        )
+        self.assertEqual(list(updates), [(self.user.pk, True), (self.user.pk, False)])
