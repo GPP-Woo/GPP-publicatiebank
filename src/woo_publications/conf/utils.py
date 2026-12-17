@@ -14,11 +14,17 @@ def wrap_config[T, **P](wrapped: Callable[P, T]):
     ) -> T:
         help_text = kwargs.pop("help_text", "")
         group = kwargs.pop("group", "")
+        auto_display_default = kwargs.pop("auto_display_default", True)
 
         # ensure the docs registration stuff is still happening
         option = args[0]
         assert isinstance(option, str)
-        _legacy_kwargs = {**kwargs, "help_text": help_text, "group": group}
+        _legacy_kwargs = {
+            **kwargs,
+            "help_text": help_text,
+            "group": group,
+            "auto_display_default": auto_display_default,
+        }
         _legacy_config(option, **_legacy_kwargs)  # type: ignore
 
         # can't handle the typing overlaods in a decorator...

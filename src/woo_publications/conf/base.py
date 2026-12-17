@@ -214,7 +214,15 @@ PROJECT_NAME = _("GPP Publications")
 ENABLE_ADMIN_NAV_SIDEBAR = config("ENABLE_ADMIN_NAV_SIDEBAR", default=False)
 
 # Displaying environment information
-ENVIRONMENT_LABEL = config("ENVIRONMENT_LABEL", default=ENVIRONMENT)
+ENVIRONMENT_LABEL = config(  # pyright: ignore[reportCallIssue]
+    "ENVIRONMENT_LABEL",
+    default=ENVIRONMENT,
+    help_text=(
+        "Label shown in the admin to identify the environment. "
+        "Defaults to the value of ``ENVIRONMENT``."
+    ),
+    auto_display_default=False,
+)
 ENVIRONMENT_BACKGROUND_COLOR = config("ENVIRONMENT_BACKGROUND_COLOR", default="orange")
 ENVIRONMENT_FOREGROUND_COLOR = config("ENVIRONMENT_FOREGROUND_COLOR", default="black")
 SHOW_ENVIRONMENT = config("SHOW_ENVIRONMENT", default=True)

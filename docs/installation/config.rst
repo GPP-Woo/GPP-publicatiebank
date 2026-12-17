@@ -98,7 +98,7 @@ Optional
 * ``SENTRY_DSN``: URL of the sentry project to send error reports to. Default empty, i.e. -> no monitoring set up. Highly recommended to configure this.
 * ``DISABLE_2FA``: Whether or not two factor authentication should be disabled. Defaults to: ``False``.
 * ``ENABLE_ADMIN_NAV_SIDEBAR``:  Defaults to: ``False``.
-* ``ENVIRONMENT_LABEL``:  Defaults to: ``(empty string)``.
+* ``ENVIRONMENT_LABEL``: Label shown in the admin to identify the environment. Defaults to the value of ``ENVIRONMENT``.
 * ``ENVIRONMENT_BACKGROUND_COLOR``:  Defaults to: ``orange``.
 * ``ENVIRONMENT_FOREGROUND_COLOR``:  Defaults to: ``black``.
 * ``SHOW_ENVIRONMENT``:  Defaults to: ``True``.
