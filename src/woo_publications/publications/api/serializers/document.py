@@ -101,7 +101,7 @@ class DocumentSerializer(serializers.ModelSerializer[Document]):
     eigenaar = EigenaarSerializer(
         source="publicatie.eigenaar",
         label=_("owner"),
-        help_text=_("The creator of the document, derived from the audit headers."),
+        help_text=_("The creator of the document, gathered from the publication."),
         allow_null=True,
         read_only=True,
     )
