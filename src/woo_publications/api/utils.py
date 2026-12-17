@@ -1,4 +1,5 @@
 import re
+from collections.abc import Mapping
 
 from django.conf import settings
 from django.urls import reverse
@@ -22,17 +23,17 @@ def underscore_to_camel[T: str | int](input_: T) -> T:
     return re.sub(RE_UNDERSCORE, _underscore_to_camel, input_)
 
 
-def api_reverse(*args, **kwargs):
-    kwargs.setdefault("kwargs", {})
-
-    if not kwargs["kwargs"].get("version"):
-        url = next(iter(args), "")
-
-        if url.startswith(ApiOptions.application):
-            kwargs["kwargs"]["version"] = settings.API_DEFAULT_VERSION
-        elif url.startswith(ApiOptions.reuse):
-            kwargs["kwargs"]["version"] = settings.REUSE_API_DEFAULT_VERSION
-        else:
-            raise Exception("Not a valid API url.")
-
-    return reverse(*args, **kwargs)
+def api_reverse(viewname: str, *, kwargs: Mapping[str, object] | None = None) -> str:
+    """
+    Reverse an API URL, in the API's default version unless ``kwargs`` has one.
+    """
+    url_kwargs = dict(kwargs or {})
+    if not url_kwargs.get("version"):
+        match viewname.partition(":")[0]:
+            case ApiOptions.application:
+                url_kwargs["version"] = settings.API_DEFAULT_VERSION
+            case ApiOptions.reuse:
+                url_kwargs["version"] = settings.REUSE_API_DEFAULT_VERSION
+            case _:
+                raise ValueError("Not a valid API url.")
+    return reverse(viewname, kwargs=url_kwargs)

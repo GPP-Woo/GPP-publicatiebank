@@ -46,17 +46,14 @@ class ApiReverseTestCase(TestCase):
                 reverse("application:api-root", kwargs={"version": "v3"}),
             )
 
-        with self.subTest("application") and self.assertRaisesMessage(
-            Exception, "Not a valid API url."
+        with (
+            self.subTest("application"),
+            self.assertRaisesMessage(Exception, "Not a valid API url."),
         ):
             api_reverse("root")
 
     def test_with_version(self):
-        with self.subTest("reuse"):
-            self.assertEqual(
-                api_reverse("reuse:api-root", kwargs={"version": "v1"}),
-                reverse(
-                    "reuse:api-root",
-                    kwargs={"version": "v1"},
-                ),
-            )
+        self.assertEqual(
+            api_reverse("application:api-root", kwargs={"version": "v2"}),
+            reverse("application:api-root", kwargs={"version": "v2"}),
+        )
