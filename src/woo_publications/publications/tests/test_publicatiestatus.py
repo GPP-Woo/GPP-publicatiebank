@@ -22,7 +22,6 @@ from woo_publications.api.tests.mixins import (
     APITestCaseMixin,
     TokenAuthMixin,
 )
-from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.logging.constants import Events
 from woo_publications.logging.models import TimelineLogProxy
 from woo_publications.metadata.tests.factories import (
@@ -30,6 +29,7 @@ from woo_publications.metadata.tests.factories import (
     OrganisationFactory,
 )
 
+from ...api.utils import api_reverse
 from ..constants import PublicationStatusOptions
 from ..models import Document, Publication
 from .factories import DocumentFactory, PublicationFactory

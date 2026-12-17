@@ -14,10 +14,10 @@ from rest_framework.request import Request
 from rest_framework.test import APITestCase
 
 from woo_publications.api.reuse_api.urls import router
-from woo_publications.api.tests.test_tools import api_reverse
 
 from ..authorization import TokenAuthentication
 from ..models import Application
+from ..utils import api_reverse
 from .factories import TokenAuthFactory
 
 request_factory = RequestFactory()

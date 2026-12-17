@@ -7,8 +7,8 @@ from rest_framework.test import APITestCase
 
 from woo_publications.accounts.tests.factories import UserFactory
 from woo_publications.api.tests.mixins import APIKeyUnAuthorizedMixin, TokenAuthMixin
-from woo_publications.api.tests.test_tools import api_reverse as reverse
 
+from ...api.utils import api_reverse as reverse
 from ..api.filters import OrganisationActive
 from ..constants import OrganisationOrigins
 from .factories import OrganisationFactory

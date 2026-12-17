@@ -30,7 +30,6 @@ from woo_publications.api.tests.mixins import (
     APITestCaseMixin,
     TokenAuthMixin,
 )
-from woo_publications.api.tests.test_tools import api_reverse as reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.contrib.catalogi_api.tests.constants import (
     DEFAULT_CATALOGUS,
@@ -47,6 +46,7 @@ from woo_publications.metadata.tests.factories import (
 )
 from woo_publications.utils.tests.vcr import VCRMixin
 
+from ...api.utils import api_reverse as reverse
 from ..constants import DocumentDeliveryMethods, PublicationStatusOptions
 from ..models import Document, DocumentIdentifier
 from .factories import DocumentFactory, DocumentIdentifierFactory, PublicationFactory

@@ -14,8 +14,8 @@ from woo_publications.api.tests.mixins import (
     APITestCaseMixin,
     TokenAuthMixin,
 )
-from woo_publications.api.tests.test_tools import api_reverse as reverse
 
+from ...api.utils import api_reverse as reverse
 from ..constants import PublicationStatusOptions
 from .factories import PublicationFactory, TopicFactory
 

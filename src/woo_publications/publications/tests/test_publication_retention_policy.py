@@ -13,13 +13,13 @@ from woo_publications.accounts.tests.factories import (
     UserFactory,
 )
 from woo_publications.api.tests.mixins import APITestCaseMixin, TokenAuthMixin
-from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.constants import ArchiveNominationChoices
 from woo_publications.metadata.tests.factories import (
     InformationCategoryFactory,
     OrganisationFactory,
 )
 
+from ...api.utils import api_reverse
 from ..constants import PublicationStatusOptions
 from ..models import Publication
 from .factories import PublicationFactory

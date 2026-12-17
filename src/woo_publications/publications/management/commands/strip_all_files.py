@@ -4,7 +4,7 @@ from django.core.management import BaseCommand
 
 import requests
 
-from woo_publications.api.tests.test_tools import api_reverse
+from woo_publications.api.utils import api_reverse
 
 from ...file_processing import strip_all_files
 

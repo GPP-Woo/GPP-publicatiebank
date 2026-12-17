@@ -16,9 +16,9 @@ from celery import chain
 from lxml import html
 from santanico import RtfStreamFilter
 
-from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.config.models import GlobalConfiguration
 
+from ..api.utils import api_reverse
 from .constants import PublicationStatusOptions
 from .models import Document
 

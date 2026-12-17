@@ -1,7 +1,7 @@
 from rest_framework import status
 from rest_framework.test import APISimpleTestCase
 
-from woo_publications.api.tests.test_tools import api_reverse
+from woo_publications.api.utils import api_reverse
 
 
 class APIschemaGenerationTests(APISimpleTestCase):

@@ -5,11 +5,11 @@ from unittest.mock import MagicMock, call, patch
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
-from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.contrib.tests.factories import ServiceFactory
 from woo_publications.utils.tests.vcr import VCRMixin
 
+from ...api.utils import api_reverse
 from .factories import DocumentFactory
 
 

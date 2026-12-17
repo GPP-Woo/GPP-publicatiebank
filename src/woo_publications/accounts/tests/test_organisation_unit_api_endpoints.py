@@ -7,8 +7,8 @@ from woo_publications.api.tests.mixins import (
     APIKeyUnAuthorizedMixin,
     TokenAuthMixin,
 )
-from woo_publications.api.tests.test_tools import api_reverse
 
+from ...api.utils import api_reverse
 from .factories import OrganisationUnitFactory, UserFactory
 
 AUDIT_HEADERS = {

@@ -5,10 +5,9 @@ from parametrize.parametrize import parametrize
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from woo_publications.api.tests.test_tools import api_reverse
-
 from ..constants import ApiOptions, PermissionOptions
 from ..models import Application
+from ..utils import api_reverse
 from .factories import TokenAuthFactory
 
 TODAY = date(2026, 12, 2)

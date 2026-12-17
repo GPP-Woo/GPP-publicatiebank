@@ -11,9 +11,9 @@ from zgw_consumers.constants import APITypes
 from zgw_consumers.test.factories import ServiceFactory
 
 from woo_publications.accounts.tests.factories import UserFactory
-from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.contrib.documents_api.client import DocumentsAPIError
 
+from ...api.utils import api_reverse
 from ..constants import PublicationStatusOptions
 from ..models import Document
 from .factories import DocumentFactory, PublicationFactory

@@ -2,9 +2,9 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from woo_publications.api.tests.mixins import TokenAuthMixin
-from woo_publications.api.tests.test_tools import api_reverse as reverse
 from woo_publications.logging.models import TimelineLogProxy
 
+from ...api.utils import api_reverse as reverse
 from .factories import InformationCategoryFactory, OrganisationFactory, ThemeFactory
 
 AUDIT_HEADERS = {

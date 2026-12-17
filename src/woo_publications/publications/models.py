@@ -33,7 +33,6 @@ from typing_extensions import deprecated
 from zgw_consumers.constants import APITypes
 
 from woo_publications.accounts.models import User
-from woo_publications.api.tests.test_tools import api_reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.constants import (
     ArchiveNominationChoices,
@@ -59,6 +58,7 @@ from woo_publications.utils.validators import (
     max_img_width_and_height_validator,
 )
 
+from ..api.utils import api_reverse
 from .archiving import get_retention_informatie_category
 from .constants import (
     LEGACY_MS_OFFICE_MIMETYPES,

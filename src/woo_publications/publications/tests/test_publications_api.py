@@ -23,7 +23,6 @@ from woo_publications.api.tests.mixins import (
     APITestCaseMixin,
     TokenAuthMixin,
 )
-from woo_publications.api.tests.test_tools import api_reverse as reverse
 from woo_publications.config.models import GlobalConfiguration
 from woo_publications.constants import ArchiveNominationChoices
 from woo_publications.metadata.constants import InformationCategoryOrigins
@@ -32,6 +31,7 @@ from woo_publications.metadata.tests.factories import (
     OrganisationFactory,
 )
 
+from ...api.utils import api_reverse as reverse
 from ..constants import LegalProcedureOptions, PublicationStatusOptions
 from ..models import Publication, PublicationIdentifier
 from .factories import (
