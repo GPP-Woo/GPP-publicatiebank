@@ -1,6 +1,7 @@
-from unittest import TestCase
+from django.test import TestCase
+from django.urls import reverse
 
-from ..utils import underscore_to_camel
+from ..utils import api_reverse, underscore_to_camel
 
 
 class UnderscoreToCamelTests(TestCase):
@@ -26,3 +27,36 @@ class UnderscoreToCamelTests(TestCase):
         result = underscore_to_camel(123_123_123)
 
         self.assertEqual(result, 123_123_123)
+
+
+class ApiReverseTestCase(TestCase):
+    def test_no_version(self):
+        with self.subTest("reuse"):
+            self.assertEqual(
+                api_reverse("reuse:api-root"),
+                reverse(
+                    "reuse:api-root",
+                    kwargs={"version": "v1"},
+                ),
+            )
+
+        with self.subTest("application"):
+            self.assertEqual(
+                api_reverse("application:api-root"),
+                reverse("application:api-root", kwargs={"version": "v3"}),
+            )
+
+        with self.subTest("application") and self.assertRaisesMessage(
+            Exception, "Not a valid API url."
+        ):
+            api_reverse("root")
+
+    def test_with_version(self):
+        with self.subTest("reuse"):
+            self.assertEqual(
+                api_reverse("reuse:api-root", kwargs={"version": "v1"}),
+                reverse(
+                    "reuse:api-root",
+                    kwargs={"version": "v1"},
+                ),
+            )

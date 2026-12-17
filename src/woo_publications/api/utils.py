@@ -33,6 +33,6 @@ def api_reverse(*args, **kwargs):
         elif url.startswith(ApiOptions.reuse):
             kwargs["kwargs"]["version"] = settings.REUSE_API_DEFAULT_VERSION
         else:
-            raise Exception("Not a valid API url")
+            raise Exception("Not a valid API url.")
 
     return reverse(*args, **kwargs)
