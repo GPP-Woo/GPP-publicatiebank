@@ -62,6 +62,23 @@ jobs:
           DB_NAME: postgres
           DB_PASSWORD: ''
 
+  envvar-docs:
+    name: Check for settings changes not present in the env var docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up backend environment
+        uses: maykinmedia/setup-django-backend@v1.3
+        with:
+          python-version: '3.12'
+          setup-node: 'no'
+      - name: Regenerate the env var docs and check for changes
+        run: |
+          bin/generate_env_config_docs.sh
+          git diff --exit-code docs/installation/config.rst \
+            || { echo "::error file=docs/installation/config.rst::Out of date, run bin/generate_env_config_docs.sh"; exit 1; }
+
   type-checking:
     name: Type checking (Pyright)
     runs-on: ubuntu-latest
