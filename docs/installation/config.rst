@@ -64,6 +64,13 @@ Metadata stripping settings
 * ``STRIP_METADATA_HTML_MAX_FILE_SIZE``: The maximum file size (5MB by default) in bytes for HTML files. Adapt this value based on the memory limits of your celery workers. For practical reasons, you can assume that a given file size will consume about 10x as much memory (1MB file -> uses 10MB). Defaults to: ``5242880``.
 
 
+Reuse API
+---------
+
+* ``REUSE_API_THROTTLE_RATE``: Maximum number of requests per API key to the reuse API, as ``<number>/<second|minute|hour|day>``. Defaults to: ``200/hour``.
+* ``REUSE_API_ANON_THROTTLE_RATE``: Maximum number of anonymous requests per client IP to the reuse API, as ``<number>/<second|minute|hour|day>``. The client IP is derived using ``NUM_PROXIES``. Defaults to: ``30/hour``.
+
+
 Optional
 --------
 
@@ -91,15 +98,14 @@ Optional
 * ``SENTRY_DSN``: URL of the sentry project to send error reports to. Default empty, i.e. -> no monitoring set up. Highly recommended to configure this.
 * ``DISABLE_2FA``: Whether or not two factor authentication should be disabled. Defaults to: ``False``.
 * ``ENABLE_ADMIN_NAV_SIDEBAR``:  Defaults to: ``False``.
-* ``ENVIRONMENT_LABEL``:  Defaults to: ``development``.
+* ``ENVIRONMENT_LABEL``: Label shown in the admin to identify the environment. Defaults to the value of ``ENVIRONMENT``.
 * ``ENVIRONMENT_BACKGROUND_COLOR``:  Defaults to: ``orange``.
 * ``ENVIRONMENT_FOREGROUND_COLOR``:  Defaults to: ``black``.
 * ``SHOW_ENVIRONMENT``:  Defaults to: ``True``.
+* ``DOCUMENTS_API_SLOW_OPERATIONS_TIMEOUT``: Read timeout (in seconds) for Documents API calls whose duration scales with document size and storage speed: uploading a file part, and unlocking a document (which merges the uploaded parts server-side). A higher timeout configured on the Documents API service itself takes precedence. Defaults to: ``300``.
 * ``SENDFILE_BACKEND``:  Defaults to: ``django_sendfile.backends.nginx``.
 * ``CELERY_TASK_HARD_TIME_LIMIT``:  Defaults to: ``300``.
 * ``CELERY_TASK_SOFT_TIME_LIMIT``:  Defaults to: ``60``.
-* ``DISABLE_APM_IN_DEV``:  Defaults to: ``True``.
-* ``PROFILE``:  Defaults to: ``False``.
 
 
 
