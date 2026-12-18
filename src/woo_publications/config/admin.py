@@ -1,4 +1,5 @@
 from functools import partial
+from typing import override
 
 from django import forms
 from django.contrib import admin, messages
@@ -8,13 +9,23 @@ from django.utils.translation import gettext_lazy as _
 
 from solo.admin import SingletonModelAdmin
 
+from woo_publications.logging.service import AdminAuditLogMixin
 from woo_publications.publications.models import InzageProcedure
 
 from .models import CatalogiSetupError, GlobalConfiguration
 
 
 @admin.register(GlobalConfiguration)
-class GlobalConfigurationAdmin(SingletonModelAdmin):
+class GlobalConfigurationAdmin(AdminAuditLogMixin, SingletonModelAdmin):
+    @override
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        # AdminAuditLogMixin reads the configuration before SingletonModelAdmin
+        # creates it
+        if object_id == str(self.singleton_instance_id):  # pragma: no branch
+            self.model.objects.get_or_create(pk=self.singleton_instance_id)
+
+        return super().change_view(request, object_id, form_url, extra_context)
+
     def formfield_for_dbfield(self, db_field, request, **kwargs):
         field = super().formfield_for_dbfield(
             db_field=db_field, request=request, **kwargs

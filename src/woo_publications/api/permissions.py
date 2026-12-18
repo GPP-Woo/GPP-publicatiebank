@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, ClassVar, override
 
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -10,6 +10,7 @@ from rest_framework.permissions import SAFE_METHODS, BasePermission
 from rest_framework.request import Request
 
 from woo_publications.api.drf_spectacular.headers import ALL_AUDIT_PARAMETERS
+from woo_publications.config.models import GlobalConfiguration
 
 from .constants import ApiOptions, PermissionOptions
 from .models import Application
@@ -69,3 +70,15 @@ class ApplicationTokenAuthPermission(TokenAuthPermission):
 
 class ReuseTokenAuthPermission(TokenAuthPermission):
     api_name = ApiOptions.reuse
+
+    @override
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        # the setting only opens the API to requests without a key; a key is
+        # always checked in full, also when anonymous access is allowed
+        if request.auth is None:
+            return (
+                request.method in SAFE_METHODS
+                and GlobalConfiguration.get_solo().allow_anonymous_for_reuse
+            )
+
+        return super().has_permission(request, view)

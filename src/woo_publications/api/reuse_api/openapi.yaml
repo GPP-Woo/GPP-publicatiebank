@@ -33,6 +33,7 @@ paths:
       - Documenten
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -56,6 +57,7 @@ paths:
       - Documenten
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -96,6 +98,7 @@ paths:
       - Documenten
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           headers:
@@ -156,6 +159,7 @@ paths:
       - Informatiecategorieën
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -179,6 +183,7 @@ paths:
       - Informatiecategorieën
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -209,6 +214,7 @@ paths:
       - Onderwerpen
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -232,6 +238,7 @@ paths:
       - Onderwerpen
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -255,6 +262,7 @@ paths:
       - Organisaties
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -278,6 +286,7 @@ paths:
       - Organisaties
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -307,6 +316,7 @@ paths:
       - Publicaties
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:
@@ -330,6 +340,7 @@ paths:
       - Publicaties
       security:
       - tokenAuth: []
+      - {}
       responses:
         '200':
           content:

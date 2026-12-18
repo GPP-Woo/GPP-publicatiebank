@@ -104,6 +104,10 @@ class PublicationApiAuthorizationAndPermissionTests(
         # delete
         self.assertWrongApiKeyProhibitsDeleteEndpointAccess(detail_url)
 
+    def test_anonymous_access_disabled(self):
+        list_url = reverse("application:publication-list")
+        self.assertAnonymousUserAccess(list_url, False)
+
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class PublicationApiTestsCase(TokenAuthMixin, APITestCaseMixin, APITestCase):

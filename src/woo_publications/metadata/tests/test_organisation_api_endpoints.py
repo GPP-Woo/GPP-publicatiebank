@@ -66,6 +66,10 @@ class ThemeAPIAuthorizationAndPermissionTests(APIKeyUnAuthorizedMixin, APITestCa
         self.assertWrongApiKeyProhibitsPatchEndpointAccess(detail_url)
         self.assertWrongApiKeyProhibitsPutEndpointAccess(detail_url)
 
+    def test_anonymous_access_disabled(self):
+        list_url = reverse("application:organisation-list")
+        self.assertAnonymousUserAccess(list_url, False)
+
 
 @override_settings(LANGUAGE_CODE="en")
 class OrganisationApiTests(TokenAuthMixin, APITestCase):

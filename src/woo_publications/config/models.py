@@ -135,6 +135,15 @@ class GlobalConfiguration(SingletonModel):
         help_text=_("The URL to the default objection reaction form."),
     )
 
+    allow_anonymous_for_reuse = models.BooleanField(
+        _("allow anonymous users for the reuse API."),
+        default=False,
+        help_text=_(
+            "Enable users without API keys to use the reuse API. This is solely "
+            "for GET requests."
+        ),
+    )
+
     class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         verbose_name = _("global configuration")
         constraints = [
