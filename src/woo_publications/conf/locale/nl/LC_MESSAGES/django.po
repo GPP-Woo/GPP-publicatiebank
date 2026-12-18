@@ -27,29 +27,30 @@ msgstr ""
 #: woo_publications/publications/admin.py:666
 #: woo_publications/publications/admin.py:894
 #: woo_publications/publications/admin.py:1025
+#: woo_publications/publications/admin.py:1103
 msgid "actions"
 msgstr "acties"
 
-#: woo_publications/accounts/api/viewsets.py:16
+#: woo_publications/accounts/api/viewsets.py:18
 msgid "All available organisation units."
 msgstr "Alle beschikbare organisatie-eenheden."
 
-#: woo_publications/accounts/api/viewsets.py:18
+#: woo_publications/accounts/api/viewsets.py:20
 msgid "Returns a paginated result list of existing organisation units."
 msgstr ""
 "Geeft een lijst (met paginering) terug van alle bestaande organisatie-"
 "eenheden."
 
-#: woo_publications/accounts/api/viewsets.py:22
-#: woo_publications/accounts/api/viewsets.py:23
+#: woo_publications/accounts/api/viewsets.py:24
+#: woo_publications/accounts/api/viewsets.py:25
 msgid "Retrieve a specific organisation unit."
 msgstr "Haal een specifieke organisatie-eenheid op."
 
-#: woo_publications/accounts/api/viewsets.py:26
+#: woo_publications/accounts/api/viewsets.py:28
 msgid "Update the metadata of a specific organisation unit."
 msgstr "Werk de metadata van een specifieke organisatie-eenheid bij."
 
-#: woo_publications/accounts/api/viewsets.py:28
+#: woo_publications/accounts/api/viewsets.py:30
 msgid ""
 "Update the metadata of a specific organisation unit.\n"
 "\n"
@@ -61,12 +62,12 @@ msgstr ""
 "The volgende attributen mogen niet aangepast worden na de initiële creatie:\n"
 "* `identifier`"
 
-#: woo_publications/accounts/api/viewsets.py:34
+#: woo_publications/accounts/api/viewsets.py:36
 msgid "Update the metadata of a specific organisation unit partially."
 msgstr ""
 "Werk de metadata van een specifieke organisatie-eenheid gedeeltelijk bij."
 
-#: woo_publications/accounts/api/viewsets.py:36
+#: woo_publications/accounts/api/viewsets.py:38
 msgid ""
 "Update the metadata of a specific organisation unit partially.\n"
 "\n"
@@ -112,7 +113,7 @@ msgstr "stafstatus"
 msgid "Designates whether the user can log into this admin site."
 msgstr "Bepaalt of de gebruiker zich op deze beheerwebsite kan aanmelden."
 
-#: woo_publications/accounts/models.py:46
+#: woo_publications/accounts/models.py:46 woo_publications/api/admin.py:33
 msgid "active"
 msgstr "actief"
 
@@ -141,9 +142,9 @@ msgstr "gebruikers"
 #: woo_publications/metadata/models.py:44
 #: woo_publications/metadata/models.py:182
 #: woo_publications/metadata/models.py:212
-#: woo_publications/publications/models.py:627
-#: woo_publications/publications/models.py:686
-#: woo_publications/publications/models.py:1195
+#: woo_publications/publications/models.py:632
+#: woo_publications/publications/models.py:691
+#: woo_publications/publications/models.py:1206
 msgid "identifier"
 msgstr "identificatie"
 
@@ -206,7 +207,182 @@ msgstr ""
 "Je kunt geen gebruiker aanmaken of updaten die meer rechten dan jezelf "
 "heeft."
 
-#: woo_publications/api/authorization.py:14
+#: woo_publications/api/admin.py:88
+#, fuzzy
+#| msgid "application API key"
+msgid "Applicatie-API-Key  Token:"
+msgstr "applicatie-API-key"
+
+#: woo_publications/api/application_api/settings.py:7
+#| msgid ""
+#| "\n"
+#| "## Documentation\n"
+#| "\n"
+#| "The GPP-Publications API enables client applications to consult and manage\n"
+#| "the publications of documents for transparency of governance. This API\n"
+#| "documentation contains three logical 'domains'.\n"
+#| "\n"
+#| "### Domains\n"
+#| "\n"
+#| "**Metadata**\n"
+#| "\n"
+#| "Publications and their related documents must have certain metadata attached\n"
+#| "to them. The metadata endpoints allow client applications to retrieve (and\n"
+#| "in some resources also create/update) the available metadata.\n"
+#| "\n"
+#| "* [Organisations](#tag/Organisaties): known government organisations, such\n"
+#| "  as municipalities, provices...\n"
+#| "* [Information categories](#tag/Informatiecategorieen): the prescribed\n"
+#| "  categories for the [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)\n"
+#| "  standard, optionally extended with organization-specific categories.\n"
+#| "* [Themes](#tag/Themas): a tree structure of parent/child themes to further\n"
+#| "  describe what publications are about\n"
+#| "\n"
+#| "**Publications**\n"
+#| "\n"
+#| "* [Publications](#tag/Publicaties): a publication is a logical unit of\n"
+#| "  information to be made public. It may contain one or more documents.\n"
+#| "  Metadata is typically attached to a publication rather than the contained\n"
+#| "  documents.\n"
+#| "* [Documents](#tag/Documenten): the actual files/documents that are being\n"
+#| "  made public and will be indexed in the search engine(s).\n"
+#| "\n"
+#| "**Catalogi API**\n"
+#| "\n"
+#| "The [Catalogi API](#tag/Catalogi-API) endpoint(s) are an implementation\n"
+#| "detail of how this API works. Client applications do not have to worry about\n"
+#| "them.\n"
+#| "\n"
+#| "They are required to be able to re-use the Documenten API for the actual\n"
+#| "document file storage.\n"
+#| "\n"
+#| "### Authentication\n"
+#| "\n"
+#| "**API key**\n"
+#| "\n"
+#| "The API endpoints require authentication, for which you need an API key. API\n"
+#| "keys are managed in the admin interface (see the functional documentation).\n"
+#| "\n"
+#| "Once you have an API key, ensure every request has the necessary header:\n"
+#| "\n"
+#| "    Authorization: Token my-example-api-key\n"
+#| "\n"
+#| "Replace `my-example-api-key` with your actual API key.\n"
+#| "\n"
+#| "**Audit headers**\n"
+#| "\n"
+#| "Additionally, most endpoints require request headers to be set for audit\n"
+#| "purposes:\n"
+#| "\n"
+#| "    Audit-User-ID: unique-identifier@example.com\n"
+#| "    Audit-User-Representation: Alice B. Tables\n"
+#| "    Audit-Remarks: Retrieving own publications\n"
+#| "\n"
+msgid ""
+"\n"
+"## Documentation\n"
+"\n"
+"The GPP-Publications API enables client applications to consult and manage\n"
+"the publications of documents for transparency of governance. This API\n"
+"documentation contains two logical 'domains'.\n"
+"\n"
+"### Domains\n"
+"\n"
+"**Metadata**\n"
+"\n"
+"Publications and their related documents must have certain metadata attached\n"
+"to them. The metadata endpoints allow client applications to retrieve (and\n"
+"in some resources also create/update) the available metadata.\n"
+"\n"
+"* [Organisations](#tag/Organisaties): known government organisations, such\n"
+"  as municipalities, provices...\n"
+"* [Information categories](#tag/Informatiecategorieen): the prescribed\n"
+"  categories for the [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)\n"
+"  standard, optionally extended with organization-specific categories.\n"
+"* [Themes](#tag/Themas): a tree structure of parent/child themes to further\n"
+"  describe what publications are about\n"
+"\n"
+"**Publications**\n"
+"\n"
+"* [Publications](#tag/Publicaties): a publication is a logical unit of\n"
+"  information to be made public. It may contain one or more documents.\n"
+"  Metadata is typically attached to a publication rather than the contained\n"
+"  documents.\n"
+"* [Documents](#tag/Documenten): the actual files/documents that are being\n"
+"  made public and will be indexed in the search engine(s).\n"
+"\n"
+"### Authentication\n"
+"\n"
+"**API key**\n"
+"\n"
+"The API endpoints require authentication, for which you need an API key. API\n"
+"keys are managed in the admin interface (see the functional documentation).\n"
+"\n"
+"Once you have an API key, ensure every request has the necessary header:\n"
+"\n"
+"    Authorization: Token my-example-api-key\n"
+"\n"
+"Replace `my-example-api-key` with your actual API key.\n"
+"\n"
+"**Audit headers**\n"
+"\n"
+"Additionally, most endpoints require request headers to be set for audit\n"
+"purposes:\n"
+"\n"
+"    Audit-User-ID: unique-identifier@example.com\n"
+"    Audit-User-Representation: Alice B. Tables\n"
+"    Audit-Remarks: Retrieving own publications\n"
+"\n"
+msgstr ""
+"\n"
+"## Documentatie\n"
+"\n"
+"De GPP-publicatiebank API stelt client-applicaties in staat om publicaties van documenten te raadplegen en te beheren in het kader van een open overheid. Deze API-documentatie bevat twee logische 'domeinen'.\n"
+"\n"
+"### Domeinen\n"
+"\n"
+"**Metadata**\n"
+"\n"
+"Publicaties en hun gerelateerde documenten moeten bepaalde metadata hebben. De metadata-endpoints stellen client-applicaties in staat om beschikbare metadata op te halen (en in sommige resources ook aan te maken of bij te werken).\n"
+"\n"
+"* [Organisaties](#tag/Organisaties): bekende overheidsorganisaties, zoals gemeentes, provincies...\n"
+"* [Informatiecategorieën](#tag/Informatiecategorieen): de voorgeschreven categorieën voor de [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)-standaard, optioneel uitgebreid met organisatiespecifieke categorieën.\n"
+"* [Thema's](#tag/Themas): een boomstructuur van ouder/kind-thema's om verder te beschrijven waar publicaties over gaan.\n"
+"\n"
+"**Publicaties**\n"
+"\n"
+"* [Publicaties](#tag/Publicaties): een publicatie is een logische eenheid van informatie die openbaar gemaakt moet worden - die kan één of meerdere documenten bevatten. Metadata wordt typisch gekoppeld aan de publicatie in plaats van aan de documenten die erin zitten.\n"
+"* [Documenten](#tag/Documenten): de daadwerkelijke bestanden/documenten die openbaar worden gemaakt en geïndexeerd in zoekmachines.\n"
+"\n"
+"### Authenticatie\n"
+"\n"
+"**API-sleutel**\n"
+"\n"
+"De API-endpoints vereisen authenticatie waarvoor je een API-sleutel moet hebben. API-sleutels worden aangemaakt in de beheerinterface (zie de functionele documentatie).\n"
+"\n"
+"Wanneer je een API-sleutel hebt, dan moet je deze meesturen in elk verzoek in een request header:\n"
+"\n"
+"```\n"
+"Authorization: Token mijn-voorbeeld-api-sleutel\n"
+"```\n"
+"\n"
+"Vervang `mijn-voorbeeld-api-sleutel` door je eigen API-sleutel.\n"
+"\n"
+"**Audit-headers**\n"
+"\n"
+"Daarnaast vereisen de meeste endpoints dat er request headers worden meegestuurd voor de audit logs:\n"
+"\n"
+"```\n"
+"Audit-User-ID: unieke-identificatie@example.com\n"
+"Audit-User-Representation: Alice B. Tables\n"
+"Audit-Remarks: Eigen publicaties ophalen\n"
+"```\n"
+
+#: woo_publications/api/authorization.py:33
+msgid "Invalid authorization header."
+msgstr ""
+
+#: woo_publications/api/authorization.py:41
 msgid "Invalid token."
 msgstr "Ongeldige API-key."
 
@@ -218,6 +394,18 @@ msgstr "Lezen"
 msgid "Write"
 msgstr "Schrijven"
 
+#: woo_publications/api/constants.py:11
+#: woo_publications/templates/index.html:52
+#, fuzzy
+#| msgid "publication"
+msgid "Application"
+msgstr "publicatie"
+
+#: woo_publications/api/constants.py:12
+#: woo_publications/templates/index.html:53
+msgid "Reuse"
+msgstr ""
+
 #: woo_publications/api/exceptions.py:9
 msgid "Conflict"
 msgstr "Conflict"
@@ -226,23 +414,37 @@ msgstr "Conflict"
 msgid "Bad gateway."
 msgstr "Bad gateway."
 
-#: woo_publications/api/models.py:24
+#: woo_publications/api/exceptions.py:19
+msgid "Gone"
+msgstr ""
+
+#: woo_publications/api/models.py:49
 msgid "token"
 msgstr "token"
 
-#: woo_publications/api/models.py:27
+#: woo_publications/api/models.py:52
 msgid "permissions"
 msgstr "rechten"
 
-#: woo_publications/api/models.py:28
+#: woo_publications/api/models.py:53
 msgid "The permissions this API token has access to."
 msgstr "De rechten toegekend aan deze API-applicatie."
 
-#: woo_publications/api/models.py:34
+#: woo_publications/api/models.py:60
+msgid "API access"
+msgstr ""
+
+#: woo_publications/api/models.py:61
+#, fuzzy
+#| msgid "The permissions this API token has access to."
+msgid "The APIs this token has access to."
+msgstr "De rechten toegekend aan deze API-applicatie."
+
+#: woo_publications/api/models.py:67
 msgid "contact person"
 msgstr "contactpersoon"
 
-#: woo_publications/api/models.py:37
+#: woo_publications/api/models.py:70
 msgid ""
 "Name of the person to contact about this application and the associated "
 "credentials."
@@ -250,54 +452,245 @@ msgstr ""
 "De naam van de persoon waarmee contact opgenomen kan worden over deze "
 "applicatie en API-sleutel."
 
-#: woo_publications/api/models.py:44
+#: woo_publications/api/models.py:77
 msgid "email"
 msgstr "e-mail"
 
-#: woo_publications/api/models.py:46
+#: woo_publications/api/models.py:79
 msgid ""
 "Email of the person to contact about this application and the associated "
 "credentials."
 msgstr ""
 "E-mailadres van de contactpersoon voor deze applicatie en API-sleutel."
 
-#: woo_publications/api/models.py:52
+#: woo_publications/api/models.py:85
 msgid "phone number"
 msgstr "telefoonnummer"
 
-#: woo_publications/api/models.py:55
+#: woo_publications/api/models.py:88
 msgid ""
 "Phonenumber of the person contact about this application and the associated "
 "credentials."
 msgstr ""
 "Telefoonnummer van de contactpersoon voor deze applicatie en API-sleutel."
 
-#: woo_publications/api/models.py:61
-#: woo_publications/publications/models.py:155
-#: woo_publications/publications/models.py:287
-#: woo_publications/publications/models.py:754
+#: woo_publications/api/models.py:94
+#, fuzzy
+#| msgid "signed date"
+msgid "expire date"
+msgstr "datum ondertekening"
+
+#: woo_publications/api/models.py:95
+#, fuzzy
+#| msgid "Date when the token was created"
+msgid "The date when the token will no longer be available."
+msgstr "Moment waarop de API-sleutel aangemaakt werd."
+
+#: woo_publications/api/models.py:100
+#: woo_publications/publications/models.py:154
+#: woo_publications/publications/models.py:289
+#: woo_publications/publications/models.py:759
 msgid "last modified"
 msgstr "laatst gewijzigd op"
 
-#: woo_publications/api/models.py:63
+#: woo_publications/api/models.py:102
 msgid "Last date when the token was modified"
 msgstr "Meest recente moment wanneer de applicatie gewijzigd is."
 
-#: woo_publications/api/models.py:66
+#: woo_publications/api/models.py:105
 msgid "created"
 msgstr "aangemaakt op"
 
-#: woo_publications/api/models.py:66
+#: woo_publications/api/models.py:105
 msgid "Date when the token was created"
 msgstr "Moment waarop de API-sleutel aangemaakt werd."
 
-#: woo_publications/api/models.py:70
+#: woo_publications/api/models.py:108
+msgid "token viewed at"
+msgstr ""
+
+#: woo_publications/api/models.py:109
+#, fuzzy
+#| msgid "Date when the token was created"
+msgid "Date when the token was viewed in the admin."
+msgstr "Moment waarop de API-sleutel aangemaakt werd."
+
+#: woo_publications/api/models.py:114
+#, fuzzy
+#| msgid "created on"
+msgid "last used on"
+msgstr "geregistreerd op"
+
+#: woo_publications/api/models.py:115
+msgid "Date of the last request with this token."
+msgstr ""
+
+#: woo_publications/api/models.py:122
 msgid "application API key"
 msgstr "applicatie-API-key"
 
-#: woo_publications/api/models.py:71
+#: woo_publications/api/models.py:123
 msgid "application API keys"
 msgstr "applicatie-API-keys"
+
+#: woo_publications/api/permissions.py:47
+msgid "The token has expired, please contact support to gain a new one."
+msgstr ""
+
+#: woo_publications/api/reuse_api/settings.py:7
+#| msgid ""
+#| "\n"
+#| "## Documentation\n"
+#| "\n"
+#| "The GPP-Publications API enables client applications to consult and manage\n"
+#| "the publications of documents for transparency of governance. This API\n"
+#| "documentation contains three logical 'domains'.\n"
+#| "\n"
+#| "### Domains\n"
+#| "\n"
+#| "**Metadata**\n"
+#| "\n"
+#| "Publications and their related documents must have certain metadata attached\n"
+#| "to them. The metadata endpoints allow client applications to retrieve (and\n"
+#| "in some resources also create/update) the available metadata.\n"
+#| "\n"
+#| "* [Organisations](#tag/Organisaties): known government organisations, such\n"
+#| "  as municipalities, provices...\n"
+#| "* [Information categories](#tag/Informatiecategorieen): the prescribed\n"
+#| "  categories for the [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)\n"
+#| "  standard, optionally extended with organization-specific categories.\n"
+#| "* [Themes](#tag/Themas): a tree structure of parent/child themes to further\n"
+#| "  describe what publications are about\n"
+#| "\n"
+#| "**Publications**\n"
+#| "\n"
+#| "* [Publications](#tag/Publicaties): a publication is a logical unit of\n"
+#| "  information to be made public. It may contain one or more documents.\n"
+#| "  Metadata is typically attached to a publication rather than the contained\n"
+#| "  documents.\n"
+#| "* [Documents](#tag/Documenten): the actual files/documents that are being\n"
+#| "  made public and will be indexed in the search engine(s).\n"
+#| "\n"
+#| "**Catalogi API**\n"
+#| "\n"
+#| "The [Catalogi API](#tag/Catalogi-API) endpoint(s) are an implementation\n"
+#| "detail of how this API works. Client applications do not have to worry about\n"
+#| "them.\n"
+#| "\n"
+#| "They are required to be able to re-use the Documenten API for the actual\n"
+#| "document file storage.\n"
+#| "\n"
+#| "### Authentication\n"
+#| "\n"
+#| "**API key**\n"
+#| "\n"
+#| "The API endpoints require authentication, for which you need an API key. API\n"
+#| "keys are managed in the admin interface (see the functional documentation).\n"
+#| "\n"
+#| "Once you have an API key, ensure every request has the necessary header:\n"
+#| "\n"
+#| "    Authorization: Token my-example-api-key\n"
+#| "\n"
+#| "Replace `my-example-api-key` with your actual API key.\n"
+#| "\n"
+#| "**Audit headers**\n"
+#| "\n"
+#| "Additionally, most endpoints require request headers to be set for audit\n"
+#| "purposes:\n"
+#| "\n"
+#| "    Audit-User-ID: unique-identifier@example.com\n"
+#| "    Audit-User-Representation: Alice B. Tables\n"
+#| "    Audit-Remarks: Retrieving own publications\n"
+#| "\n"
+msgid ""
+"\n"
+"## Documentation\n"
+"\n"
+"The GPP-Publications reuse API allows the public to scrape publicly available\n"
+"information regarding publications and documents. This API is only available\n"
+"for those who gained access via API tokens unless the government agency has\n"
+"granted access without authorization. This API also gives away priority to the main API\n"
+"to ensure the publicly accessible data remains up-to-date. This API has limited usage\n"
+"and those with Keys are allowed to have more access per second, minute, hour or day.\n"
+"This API documentation contains two logical 'domains'.\n"
+"\n"
+"### Domains\n"
+"\n"
+"**Metadata**\n"
+"\n"
+"Publications and their related documents must have certain metadata attached\n"
+"to them. The metadata endpoints allow client applications to retrieve said\n"
+"available metadata.\n"
+"\n"
+"* [Organisations](#tag/Organisaties): known government organisations, such\n"
+"  as municipalities, provices...\n"
+"* [Information categories](#tag/Informatiecategorieen): the prescribed\n"
+"  categories for the [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)\n"
+"  standard, optionally extended with organization-specific categories.\n"
+"\n"
+"**Publications**\n"
+"\n"
+"* [Publications](#tag/Publicaties): a publication is a logical unit of\n"
+"  information to be made public. It may contain one or more documents.\n"
+"  Metadata is typically attached to a publication rather than the contained\n"
+"  documents.\n"
+"* [Documents](#tag/Documenten): the actual files/documents that are being\n"
+"  made public. These documents may be downloaded with version control via ETags.\n"
+"\n"
+"### Authentication\n"
+"\n"
+"**API key**\n"
+"\n"
+"The API endpoints require authentication, for which you need an API key. API\n"
+"keys are managed by the government agency and needs to be requested. These API tokens\n"
+"may have an expire date.\n"
+"\n"
+"Once you have an API key, ensure every request has the necessary header:\n"
+"\n"
+"    Authorization: Token my-example-api-key\n"
+"\n"
+"Replace `my-example-api-key` with your actual API key.\n"
+"\n"
+"The API endpoints may be fully publicly available, when this is the case you do not\n"
+"need any API key to gain access, but those with API keys have priority and is granted\n"
+"more access per second, minute, hour or day depending how the access is set up. Also\n"
+"those with keys gain priority while resolving their calls. So if you seek to gain\n"
+"better access you should request access via key.\n"
+msgstr ""
+"\n"
+"## Documentatie\n"
+"\n"
+"De GPP-publicatiebank API geeft burgers toegang om de publiek gestelde informatie te schrapen voor individuelen die API-sleutels hebben gekregen, behalve als de overheids instantie toegang heeft gegeven zonder autorisatie. Deze API geeft voorrang aan de hoofd API om te zorgen dat de publieke data op de hoogte gehouden wordt. Deze API-documentatie bevat twee logische 'domeinen'.\n"
+"\n"
+"### Domeinen\n"
+"\n"
+"**Metadata**\n"
+"\n"
+"Publicaties en hun gerelateerde documenten moeten bepaalde metadata hebben. De metadata-endpoints stellen client-applicaties in staat om beschikbare metadata op te halen.\n"
+"\n"
+"* [Organisaties](#tag/Organisaties): bekende overheidsorganisaties, zoals gemeentes, provincies...\n"
+"* [Informatiecategorieën](#tag/Informatiecategorieen): de voorgeschreven categorieën voor de [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)-standaard, optioneel uitgebreid met organisatiespecifieke categorieën.\n"
+"\n"
+"**Publicaties**\n"
+"\n"
+"* [Publicaties](#tag/Publicaties): een publicatie is een logische eenheid van informatie die openbaar gemaakt moet worden - die kan één of meerdere documenten bevatten. Metadata wordt typisch gekoppeld aan de publicatie in plaats van aan de documenten die erin zitten.\n"
+"* [Documenten](#tag/Documenten): de daadwerkelijke bestanden/documenten die openbaar worden gemaakt. Deze documenten kunnen gedownload worden en heeft een form van versie beheer via de ETags.\n"
+"\n"
+"### Authenticatie\n"
+"\n"
+"**API-sleutel**\n"
+"\n"
+"De API-endpoints vereisen authenticatie waarvoor je een API-sleutel moet hebben. API-sleutels worden aangemaakt in door de overheids instantie en moet worden aangevraagd. Deze sleutels kunnen een einddatum bevatten.\n"
+"\n"
+"Wanneer je een API-sleutel hebt, dan moet je deze meesturen in elk verzoek in een request header:\n"
+"\n"
+"```\n"
+"Authorization: Token mijn-voorbeeld-api-sleutel\n"
+"```\n"
+"\n"
+"Vervang `mijn-voorbeeld-api-sleutel` door je eigen API-sleutel.\n"
+"\n"
+"De API-endpoints zijn mogelijk beschikbaar zonder enige autorisatie, als dit het geval is heeft u geen API-sleutel  nodig om deze API te benutten. Maar burgers met een API-sleutel krijgt voorrang en mag de API vaker benutten per seconde, minuut, uur of dag op basis van ingestelde configuratie. Dus als je de API beter wilt/moet benutten moet u een sleutel aanvragen aan de overheids instantie.\n"
 
 #: woo_publications/constants.py:6
 msgid "Retain"
@@ -413,7 +806,7 @@ msgstr "{name} ({identifier}, lokale gebruikers-ID: {django_id})"
 msgid "affected object"
 msgstr "betrokken object"
 
-#: woo_publications/logging/admin_tools.py:165
+#: woo_publications/logging/admin_tools.py:172
 msgid "Show logs"
 msgstr "Toon logs"
 
@@ -553,65 +946,73 @@ msgid ""
 "You cannot modify the name of organisations populated from a value list."
 msgstr "Je kan de naam van organisaties uit waardelijsten niet aanpassen."
 
-#: woo_publications/metadata/api/serializers.py:78
+#: woo_publications/metadata/api/serializers.py:89
 msgid "The nested themes attached to this current theme."
 msgstr "De subthema's die binnen het huidige thema bestaan."
 
-#: woo_publications/metadata/api/viewsets.py:25
+#: woo_publications/metadata/api/viewsets/application.py:29
+#: woo_publications/metadata/api/viewsets/reuse.py:20
 msgid "All available information categories."
 msgstr "Alle beschikbare informatiecategorieën."
 
-#: woo_publications/metadata/api/viewsets.py:27
+#: woo_publications/metadata/api/viewsets/application.py:31
+#: woo_publications/metadata/api/viewsets/reuse.py:22
 msgid "Returns a paginated result list of existing information categories."
 msgstr ""
 "Geeft een resultatenlijst (met paginering) terug van de bestaande "
 "informatiecategorieën."
 
-#: woo_publications/metadata/api/viewsets.py:31
-#: woo_publications/metadata/api/viewsets.py:32
+#: woo_publications/metadata/api/viewsets/application.py:35
+#: woo_publications/metadata/api/viewsets/application.py:36
+#: woo_publications/metadata/api/viewsets/reuse.py:26
+#: woo_publications/metadata/api/viewsets/reuse.py:27
 msgid "Retrieve a specific information category."
 msgstr "Haal een specifiieke informatiecategorie op."
 
-#: woo_publications/metadata/api/viewsets.py:48
+#: woo_publications/metadata/api/viewsets/application.py:53
+#: woo_publications/metadata/api/viewsets/reuse.py:43
 msgid "All available organisations."
 msgstr "Alle beschikbare organisaties."
 
-#: woo_publications/metadata/api/viewsets.py:49
+#: woo_publications/metadata/api/viewsets/application.py:54
+#: woo_publications/metadata/api/viewsets/reuse.py:44
 msgid "Returns a paginated result list of existing organisations."
 msgstr ""
 "Geeft een lijst (met paginering) terug van alle bestaande organisaties."
 
-#: woo_publications/metadata/api/viewsets.py:52
-#: woo_publications/metadata/api/viewsets.py:53
+#: woo_publications/metadata/api/viewsets/application.py:57
+#: woo_publications/metadata/api/viewsets/application.py:58
+#: woo_publications/metadata/api/viewsets/reuse.py:47
+#: woo_publications/metadata/api/viewsets/reuse.py:48
 msgid "Retrieve a specific organisation."
 msgstr "Haal een specifieke organisatie op."
 
-#: woo_publications/metadata/api/viewsets.py:56
-#: woo_publications/metadata/api/viewsets.py:57
+#: woo_publications/metadata/api/viewsets/application.py:61
+#: woo_publications/metadata/api/viewsets/application.py:62
 msgid "Create an organisation."
 msgstr "Maak een organisatie aan."
 
-#: woo_publications/metadata/api/viewsets.py:60
-#: woo_publications/metadata/api/viewsets.py:61
+#: woo_publications/metadata/api/viewsets/application.py:65
+#: woo_publications/metadata/api/viewsets/application.py:66
 msgid "Update an organisation partially."
 msgstr "Werk een organisatie (gedeeltelijk) bij."
 
-#: woo_publications/metadata/api/viewsets.py:64
-#: woo_publications/metadata/api/viewsets.py:65
+#: woo_publications/metadata/api/viewsets/application.py:69
+#: woo_publications/metadata/api/viewsets/application.py:70
 msgid "Update an organisation entirely."
 msgstr "Werk een organisatie (in zijn geheel) bij."
 
-#: woo_publications/metadata/api/viewsets.py:100
+#: woo_publications/metadata/api/viewsets/application.py:106
 msgid "All available themes."
 msgstr "Alle beschikbare thema's."
 
-#: woo_publications/metadata/api/viewsets.py:101
+#: woo_publications/metadata/api/viewsets/application.py:107
 msgid "Returns a paginated result list of existing themes."
 msgstr ""
 "Geeft een resultatenlijst (met paginering) terug van de bestaande thema's."
 
-#: woo_publications/metadata/api/viewsets.py:104
-#: woo_publications/metadata/api/viewsets.py:105
+#: woo_publications/metadata/api/viewsets/application.py:110
+#: woo_publications/metadata/api/viewsets/application.py:111
 msgid "Retrieve a specific theme."
 msgstr "Haal een specifiek thema op."
 
@@ -656,10 +1057,10 @@ msgstr "Register zbo's compleet"
 #: woo_publications/metadata/models.py:180
 #: woo_publications/metadata/models.py:210
 #: woo_publications/publications/api/serializers/document.py:38
-#: woo_publications/publications/models.py:112
-#: woo_publications/publications/models.py:184
-#: woo_publications/publications/models.py:670
-#: woo_publications/publications/models.py:1224
+#: woo_publications/publications/models.py:111
+#: woo_publications/publications/models.py:186
+#: woo_publications/publications/models.py:675
+#: woo_publications/publications/models.py:1235
 msgid "UUID"
 msgstr "UUID"
 
@@ -705,10 +1106,10 @@ msgstr ""
 "of verwijderd worden."
 
 #: woo_publications/metadata/models.py:72
-#: woo_publications/publications/models.py:131
-#: woo_publications/publications/models.py:269
-#: woo_publications/publications/models.py:700
-#: woo_publications/publications/models.py:1245
+#: woo_publications/publications/models.py:130
+#: woo_publications/publications/models.py:271
+#: woo_publications/publications/models.py:705
+#: woo_publications/publications/models.py:1256
 msgid "description"
 msgstr "omschrijving"
 
@@ -717,12 +1118,12 @@ msgid "The brief explanation shown to employees and citizens."
 msgstr "De beknopte toelichting die aan medewerkers en burgers getoond wordt."
 
 #: woo_publications/metadata/models.py:78
-#: woo_publications/publications/models.py:330
+#: woo_publications/publications/models.py:332
 msgid "retention policy source"
 msgstr "bron bewaartermijn"
 
 #: woo_publications/metadata/models.py:80
-#: woo_publications/publications/models.py:332
+#: woo_publications/publications/models.py:334
 msgid ""
 "The source of the retention policy (example: Selectielijst gemeenten 2020)."
 msgstr ""
@@ -730,12 +1131,12 @@ msgstr ""
 "gemeenten 2020)."
 
 #: woo_publications/metadata/models.py:88
-#: woo_publications/publications/models.py:339
+#: woo_publications/publications/models.py:341
 msgid "selection category"
 msgstr "selectiecategorie"
 
 #: woo_publications/metadata/models.py:90
-#: woo_publications/publications/models.py:341
+#: woo_publications/publications/models.py:343
 msgid ""
 "The category as specified in the provided retention policy source (example: "
 "20.1.2)."
@@ -744,12 +1145,12 @@ msgstr ""
 "bewaartermijn voorkomt (bijvoorbeeld: 20.1.2)."
 
 #: woo_publications/metadata/models.py:97
-#: woo_publications/publications/models.py:348
+#: woo_publications/publications/models.py:350
 msgid "archive action"
 msgstr "archiefnominatie"
 
 #: woo_publications/metadata/models.py:98
-#: woo_publications/publications/models.py:349
+#: woo_publications/publications/models.py:351
 msgid "Determines if the archived data will be retained or disposed."
 msgstr ""
 "Geeft aan of de gegevens bij het archiveren bewaard blijven of definitief "
@@ -764,7 +1165,7 @@ msgid "The retention period in years."
 msgstr "De bewaartermijn in aantal jaren."
 
 #: woo_publications/metadata/models.py:112
-#: woo_publications/publications/models.py:361
+#: woo_publications/publications/models.py:363
 msgid "retention policy explanation"
 msgstr "toelichting bewaartermijn"
 
@@ -790,7 +1191,7 @@ msgid "information category"
 msgstr "informatiecategorie"
 
 #: woo_publications/metadata/models.py:131
-#: woo_publications/publications/models.py:191
+#: woo_publications/publications/models.py:193
 msgid "information categories"
 msgstr "informatiecategorieën"
 
@@ -869,6 +1270,7 @@ msgstr "Toon API-resource-URLs"
 #: woo_publications/metadata/templates/metadata/admin_information_category_api_resources.html:6
 #: woo_publications/templates/admin/change_owner.html:15
 #: woo_publications/templates/admin/change_owner_group.html:15
+#: woo_publications/templates/admin/token.html:6
 msgid "Home"
 msgstr "Voorpagina"
 
@@ -960,16 +1362,16 @@ msgstr[0] "{count} {verbose_name}-object ingetrokken."
 msgstr[1] "{count} {verbose_name}-objecten ingetrokken."
 
 #: woo_publications/publications/admin.py:430
-#: woo_publications/publications/models.py:127
-#: woo_publications/publications/models.py:259
-#: woo_publications/publications/models.py:692
+#: woo_publications/publications/models.py:126
+#: woo_publications/publications/models.py:261
+#: woo_publications/publications/models.py:697
 msgid "official title"
 msgstr "officiële titel"
 
 #: woo_publications/publications/admin.py:439
-#: woo_publications/publications/models.py:133
-#: woo_publications/publications/models.py:271
-#: woo_publications/publications/models.py:739
+#: woo_publications/publications/models.py:132
+#: woo_publications/publications/models.py:273
+#: woo_publications/publications/models.py:744
 msgid "status"
 msgstr "status"
 
@@ -1020,7 +1422,7 @@ msgid "Deprecated fields"
 msgstr "Verouderde velden"
 
 #: woo_publications/publications/admin.py:890
-#: woo_publications/publications/models.py:725
+#: woo_publications/publications/models.py:730
 msgid "file size"
 msgstr "bestandsomvang"
 
@@ -1212,6 +1614,77 @@ msgstr ""
 "Filter inzageprocedures op basis van de unieke publicatie-identificatie "
 "(UUID) waartoe ze horen."
 
+#: woo_publications/publications/api/filters.py:346
+#, fuzzy
+#| msgid ""
+#| "Filter documents that were created after or on the given value."
+msgid "Filter on altered items after or on the given value."
+msgstr "Filter documenten op creatiedatum op of na de opgegeven datumtijd."
+
+#: woo_publications/publications/api/mixins.py:30
+msgid "The binary file contents."
+msgstr "De binaire bestandsinhoud."
+
+#: woo_publications/publications/api/mixins.py:35
+msgid "Not modified - the content still matches an ETag from `If-None-Match`."
+msgstr ""
+
+#: woo_publications/publications/api/mixins.py:39
+msgid "Conflict - the document is not (yet) available for download."
+msgstr "Conflict - het document is (nog) niet beschikbaar voor download."
+
+#: woo_publications/publications/api/mixins.py:42
+msgid "Bad gateway - failure to stream content."
+msgstr "Bad gateway - kon de inhoud niet streamen."
+
+#: woo_publications/publications/api/mixins.py:49
+msgid "Download the binary file contents"
+msgstr "Download de binaire bestandsdata"
+
+#: woo_publications/publications/api/mixins.py:51
+msgid ""
+"Download the binary content of the document. The endpoint does not return JSON data, but instead the file content is streamed.\n"
+"\n"
+"You can only download the content of files that are completely uploaded in the upstream API."
+msgstr ""
+"Download de inhoud van het document als binaire data. Dit endpoint geeft geen JSON terug, in de plaats daarvan wordt de bestandsinhoud direct gestreamed.\n"
+"\n"
+"Je kan enkel bestanden downloaden waarvan de upload naar de achterliggende Documenten-API voltooid is."
+
+#: woo_publications/publications/api/mixins.py:62
+msgid "Total size in bytes of the download."
+msgstr "Totale grootte (in bytes) van de download."
+
+#: woo_publications/publications/api/mixins.py:70
+msgid "Marks the file as attachment and includes the filename."
+msgstr ""
+"Markeert het bestand als 'bijlage' en bevat de bestandsnaam van het "
+"document."
+
+#: woo_publications/publications/api/mixins.py:80
+msgid ""
+"Entity tag of this version of the document. It changes whenever the content "
+"changes."
+msgstr ""
+
+#: woo_publications/publications/api/mixins.py:89
+msgid "`public, must-revalidate, max-age=0`"
+msgstr ""
+
+#: woo_publications/publications/api/mixins.py:98
+msgid ""
+"ETags from earlier downloads of this document. If the content still matches one of them, the response is 304 Not Modified without a body; otherwise it is 200 with the content.\n"
+"\n"
+msgstr ""
+
+#: woo_publications/publications/api/mixins.py:126
+msgid "The document upload is not yet completed."
+msgstr "De documentupload is nog niet voltooid."
+
+#: woo_publications/publications/api/mixins.py:152
+msgid "Could not download from the upstream."
+msgstr "Kon niet downloaden van de achterliggende service."
+
 #: woo_publications/publications/api/serializers/document.py:39
 msgid "The unique ID for a given file part for a document."
 msgstr "Het unieke ID van een bestandsdeel horend bij een document."
@@ -1279,14 +1752,14 @@ msgstr ""
 "Documenten-API."
 
 #: woo_publications/publications/api/serializers/document.py:99
-#: woo_publications/publications/api/serializers/document.py:295
+#: woo_publications/publications/api/serializers/document.py:298
 #: woo_publications/publications/api/serializers/inzage_procedure.py:15
 msgid "The unique identifier of the publication."
 msgstr "De unieke identificatie van de publicatie."
 
 #: woo_publications/publications/api/serializers/document.py:103
 #: woo_publications/publications/api/serializers/publication.py:138
-#: woo_publications/publications/models.py:240
+#: woo_publications/publications/models.py:242
 msgid "owner"
 msgstr "eigenaar"
 
@@ -1315,15 +1788,15 @@ msgstr ""
 "\n"
 "Tijdens het aanmaken wordt de publicatiestatus overgenomen van het publicatie. De publicatie kan niet zelf ingevuld worden."
 
-#: woo_publications/publications/api/serializers/document.py:190
+#: woo_publications/publications/api/serializers/document.py:193
 msgid "Adding documents to revoked publications is not allowed."
 msgstr "Je kan geen documenten toevoegen aan ingetrokken publicaties."
 
-#: woo_publications/publications/api/serializers/document.py:205
+#: woo_publications/publications/api/serializers/document.py:208
 msgid "document URL"
 msgstr "document-URL"
 
-#: woo_publications/publications/api/serializers/document.py:209
+#: woo_publications/publications/api/serializers/document.py:212
 msgid ""
 "The resource URL of the document in an (external) Documents API. Must be the"
 " detail endpoint - we'll construct the download URL ourselves. Must be "
@@ -1340,11 +1813,11 @@ msgstr ""
 "de `versie` query-parameter kan opnemen om naar een specifieke "
 "documentversie te verwijzen. "
 
-#: woo_publications/publications/api/serializers/document.py:230
+#: woo_publications/publications/api/serializers/document.py:233
 msgid "delivery method"
 msgstr "aanleverwijze"
 
-#: woo_publications/publications/api/serializers/document.py:234
+#: woo_publications/publications/api/serializers/document.py:237
 msgid ""
 "When the delivery method is set to retrieve a provided document URL pointing"
 " to a Documents API, then this will be processed in the background and no "
@@ -1356,11 +1829,11 @@ msgstr ""
 "Voor directe uploads wordt er een lijst van verwachte `bestandsdelen` "
 "teruggegeven."
 
-#: woo_publications/publications/api/serializers/document.py:241
+#: woo_publications/publications/api/serializers/document.py:244
 msgid "file parts"
 msgstr "bestandsdelen"
 
-#: woo_publications/publications/api/serializers/document.py:243
+#: woo_publications/publications/api/serializers/document.py:246
 msgid ""
 "The expected file parts/chunks to upload the file contents. These are "
 "derived from the specified total file size (`bestandsomvang`) in the "
@@ -1370,13 +1843,25 @@ msgstr ""
 "zijn afgeleid uit de opgegeven totale bestandsgrootte (`bestandsomvang`) in "
 "de body van de document-create-operatie."
 
+#: woo_publications/publications/api/serializers/document.py:384
+#, fuzzy
+#| msgid "Downloaded"
+msgid "download URL"
+msgstr "Gedownload"
+
+#: woo_publications/publications/api/serializers/document.py:385
+#, fuzzy
+#| msgid "Download the binary file contents"
+msgid "URL to download the binary contents of the document."
+msgstr "Download de binaire bestandsdata"
+
 #: woo_publications/publications/api/serializers/inzage_procedure.py:18
-#: woo_publications/publications/models.py:319
+#: woo_publications/publications/models.py:321
 msgid "in effect until"
 msgstr "datum einde geldigheid"
 
 #: woo_publications/publications/api/serializers/inzage_procedure.py:20
-#: woo_publications/publications/models.py:1274
+#: woo_publications/publications/models.py:1285
 msgid ""
 "The date when the inspection period comes to an end.If the end date falls on"
 " a saturday, sunday or holiday we automatically push the date back to the "
@@ -1397,7 +1882,7 @@ msgstr ""
 " Dit veld wordt ingevuld op basis van het veld 'beschikbaar_rechtsmiddel' en de algemene instellingen. Wil je niet dat dit veld op deze manier ingevuld wordt, geef het dan zelf op."
 
 #: woo_publications/publications/api/serializers/inzage_procedure.py:69
-#: woo_publications/publications/api/serializers/publication.py:239
+#: woo_publications/publications/api/serializers/publication.py:241
 #: woo_publications/publications/forms.py:152
 #: woo_publications/publications/forms.py:326
 msgid "The end date cannot happen before the start date."
@@ -1449,7 +1934,7 @@ msgstr ""
 "ingevuld is, anders wordt er een lege string teruggestuurd."
 
 #: woo_publications/publications/api/serializers/publication.py:81
-#: woo_publications/publications/models.py:193
+#: woo_publications/publications/models.py:195
 msgid ""
 "The information categories clarify the kind of information present in the "
 "publication."
@@ -1462,7 +1947,8 @@ msgid "The information categories used for the sitemap"
 msgstr "De informatiecategorieën voor in de sitemap."
 
 #: woo_publications/publications/api/serializers/publication.py:98
-#: woo_publications/publications/models.py:201
+#: woo_publications/publications/api/serializers/publication.py:574
+#: woo_publications/publications/models.py:203
 msgid ""
 "Topics capture socially relevant information that spans multiple "
 "publications. They can remain relevant for tens of years and exceed the life"
@@ -1473,18 +1959,18 @@ msgstr ""
 "overstijgen de typische levensduur van een enkele publicatie."
 
 #: woo_publications/publications/api/serializers/publication.py:109
-#: woo_publications/publications/models.py:211
+#: woo_publications/publications/models.py:213
 msgid "The organisation which publishes the publication."
 msgstr "De organisatie die de publicatie publiceert."
 
 #: woo_publications/publications/api/serializers/publication.py:117
-#: woo_publications/publications/models.py:222
+#: woo_publications/publications/models.py:224
 msgid "The organisation which is liable for the publication and its contents."
 msgstr ""
 "De organisatie die verantwoordelijk is voor de publicatie en haar inhoud."
 
 #: woo_publications/publications/api/serializers/publication.py:126
-#: woo_publications/publications/models.py:233
+#: woo_publications/publications/models.py:235
 msgid "The organisation which drafted the publication and its content."
 msgstr "De organisatie die de publicatie en haar inhoud opgesteld heeft."
 
@@ -1502,7 +1988,7 @@ msgstr ""
 "**Pas op**: Als je het veld opgeeft tijdens het aanmaken of bijwerken van het object, dan zal de eigenaarinformatie afwijken van de audit headers."
 
 #: woo_publications/publications/api/serializers/publication.py:148
-#: woo_publications/publications/models.py:248
+#: woo_publications/publications/models.py:250
 msgid "owner (group)"
 msgstr "eigenaar (groep)"
 
@@ -1535,11 +2021,11 @@ msgstr ""
 "\n"
 "**Waarschuwing**: wanneer je een publicatie intrekt, dan worden ook de gerelateerde gepubliceerde documenten ingetrokken."
 
-#: woo_publications/publications/api/serializers/publication.py:275
+#: woo_publications/publications/api/serializers/publication.py:277
 msgid " The publisher can be `null` if the publication is a concept."
 msgstr "De 'publisher' kan `null` zijn voor conceptpublicaties."
 
-#: woo_publications/publications/api/serializers/publication.py:298
+#: woo_publications/publications/api/serializers/publication.py:300
 msgid ""
 "\n"
 "\n"
@@ -1548,12 +2034,13 @@ msgstr ""
 "\n"
 "**Opmerking** handmatig opgegeven waarden worden bij het aanmaken (of wanneer de informatiecategorieën bijgewerkt worden) overschreven met de automatisch afgeleide waarden uit de gekoppelde informatiecategorie(ën)."
 
-#: woo_publications/publications/api/serializers/publication.py:322
+#: woo_publications/publications/api/serializers/publication.py:324
 #, python-brace-format
 msgid "You cannot modify a {revoked} publication."
 msgstr "Je kan een {revoked} publicatie niet wijzigen."
 
 #: woo_publications/publications/api/serializers/topic.py:12
+#: woo_publications/publications/api/serializers/topic.py:36
 msgid "The publication attached to this topic."
 msgstr "De publicatie die aan dit onderwerp gekoppeld is."
 
@@ -1606,36 +2093,40 @@ msgstr ""
 msgid "You cannot provide identical identifiers."
 msgstr "U kunt geen gelijke kenmerken opgeven."
 
-#: woo_publications/publications/api/viewsets.py:62
+#: woo_publications/publications/api/viewsets/application.py:67
+#: woo_publications/publications/api/viewsets/reuse.py:45
 msgid "All available documents."
 msgstr "Alle beschikbare documenten."
 
-#: woo_publications/publications/api/viewsets.py:63
+#: woo_publications/publications/api/viewsets/application.py:68
+#: woo_publications/publications/api/viewsets/reuse.py:46
 msgid "Returns a paginated result list of existing documents."
 msgstr ""
 "Geeft een resultatenlijst (met paginering) terug van de bestaande "
 "documenten."
 
-#: woo_publications/publications/api/viewsets.py:66
-#: woo_publications/publications/api/viewsets.py:67
+#: woo_publications/publications/api/viewsets/application.py:71
+#: woo_publications/publications/api/viewsets/application.py:72
+#: woo_publications/publications/api/viewsets/reuse.py:49
+#: woo_publications/publications/api/viewsets/reuse.py:50
 msgid "Retrieve a specific document."
 msgstr "Haal een specifiek document op."
 
-#: woo_publications/publications/api/viewsets.py:70
-#: woo_publications/publications/api/viewsets.py:71
+#: woo_publications/publications/api/viewsets/application.py:75
+#: woo_publications/publications/api/viewsets/application.py:76
 msgid "Update the metadata of a specific document."
 msgstr "Werk de metadata van een specifiek document bij."
 
-#: woo_publications/publications/api/viewsets.py:74
-#: woo_publications/publications/api/viewsets.py:75
+#: woo_publications/publications/api/viewsets/application.py:79
+#: woo_publications/publications/api/viewsets/application.py:80
 msgid "Update the metadata of a specific document partially."
 msgstr "Werk de metadata van een specifiek document gedeeltelijk bij."
 
-#: woo_publications/publications/api/viewsets.py:78
+#: woo_publications/publications/api/viewsets/application.py:83
 msgid "Register a document's metadata."
 msgstr "Registreer de metadata van een document."
 
-#: woo_publications/publications/api/viewsets.py:80
+#: woo_publications/publications/api/viewsets/application.py:85
 msgid ""
 "Creating a document results in the registration of the metadata and prepares the client for the upload of the binary data.\n"
 "\n"
@@ -1661,16 +2152,16 @@ msgstr ""
 "* een Documenten-API-service instellen en selecteren\n"
 "* een organisatie-RSIN instellen om te gebruiken voor geregistreerde documenten"
 
-#: woo_publications/publications/api/viewsets.py:95
-#: woo_publications/publications/api/viewsets.py:96
+#: woo_publications/publications/api/viewsets/application.py:100
+#: woo_publications/publications/api/viewsets/application.py:101
 msgid "Delete a specific document."
 msgstr "Vernietig een specifiek document."
 
-#: woo_publications/publications/api/viewsets.py:187
+#: woo_publications/publications/api/viewsets/application.py:195
 msgid "Upload file part"
 msgstr "Bestandsdeel uploaden"
 
-#: woo_publications/publications/api/viewsets.py:189
+#: woo_publications/publications/api/viewsets/application.py:197
 msgid ""
 "Send the binary data for a file part to perform the actual file upload. The response data of the document create endpoints returns the list of expected file parts, pointing to this endpoint. The client must split the binary file in the expected part sizes and then upload each chunk individually.\n"
 "\n"
@@ -1684,55 +2175,12 @@ msgstr ""
 "\n"
 "**NOTE** dit endpoint verwacht `multipart/form-data` gegevens in plaats van JSON - op deze manier kan de base64-encoding overhead voorkomen worden."
 
-#: woo_publications/publications/api/viewsets.py:258
-msgid "Download the binary file contents"
-msgstr "Download de binaire bestandsdata"
-
-#: woo_publications/publications/api/viewsets.py:260
-msgid ""
-"Download the binary content of the document. The endpoint does not return JSON data, but instead the file content is streamed.\n"
-"\n"
-"You can only download the content of files that are completely uploaded in the upstream API."
-msgstr ""
-"Download de inhoud van het document als binaire data. Dit endpoint geeft geen JSON terug, in de plaats daarvan wordt de bestandsinhoud direct gestreamed.\n"
-"\n"
-"Je kan enkel bestanden downloaden waarvan de upload naar de achterliggende Documenten-API voltooid is."
-
-#: woo_publications/publications/api/viewsets.py:267
-msgid "The binary file contents."
-msgstr "De binaire bestandsinhoud."
-
-#: woo_publications/publications/api/viewsets.py:272
-msgid "Conflict - the document is not (yet) available for download."
-msgstr "Conflict - het document is (nog) niet beschikbaar voor download."
-
-#: woo_publications/publications/api/viewsets.py:276
-msgid "Bad gateway - failure to stream content."
-msgstr "Bad gateway - kon de inhoud niet streamen."
-
-#: woo_publications/publications/api/viewsets.py:284
-msgid "Total size in bytes of the download."
-msgstr "Totale grootte (in bytes) van de download."
-
-#: woo_publications/publications/api/viewsets.py:292
-msgid "Marks the file as attachment and includes the filename."
-msgstr ""
-"Markeert het bestand als 'bijlage' en bevat de bestandsnaam van het "
-"document."
-
-#: woo_publications/publications/api/viewsets.py:304
-msgid "The document upload is not yet completed."
-msgstr "De documentupload is nog niet voltooid."
-
-#: woo_publications/publications/api/viewsets.py:316
-msgid "Could not download from the upstream."
-msgstr "Kon niet downloaden van de achterliggende service."
-
-#: woo_publications/publications/api/viewsets.py:355
+#: woo_publications/publications/api/viewsets/application.py:269
+#: woo_publications/publications/api/viewsets/reuse.py:114
 msgid "All available publications."
 msgstr "Alle beschikbare publicaties."
 
-#: woo_publications/publications/api/viewsets.py:357
+#: woo_publications/publications/api/viewsets/application.py:271
 msgid ""
 "Returns a paginated result list of existing publications.\n"
 "\n"
@@ -1742,16 +2190,18 @@ msgstr ""
 "\n"
 "**Opmerking**: wanneer je tegelijk op `eigenaar` en `eigenaarGroep` filtert, dan worden de publicaties waar één van beide condities geldt teruggegeven. De parameters hebben OF-gedrag wanneer ze gecombineerd worden."
 
-#: woo_publications/publications/api/viewsets.py:364
-#: woo_publications/publications/api/viewsets.py:365
+#: woo_publications/publications/api/viewsets/application.py:278
+#: woo_publications/publications/api/viewsets/application.py:279
+#: woo_publications/publications/api/viewsets/reuse.py:118
+#: woo_publications/publications/api/viewsets/reuse.py:119
 msgid "Retrieve a specific publication."
 msgstr "Haal een specifieke publicatie op."
 
-#: woo_publications/publications/api/viewsets.py:368
+#: woo_publications/publications/api/viewsets/application.py:282
 msgid "Create a publication."
 msgstr "Maak een publicatie aan."
 
-#: woo_publications/publications/api/viewsets.py:370
+#: woo_publications/publications/api/viewsets/application.py:284
 msgid ""
 "Create a publication. \n"
 "\n"
@@ -1761,16 +2211,16 @@ msgstr ""
 "\n"
 "Bij het aanmaken van een conceptpublicatie is het enige verplichte veld  `officieleTitel`."
 
-#: woo_publications/publications/api/viewsets.py:377
-#: woo_publications/publications/api/viewsets.py:378
+#: woo_publications/publications/api/viewsets/application.py:291
+#: woo_publications/publications/api/viewsets/application.py:292
 msgid "Update a publication partially."
 msgstr "Werk een publicatie (gedeeltelijk) bij."
 
-#: woo_publications/publications/api/viewsets.py:382
+#: woo_publications/publications/api/viewsets/application.py:296
 msgid "Update a publication entirely."
 msgstr "Werk een publicatie (in zijn geheel) bij."
 
-#: woo_publications/publications/api/viewsets.py:384
+#: woo_publications/publications/api/viewsets/application.py:298
 msgid ""
 "Update a publication entirely. \n"
 "\n"
@@ -1780,60 +2230,83 @@ msgstr ""
 "\n"
 "Bij het updaten van een conceptpublicatie is het enige verplichte veld  `officieleTitel`."
 
-#: woo_publications/publications/api/viewsets.py:391
-#: woo_publications/publications/api/viewsets.py:392
+#: woo_publications/publications/api/viewsets/application.py:305
+#: woo_publications/publications/api/viewsets/application.py:306
 msgid "Destroy a publication."
 msgstr "Vernietig een publicatie."
 
-#: woo_publications/publications/api/viewsets.py:416
+#: woo_publications/publications/api/viewsets/application.py:331
+#: woo_publications/publications/api/viewsets/reuse.py:150
 msgid "All available topics."
 msgstr "Alle beschikbare onderwerpen."
 
-#: woo_publications/publications/api/viewsets.py:417
+#: woo_publications/publications/api/viewsets/application.py:332
+#: woo_publications/publications/api/viewsets/reuse.py:151
 msgid "Returns a paginated result list of existing topics."
 msgstr ""
 "Geeft een resultatenlijst (met paginering) terug van de bestaande "
 "onderwerpen."
 
-#: woo_publications/publications/api/viewsets.py:420
-#: woo_publications/publications/api/viewsets.py:421
+#: woo_publications/publications/api/viewsets/application.py:335
+#: woo_publications/publications/api/viewsets/application.py:336
+#: woo_publications/publications/api/viewsets/reuse.py:154
+#: woo_publications/publications/api/viewsets/reuse.py:155
 msgid "Retrieve a specific topic."
 msgstr "Haal een specifiek onderwerp op."
 
-#: woo_publications/publications/api/viewsets.py:437
+#: woo_publications/publications/api/viewsets/application.py:353
 msgid "All available access procedures."
 msgstr "Alle beschikbare inzageprocedures."
 
-#: woo_publications/publications/api/viewsets.py:438
+#: woo_publications/publications/api/viewsets/application.py:354
 msgid "Returns a paginated result list of existing access procedures."
 msgstr ""
 "Geeft een resultatenlijst (met paginering) terug van de bestaande "
 "inzageprocedures."
 
-#: woo_publications/publications/api/viewsets.py:441
-#: woo_publications/publications/api/viewsets.py:442
+#: woo_publications/publications/api/viewsets/application.py:357
+#: woo_publications/publications/api/viewsets/application.py:358
 msgid "Retrieve an specific access procedure."
 msgstr "Haal een specifieke inzageprocedure op."
 
-#: woo_publications/publications/api/viewsets.py:445
-#: woo_publications/publications/api/viewsets.py:446
+#: woo_publications/publications/api/viewsets/application.py:361
+#: woo_publications/publications/api/viewsets/application.py:362
 msgid "Create an access procedure."
 msgstr "Maak een inzageprocedure aan."
 
-#: woo_publications/publications/api/viewsets.py:449
-#: woo_publications/publications/api/viewsets.py:450
+#: woo_publications/publications/api/viewsets/application.py:365
+#: woo_publications/publications/api/viewsets/application.py:366
 msgid "Update an access procedure partially."
 msgstr "Werk een inzageprocedure (gedeeltelijk) bij."
 
-#: woo_publications/publications/api/viewsets.py:453
-#: woo_publications/publications/api/viewsets.py:454
+#: woo_publications/publications/api/viewsets/application.py:369
+#: woo_publications/publications/api/viewsets/application.py:370
 msgid "Update an access procedure entirely."
 msgstr "Werk een inzageprocedure (in zijn geheel) bij."
 
-#: woo_publications/publications/api/viewsets.py:457
-#: woo_publications/publications/api/viewsets.py:458
+#: woo_publications/publications/api/viewsets/application.py:373
+#: woo_publications/publications/api/viewsets/application.py:374
 msgid "Destroy an access procedure."
 msgstr "Verwijder een inzageprocedure."
+
+#: woo_publications/publications/api/viewsets/reuse.py:57
+msgid "Not found - the document does not exist or is not published."
+msgstr ""
+
+#: woo_publications/publications/api/viewsets/reuse.py:61
+msgid "Gone - the document has been revoked."
+msgstr ""
+
+#: woo_publications/publications/api/viewsets/reuse.py:104
+#, fuzzy
+#| msgid "Document deleted"
+msgid "Document has been revoked."
+msgstr "Document verwijderd"
+
+#: woo_publications/publications/api/viewsets/reuse.py:115
+msgid "Returns a paginated result list of existing publications."
+msgstr ""
+"Geeft een lijst (met paginering) terug van alle bestaande publicaties."
 
 #: woo_publications/publications/constants.py:6
 msgid "Published"
@@ -1876,7 +2349,7 @@ msgid "Identifier"
 msgstr "Identificatie"
 
 #: woo_publications/publications/forms.py:37
-#: woo_publications/publications/models.py:687
+#: woo_publications/publications/models.py:692
 msgid "The (primary) unique identifier."
 msgstr "De (primaire) unieke identificatie."
 
@@ -1906,34 +2379,34 @@ msgstr ""
 "Je moet of een 'eigenaar (groep)', of 'identifier' en 'naam' (samen) "
 "opgeven."
 
-#: woo_publications/publications/models.py:118
+#: woo_publications/publications/models.py:117
 msgid "Afbeelding"
 msgstr "Afbeelding"
 
-#: woo_publications/publications/models.py:139
+#: woo_publications/publications/models.py:138
 msgid "promote"
 msgstr "promoot"
 
-#: woo_publications/publications/models.py:142
+#: woo_publications/publications/models.py:141
 msgid ""
 "Marker to indicate that this topic will be promoted within the frontend "
 "application."
 msgstr ""
 "Vlag die aangeeft of dit onderwerp gepromoot wordt in het burgerportaal."
 
-#: woo_publications/publications/models.py:147
-#: woo_publications/publications/models.py:277
-#: woo_publications/publications/models.py:744
+#: woo_publications/publications/models.py:146
+#: woo_publications/publications/models.py:279
+#: woo_publications/publications/models.py:749
 msgid "created on"
 msgstr "geregistreerd op"
 
-#: woo_publications/publications/models.py:151
+#: woo_publications/publications/models.py:150
 msgid ""
 "System timestamp reflecting when the topic was registered in the database."
 msgstr ""
 "Systeemdatum en -tijd wanneer het onderwerp geregistreerd is in de database."
 
-#: woo_publications/publications/models.py:159
+#: woo_publications/publications/models.py:158
 msgid ""
 "System timestamp reflecting when the topic was last modified in the "
 "database."
@@ -1941,38 +2414,38 @@ msgstr ""
 "Systeemdatum en -tijd wanneer het onderwerp laatst gewijzigd is in de "
 "database."
 
-#: woo_publications/publications/models.py:165
+#: woo_publications/publications/models.py:164
 msgid "topic"
 msgstr "onderwerp"
 
-#: woo_publications/publications/models.py:166
-#: woo_publications/publications/models.py:199
+#: woo_publications/publications/models.py:165
+#: woo_publications/publications/models.py:201
 msgid "topics"
 msgstr "onderwerpen"
 
-#: woo_publications/publications/models.py:175
+#: woo_publications/publications/models.py:177
 #, python-brace-format
 msgid "You cannot create a {revoked} topic."
 msgstr "Je kan geen {revoked} onderwerp aanmaken."
 
-#: woo_publications/publications/models.py:209
+#: woo_publications/publications/models.py:211
 msgid "publisher"
 msgstr "publisher"
 
-#: woo_publications/publications/models.py:219
+#: woo_publications/publications/models.py:221
 msgid "liable organisation"
 msgstr "verantwoordelijke organisatie"
 
-#: woo_publications/publications/models.py:231
+#: woo_publications/publications/models.py:233
 msgid "drafter"
 msgstr "opsteller"
 
-#: woo_publications/publications/models.py:242
+#: woo_publications/publications/models.py:244
 msgid "The owner of this publication from gpp-app or gpp-publicatiebank."
 msgstr ""
 "De eigenaar van deze publicatie afgeleid van gpp-app of gpp-publicatiebank."
 
-#: woo_publications/publications/models.py:250
+#: woo_publications/publications/models.py:252
 msgid ""
 "The organisation unit owning this publication, from gpp-app or gpp-"
 "publicatiebank. Any member in the referenced group can manage this "
@@ -1981,12 +2454,12 @@ msgstr ""
 "De organisatie-eenheid die eigenaar is van deze publicatie, uit de GPP-app "
 "of GPP-publicatiebank. Elk lid van deze groep mag de publicatie beheren."
 
-#: woo_publications/publications/models.py:264
-#: woo_publications/publications/models.py:696
+#: woo_publications/publications/models.py:266
+#: woo_publications/publications/models.py:701
 msgid "short title"
 msgstr "verkorte titel"
 
-#: woo_publications/publications/models.py:281
+#: woo_publications/publications/models.py:283
 msgid ""
 "System timestamp reflecting when the publication was registered in the "
 "database. Not to be confused with the creation date of the publication, "
@@ -1996,7 +2469,7 @@ msgstr ""
 "Niet te verwarren met de creatiedatum van de publicatie, die typisch *voor* "
 "de registratiedatum valt."
 
-#: woo_publications/publications/models.py:291
+#: woo_publications/publications/models.py:293
 msgid ""
 "System timestamp reflecting when the publication was last modified in the "
 "database."
@@ -2004,31 +2477,31 @@ msgstr ""
 "Systeemdatum en -tijd wanneer de publicatie laatst gewijzigd is in de "
 "database."
 
-#: woo_publications/publications/models.py:296
-#: woo_publications/publications/models.py:781
+#: woo_publications/publications/models.py:298
+#: woo_publications/publications/models.py:786
 msgid "published on"
 msgstr "gepubliceerd op"
 
-#: woo_publications/publications/models.py:298
-#: woo_publications/publications/models.py:783
+#: woo_publications/publications/models.py:300
+#: woo_publications/publications/models.py:788
 msgid "System timestamp reflecting when the publication was published."
 msgstr "Systeemdatum en -tijd wanneer de publicatie gepubliceerd werd."
 
-#: woo_publications/publications/models.py:303
-#: woo_publications/publications/models.py:788
+#: woo_publications/publications/models.py:305
+#: woo_publications/publications/models.py:793
 msgid "revoked on"
 msgstr "ingetrokken op"
 
-#: woo_publications/publications/models.py:305
-#: woo_publications/publications/models.py:790
+#: woo_publications/publications/models.py:307
+#: woo_publications/publications/models.py:795
 msgid "System timestamp reflecting when the publication was revoked."
 msgstr "Systeemdatum en -tijd wanneer de publicatie ingetrokken werd."
 
-#: woo_publications/publications/models.py:310
+#: woo_publications/publications/models.py:312
 msgid "in effect from"
 msgstr "datum begin geldigheid"
 
-#: woo_publications/publications/models.py:312
+#: woo_publications/publications/models.py:314
 msgid ""
 "The date when the rights and obligations of the attached documents come into"
 " effect."
@@ -2036,7 +2509,7 @@ msgstr ""
 "De datum waarop de rechten en plichten vastgelegd in deze documenten in "
 "werking treden."
 
-#: woo_publications/publications/models.py:321
+#: woo_publications/publications/models.py:323
 msgid ""
 "The date when the rights and obligations of the attached documents stops "
 "being in effect."
@@ -2044,36 +2517,36 @@ msgstr ""
 "De datum waarop de rechten en plichten vastgelegd in deze documenten (zijn) "
 "komen te vervallen."
 
-#: woo_publications/publications/models.py:355
+#: woo_publications/publications/models.py:357
 msgid "archive action date"
 msgstr "archiefactiedatum"
 
-#: woo_publications/publications/models.py:356
+#: woo_publications/publications/models.py:358
 msgid "Date when the publication will be archived or disposed."
 msgstr ""
 "Datum waarop de publicatie overgebracht of definitief vernietigd zal worden."
 
-#: woo_publications/publications/models.py:369
-#: woo_publications/publications/models.py:622
-#: woo_publications/publications/models.py:677
-#: woo_publications/publications/models.py:1231
+#: woo_publications/publications/models.py:371
+#: woo_publications/publications/models.py:627
+#: woo_publications/publications/models.py:682
+#: woo_publications/publications/models.py:1242
 msgid "publication"
 msgstr "publicatie"
 
-#: woo_publications/publications/models.py:370
+#: woo_publications/publications/models.py:372
 msgid "publications"
 msgstr "publicaties"
 
-#: woo_publications/publications/models.py:387
+#: woo_publications/publications/models.py:392
 msgid ""
 "The publisher is only allowed to be unset if the publication is a concept."
 msgstr "Filter publicaties op publicatiestatus."
 
-#: woo_publications/publications/models.py:623
+#: woo_publications/publications/models.py:628
 msgid "The publication that this identifier identifies."
 msgstr "De publicatie die aan dit onderwerp gekoppeld is."
 
-#: woo_publications/publications/models.py:630
+#: woo_publications/publications/models.py:635
 msgid ""
 "The identifier that (combined with bron) uniquely identifies the "
 "publication."
@@ -2081,29 +2554,29 @@ msgstr ""
 "De identificatie die (samen met de bron) de publicatie uniek herleidbaar "
 "maakt."
 
-#: woo_publications/publications/models.py:635
-#: woo_publications/publications/models.py:1202
+#: woo_publications/publications/models.py:640
+#: woo_publications/publications/models.py:1213
 msgid "source"
 msgstr "bron"
 
-#: woo_publications/publications/models.py:637
-#: woo_publications/publications/models.py:1204
+#: woo_publications/publications/models.py:642
+#: woo_publications/publications/models.py:1215
 msgid "Determines where the identifier is defined and sourced from."
 msgstr "Geeft aan in welk systeem het kenmerk leeft en waar het vandaan komt."
 
-#: woo_publications/publications/models.py:641
-#: woo_publications/publications/models.py:1208
+#: woo_publications/publications/models.py:646
+#: woo_publications/publications/models.py:1219
 msgctxt "trait"
 msgid "identifier"
 msgstr "kenmerk"
 
-#: woo_publications/publications/models.py:642
-#: woo_publications/publications/models.py:1209
+#: woo_publications/publications/models.py:647
+#: woo_publications/publications/models.py:1220
 msgctxt "trait"
 msgid "identifiers"
 msgstr "kenmerken"
 
-#: woo_publications/publications/models.py:679
+#: woo_publications/publications/models.py:684
 msgid ""
 "The publication that this document belongs to. A publication may have zero "
 "or more documents."
@@ -2111,11 +2584,11 @@ msgstr ""
 "De publicatie waaronder dit document valt. Een publicatie kan nul of meer "
 "documenten bevatten."
 
-#: woo_publications/publications/models.py:702
+#: woo_publications/publications/models.py:707
 msgid "creation date"
 msgstr "creatiedatum"
 
-#: woo_publications/publications/models.py:704
+#: woo_publications/publications/models.py:709
 msgid ""
 "Date when the (physical) document came into existence. Not to be confused "
 "with the registration timestamp of the document - the creation date is "
@@ -2124,11 +2597,11 @@ msgstr ""
 "De datum waarop het document ontstaan is. Niet te verwarren met de "
 "registratiedatum - de creatiedatum valt typisch *voor* de registratiedatum."
 
-#: woo_publications/publications/models.py:710
+#: woo_publications/publications/models.py:715
 msgid "file format"
 msgstr "bestandsformaat"
 
-#: woo_publications/publications/models.py:713
+#: woo_publications/publications/models.py:718
 msgid ""
 "TODO - placeholder accepting anything, in the future this will be validated "
 "against a reference value list."
@@ -2136,25 +2609,25 @@ msgstr ""
 "TODO - placeholder accepting anything, in the future this will be validated "
 "against a reference value list."
 
-#: woo_publications/publications/models.py:719
+#: woo_publications/publications/models.py:724
 msgid "file name"
 msgstr "bestandsnaam"
 
-#: woo_publications/publications/models.py:721
+#: woo_publications/publications/models.py:726
 msgid "File name 'on disk' of the document, e.g. 'gelakt-verslag.pdf'."
 msgstr ""
 "Bestandsnaam 'op de harde schijf' van het document, bijvoorbeeld 'gelakt-"
 "verslag.pdf'."
 
-#: woo_publications/publications/models.py:727
+#: woo_publications/publications/models.py:732
 msgid "Size of the file on disk, in bytes."
 msgstr "Bestandsgrootte op de harde schijf, in bytes."
 
-#: woo_publications/publications/models.py:730
+#: woo_publications/publications/models.py:735
 msgid "source URL"
 msgstr "bron-URL"
 
-#: woo_publications/publications/models.py:734
+#: woo_publications/publications/models.py:739
 msgid ""
 "If the document originates from a Documenten API, this URL uniquely "
 "identifies the matching resource. The value is empty for manual uploads."
@@ -2163,7 +2636,7 @@ msgstr ""
 "een unieke identificatie voor de overeenkomstige resource. De waarde is leeg"
 " voor handmatige uploads."
 
-#: woo_publications/publications/models.py:748
+#: woo_publications/publications/models.py:753
 msgid ""
 "System timestamp reflecting when the document was registered in the "
 "database. Not to be confused with the creation date of the document, which "
@@ -2173,7 +2646,7 @@ msgstr ""
 "Niet te verwarren met de creatiedatum van de publicatie, die typisch *voor* "
 "de registratiedatum valt."
 
-#: woo_publications/publications/models.py:758
+#: woo_publications/publications/models.py:763
 msgid ""
 "System timestamp reflecting when the document was last modified in the "
 "database."
@@ -2181,78 +2654,78 @@ msgstr ""
 "Systeemdatum en -tijd wanneer het document laatst gewijzigd is in de "
 "database."
 
-#: woo_publications/publications/models.py:763
+#: woo_publications/publications/models.py:768
 msgid "metadata stripped on"
 msgstr "metadata verwijderd op"
 
-#: woo_publications/publications/models.py:765
+#: woo_publications/publications/models.py:770
 msgid "System timestamp reflecting when the document was stripped."
 msgstr ""
 "Systeemdatum en -tijd wanneer de metadata van het document weggehaald is."
 
-#: woo_publications/publications/models.py:769
+#: woo_publications/publications/models.py:774
 msgid "date of reception"
 msgstr "ontvangstdatum"
 
-#: woo_publications/publications/models.py:770
+#: woo_publications/publications/models.py:775
 msgid "The timestamp when the document is received by the organisatie."
 msgstr ""
 "Indien van toepassing, datum wanneer het document door of namens de "
 "organisatie in ontvangst is genomen."
 
-#: woo_publications/publications/models.py:775
+#: woo_publications/publications/models.py:780
 msgid "signed date"
 msgstr "datum ondertekening"
 
-#: woo_publications/publications/models.py:776
+#: woo_publications/publications/models.py:781
 msgid "The timestamp when the document is signed by the organisatie."
 msgstr ""
 "Indien van toepassing, datum waarop het document (door alle partijen) "
 "ondertekend is."
 
-#: woo_publications/publications/models.py:798
+#: woo_publications/publications/models.py:803
 msgid "Documents API Service"
 msgstr "Documenten API-service"
 
-#: woo_publications/publications/models.py:807
+#: woo_publications/publications/models.py:812
 msgid "document UUID"
 msgstr "document-UUID"
 
-#: woo_publications/publications/models.py:808
+#: woo_publications/publications/models.py:813
 msgid "The UUID of the API resource recorded in the Documenten API."
 msgstr ""
 "Het UUID van de API-resource zoals die in de Documenten API vastgelegd is."
 
-#: woo_publications/publications/models.py:815
+#: woo_publications/publications/models.py:820
 msgid "document lock"
 msgstr "documentvergrendelingscode"
 
-#: woo_publications/publications/models.py:819
+#: woo_publications/publications/models.py:824
 msgid ""
 "The lock value to be able to update this document in the Documents API."
 msgstr ""
 "De ontgrendelsleutel nodig voor updates aan het document in de Documenten "
 "API."
 
-#: woo_publications/publications/models.py:823
+#: woo_publications/publications/models.py:828
 msgid "upload completed"
 msgstr "documentupload voltooid"
 
-#: woo_publications/publications/models.py:826
+#: woo_publications/publications/models.py:831
 msgid "Marker to indicate if the upload to the Documenten API is finalized."
 msgstr ""
 "Markering om aan te geven of de upload naar de Documenten API afgerond is."
 
-#: woo_publications/publications/models.py:838
-#: woo_publications/publications/models.py:1190
+#: woo_publications/publications/models.py:843
+#: woo_publications/publications/models.py:1201
 msgid "document"
 msgstr "document"
 
-#: woo_publications/publications/models.py:839
+#: woo_publications/publications/models.py:844
 msgid "documents"
 msgstr "documenten"
 
-#: woo_publications/publications/models.py:845
+#: woo_publications/publications/models.py:853
 msgid ""
 "You must specify both the Documents API service and document UUID to "
 "identify a document."
@@ -2260,26 +2733,26 @@ msgstr ""
 "Je moet de Documenten API-service én het document-UUID allebei opgeven om "
 "naar een document te verwijzen."
 
-#: woo_publications/publications/models.py:1191
+#: woo_publications/publications/models.py:1202
 msgid "The document that this identifier identifies."
 msgstr "Het document geïdentificeerd door dit kenmerk."
 
-#: woo_publications/publications/models.py:1198
+#: woo_publications/publications/models.py:1209
 msgid ""
 "The identifier that (combined with bron) uniquely identifies the document."
 msgstr ""
 "De identificatie die (samen met de bron) het document uniek herleidbaar "
 "maakt."
 
-#: woo_publications/publications/models.py:1232
+#: woo_publications/publications/models.py:1243
 msgid "The publication that this access procedure belongs to."
 msgstr "De publicatie waar deze inzageprocedure bij hoort."
 
-#: woo_publications/publications/models.py:1236
+#: woo_publications/publications/models.py:1247
 msgid "announcement URL"
 msgstr "bekendmakings-URL"
 
-#: woo_publications/publications/models.py:1238
+#: woo_publications/publications/models.py:1249
 msgid ""
 "The online location where the announcement is published, for example on "
 "'officielebekendmakingen.nl'."
@@ -2287,15 +2760,15 @@ msgstr ""
 "De online locatie waar de bekendmaking gepubliceerd is, bijvoorbeeld op "
 "'officielebekendmakingen.nl'."
 
-#: woo_publications/publications/models.py:1246
+#: woo_publications/publications/models.py:1257
 msgid "The description of the announcement."
 msgstr "De toelichting bij de bekendmaking."
 
-#: woo_publications/publications/models.py:1249
+#: woo_publications/publications/models.py:1260
 msgid "available legal procedure"
 msgstr "beschikbaar rechtsmiddel"
 
-#: woo_publications/publications/models.py:1251
+#: woo_publications/publications/models.py:1262
 msgid ""
 "The legal procedure that a citizen can employ to oppose the (predisposed) "
 "decision."
@@ -2303,11 +2776,11 @@ msgstr ""
 "Het rechtsmiddel dat een burger kan inzetten tegen het (voorgenomen) "
 "besluit."
 
-#: woo_publications/publications/models.py:1258
+#: woo_publications/publications/models.py:1269
 msgid "legal notice URL"
 msgstr "reactieformulier-URL"
 
-#: woo_publications/publications/models.py:1260
+#: woo_publications/publications/models.py:1271
 msgid ""
 "The URL to the web form where citizens can submit the legal procedure. This "
 "field gets populated based on the 'available legal procedure' field and the "
@@ -2317,23 +2790,23 @@ msgstr ""
 "indienen. Als dit veld leeg gelaten wordt, dan wordt het ingevuld op basis "
 "van het veld 'beschikbaar rechtsmiddel' en de algemene instellingen."
 
-#: woo_publications/publications/models.py:1268
+#: woo_publications/publications/models.py:1279
 msgid "inzagetermijn in effect from"
 msgstr "datum begin inzagetermijn"
 
-#: woo_publications/publications/models.py:1269
+#: woo_publications/publications/models.py:1280
 msgid "The date when the inspection period starts."
 msgstr "De datum waarop de inzagetermijn begint."
 
-#: woo_publications/publications/models.py:1272
+#: woo_publications/publications/models.py:1283
 msgid "inzagetermijn in effect until"
 msgstr "datum einde inzagetermijn"
 
-#: woo_publications/publications/models.py:1280
+#: woo_publications/publications/models.py:1291
 msgid "automatically withdraw"
 msgstr "automatisch intrekken"
 
-#: woo_publications/publications/models.py:1282
+#: woo_publications/publications/models.py:1293
 msgid ""
 "When enabled, ensure that the publication gets redacted on the configured "
 "end date."
@@ -2341,11 +2814,11 @@ msgstr ""
 "Indien aangevinkt, wordt de publicatie op de ingestelde einddatum "
 "automatisch ingetrokken."
 
-#: woo_publications/publications/models.py:1289
+#: woo_publications/publications/models.py:1300
 msgid "access procedure"
 msgstr "inzageprocedure"
 
-#: woo_publications/publications/models.py:1290
+#: woo_publications/publications/models.py:1301
 msgid "access procedures"
 msgstr "inzageprocedures"
 
@@ -2464,6 +2937,27 @@ msgstr "Bestaande eigenaar (groep)"
 msgid "New owner groep"
 msgstr "Nieuwe eigenaar (groep)"
 
+#: woo_publications/templates/admin/token.html:8
+#, fuzzy
+#| msgid "token"
+msgid "Token"
+msgstr "token"
+
+#: woo_publications/templates/admin/token.html:16
+msgid ""
+"This token is only visible once, after you close the page you cannot view it"
+" again."
+msgstr ""
+
+#: woo_publications/templates/admin/token.html:21
+msgid "API key:"
+msgstr ""
+
+#: woo_publications/templates/api_index.html:8
+msgid ""
+"Technische API documentatie in de vorm van een Open API Specificatie (OAS)."
+msgstr ""
+
 #: woo_publications/templates/hijack/contrib/admin/button.html:6
 msgid "hijack"
 msgstr "overnemen"
@@ -2505,11 +2999,11 @@ msgstr "Inloggen met organisatieaccount"
 msgid "Contact support"
 msgstr "Contacteer support"
 
-#: woo_publications/urls.py:13 woo_publications/urls.py:14
+#: woo_publications/urls.py:15 woo_publications/urls.py:16
 msgid "GPP publications"
 msgstr "GPP-publicatiebank"
 
-#: woo_publications/urls.py:15
+#: woo_publications/urls.py:17
 msgid "GPP publications dashboard"
 msgstr "Dashboard GPP-publicatiebank"
 
@@ -2562,121 +3056,6 @@ msgstr "De bestandsgrootte is groter dan de toegestane {max_img_size}."
 #: woo_publications/conf/base.py:213
 msgid "GPP Publications"
 msgstr "GPP-Publicatiebank"
-
-#: woo_publications/conf/base.py:397
-msgid ""
-"\n"
-"## Documentation\n"
-"\n"
-"The GPP-Publications API enables client applications to consult and manage\n"
-"the publications of documents for transparency of governance. This API\n"
-"documentation contains three logical 'domains'.\n"
-"\n"
-"### Domains\n"
-"\n"
-"**Metadata**\n"
-"\n"
-"Publications and their related documents must have certain metadata attached\n"
-"to them. The metadata endpoints allow client applications to retrieve (and\n"
-"in some resources also create/update) the available metadata.\n"
-"\n"
-"* [Organisations](#tag/Organisaties): known government organisations, such\n"
-"  as municipalities, provices...\n"
-"* [Information categories](#tag/Informatiecategorieen): the prescribed\n"
-"  categories for the [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)\n"
-"  standard, optionally extended with organization-specific categories.\n"
-"* [Themes](#tag/Themas): a tree structure of parent/child themes to further\n"
-"  describe what publications are about\n"
-"\n"
-"**Publications**\n"
-"\n"
-"* [Publications](#tag/Publicaties): a publication is a logical unit of\n"
-"  information to be made public. It may contain one or more documents.\n"
-"  Metadata is typically attached to a publication rather than the contained\n"
-"  documents.\n"
-"* [Documents](#tag/Documenten): the actual files/documents that are being\n"
-"  made public and will be indexed in the search engine(s).\n"
-"\n"
-"**Catalogi API**\n"
-"\n"
-"The [Catalogi API](#tag/Catalogi-API) endpoint(s) are an implementation\n"
-"detail of how this API works. Client applications do not have to worry about\n"
-"them.\n"
-"\n"
-"They are required to be able to re-use the Documenten API for the actual\n"
-"document file storage.\n"
-"\n"
-"### Authentication\n"
-"\n"
-"**API key**\n"
-"\n"
-"The API endpoints require authentication, for which you need an API key. API\n"
-"keys are managed in the admin interface (see the functional documentation).\n"
-"\n"
-"Once you have an API key, ensure every request has the necessary header:\n"
-"\n"
-"    Authorization: Token my-example-api-key\n"
-"\n"
-"Replace `my-example-api-key` with your actual API key.\n"
-"\n"
-"**Audit headers**\n"
-"\n"
-"Additionally, most endpoints require request headers to be set for audit\n"
-"purposes:\n"
-"\n"
-"    Audit-User-ID: unique-identifier@example.com\n"
-"    Audit-User-Representation: Alice B. Tables\n"
-"    Audit-Remarks: Retrieving own publications\n"
-"\n"
-msgstr ""
-"\n"
-"## Documentatie\n"
-"\n"
-"De GPP-publicatiebank API stelt client-applicaties in staat om publicaties van documenten te raadplegen en te beheren in het kader van een open overheid. Deze API-documentatie bevat drie logische 'domeinen'.\n"
-"\n"
-"### Domeinen\n"
-"\n"
-"**Metadata**\n"
-"\n"
-"Publicaties en hun gerelateerde documenten moeten bepaalde metadata hebben. De metadata-endpoints stellen client-applicaties in staat om beschikbare metadata op te halen (en in sommige resources ook aan te maken of bij te werken).\n"
-"\n"
-"* [Organisaties](#tag/Organisaties): bekende overheidsorganisaties, zoals gemeentes, provincies...\n"
-"* [Informatiecategorieën](#tag/Informatiecategorieen): de voorgeschreven categorieën voor de [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)-standaard, optioneel uitgebreid met organisatiespecifieke categorieën.\n"
-"* [Thema's](#tag/Themas): een boomstructuur van ouder/kind-thema's om verder te beschrijven waar publicaties over gaan.\n"
-"\n"
-"**Publicaties**\n"
-"\n"
-"* [Publicaties](#tag/Publicaties): een publicatie is een logische eenheid van informatie die openbaar gemaakt moet worden - die kan één of meerdere documenten bevatten. Metadata wordt typisch gekoppeld aan de publicatie in plaats van aan de documenten die erin zitten.\n"
-"* [Documenten](#tag/Documenten): de daadwerkelijke bestanden/documenten die openbaar worden gemaakt en geïndexeerd in zoekmachines.\n"
-"\n"
-"**Catalogi API**\n"
-"\n"
-"De [Catalogi API](#tag/Catalogi-API)-eindpunten zijn een implementatiedetail van hoe deze API werkt. Client-applicaties hoeven hier niets mee te doen.\n"
-"Ze zijn nodig om de Documenten API te kunnen hergebruiken voor de daadwerkelijke opslag van bestanden.\n"
-"\n"
-"### Authenticatie\n"
-"\n"
-"**API-sleutel**\n"
-"\n"
-"De API-endpoints vereisen authenticatie waarvoor je een API-sleutel moet hebben. API-sleutels worden aangemaakt in de beheerinterface (zie de functionele documentatie).\n"
-"\n"
-"Wanneer je een API-sleutel hebt, dan moet je deze meesturen in elk verzoek in een request header:\n"
-"\n"
-"```\n"
-"Authorization: Token mijn-voorbeeld-api-sleutel\n"
-"```\n"
-"\n"
-"Vervang `mijn-voorbeeld-api-sleutel` door je eigen API-sleutel.\n"
-"\n"
-"**Audit-headers**\n"
-"\n"
-"Daarnaast vereisen de meeste endpoints dat er request headers worden meegestuurd voor de audit logs:\n"
-"\n"
-"```\n"
-"Audit-User-ID: unieke-identificatie@example.com\n"
-"Audit-User-Representation: Alice B. Tables\n"
-"Audit-Remarks: Eigen publicaties ophalen\n"
-"```\n"
 
 #: woo_publications/config/admin.py:62
 msgid ""
@@ -2855,10 +3234,6 @@ msgstr ""
 #~ msgid "The owner of this document from gpp-app or gpp-publicatiebank."
 #~ msgstr ""
 #~ "De eigenaar van dit document afgeleid van gpp-app of gpp-publicatiebank."
-
-#~ msgid "Returns a paginated result list of existing publications."
-#~ msgstr ""
-#~ "Geeft een lijst (met paginering) terug van alle bestaande publicaties."
 
 #~ msgid "WOO Publications"
 #~ msgstr "WOO-Publicatiebank"

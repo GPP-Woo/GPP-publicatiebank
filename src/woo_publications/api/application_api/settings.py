@@ -9,7 +9,7 @@ custom_settings = {
 
 The GPP-Publications API enables client applications to consult and manage
 the publications of documents for transparency of governance. This API
-documentation contains three logical 'domains'.
+documentation contains two logical 'domains'.
 
 ### Domains
 
