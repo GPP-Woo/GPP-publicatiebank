@@ -2682,7 +2682,7 @@ components:
           - $ref: '#/components/schemas/Eigenaar'
           readOnly: true
           nullable: true
-          description: De aanmaker van het document, afgeleid uit de audit-headers.
+          description: De aanmaker van het document, afgeleid van de publicatie.
         registratiedatum:
           type: string
           format: date-time
@@ -2834,7 +2834,7 @@ components:
           - $ref: '#/components/schemas/Eigenaar'
           readOnly: true
           nullable: true
-          description: De aanmaker van het document, afgeleid uit de audit-headers.
+          description: De aanmaker van het document, afgeleid van de publicatie.
         registratiedatum:
           type: string
           format: date-time
@@ -3019,7 +3019,7 @@ components:
           - $ref: '#/components/schemas/Eigenaar'
           readOnly: true
           nullable: true
-          description: De aanmaker van het document, afgeleid uit de audit-headers.
+          description: De aanmaker van het document, afgeleid van de publicatie.
         registratiedatum:
           type: string
           format: date-time
@@ -3664,7 +3664,7 @@ components:
           - $ref: '#/components/schemas/Eigenaar'
           readOnly: true
           nullable: true
-          description: De aanmaker van het document, afgeleid uit de audit-headers.
+          description: De aanmaker van het document, afgeleid van de publicatie.
         registratiedatum:
           type: string
           format: date-time
