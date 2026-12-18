@@ -18,7 +18,7 @@
     "homepage": "https://maykinmedia.nl",
     "devDependencies": {
         "@fortawesome/fontawesome-free": "^7.1.0",
-        "esbuild": "^0.27.3",
+        "esbuild": "^0.28.2",
         "esbuild-sass-plugin": "^3.6.0",
         "sass-embedded": "^1.97.3"
     }

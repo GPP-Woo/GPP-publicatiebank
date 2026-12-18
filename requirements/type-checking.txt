@@ -44,7 +44,7 @@ babel==2.17.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   sphinx
-beautifulsoup4==4.14.3
+beautifulsoup4==4.15.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -135,7 +135,7 @@ cssselect==1.3.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   pyquery
-django==5.2.18
+django==5.2.20
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -339,7 +339,7 @@ django-webtest==1.9.14
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-djangorestframework==3.18.1
+djangorestframework==3.18.3
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -738,7 +738,7 @@ sortedcontainers==2.4.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   hypothesis
-soupsieve==2.10
+soupsieve==4.1.5
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -808,7 +808,7 @@ tblib==3.2.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-tornado==6.5.10
+tornado==6.6.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt

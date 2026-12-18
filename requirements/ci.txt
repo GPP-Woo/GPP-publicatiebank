@@ -38,7 +38,7 @@ attrs==25.4.0
     #   referencing
 babel==2.17.0
     # via sphinx
-beautifulsoup4==4.14.3
+beautifulsoup4==4.15.0
     # via webtest
 billiard==4.2.4
     # via
@@ -119,7 +119,7 @@ cryptography==50.0.1
     #   webauthn
 cssselect==1.3.0
     # via pyquery
-django==5.2.18
+django==5.2.20
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -307,7 +307,7 @@ django-upgrade-check==1.1.0
     #   open-api-framework
 django-webtest==1.9.14
     # via -r requirements/test-tools.in
-djangorestframework==3.18.1
+djangorestframework==3.18.3
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -668,7 +668,7 @@ snowballstemmer==3.0.1
     # via sphinx
 sortedcontainers==2.4.0
     # via hypothesis
-soupsieve==2.10
+soupsieve==4.1.5
     # via beautifulsoup4
 sphinx==9.1.0
     # via
@@ -706,7 +706,7 @@ structlog==25.5.0
     #   django-structlog
 tblib==3.2.2
     # via -r requirements/test-tools.in
-tornado==6.5.10
+tornado==6.6.2
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
