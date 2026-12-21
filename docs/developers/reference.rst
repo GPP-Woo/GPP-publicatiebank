@@ -42,9 +42,9 @@ revoked, it is removed from the index again.
 Index operations (and by extension the interaction with GPP-zoeken) is done
 asynchronously using Celery tasks, after the database transaction is committed.
 
-A publication can have an inspection procedure ("inzageprocedure"). On the end date of
-its inspection period, the publication can be revoked automatically by a periodic
-Celery task, which is scheduled by Celery beat.
+A publication can have an access procedure ("inzageprocedure"). If its
+``automatischIntrekken`` flag is set, a periodic Celery task (scheduled by Celery beat)
+revokes the published publication on the end date of the inspection period.
 
 **Document types**
 

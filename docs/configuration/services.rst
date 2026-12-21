@@ -67,11 +67,9 @@ Configuration in the registration component
 
 8. Save the changes.
 
-.. note:: Since version 3.0.0, GPP-Publicatiebank also requires a
-   :ref:`Catalogi API <configuration_services_catalogi_api>`. The general configuration
-   can only be saved when the Documents API, Catalogi API and GPP-zoeken services are
-   all selected, so add the three services first and then fill out the general
-   configuration once.
+.. note:: The general configuration can only be saved with the Documents API,
+   :ref:`Catalogi API <configuration_services_catalogi_api>` and GPP-zoeken services
+   selected. Add all three services first.
 
 .. _configuration_services_catalogi_api:
 
@@ -113,14 +111,19 @@ Configuration in the registration component
 7. Fill out the form fields:
 
     - ``Catalogi API service``: select the service that you created in step 4.
-    - Leave ``Catalogus url`` and ``Default informatieobjecttype url`` empty, unless a
-      catalogus for the RSIN of the organisation already exists in the Catalogi API. In
-      that case, enter the URL of that catalogus, but still leave
-      ``Default informatieobjecttype url`` empty.
+    - Leave ``Catalogus url`` and ``Default informatieobjecttype url`` empty: saving
+      fills them in. Only if the Catalogi API already has a catalogus with domain
+      ``GPP`` for the organisation RSIN, enter its URL in ``Catalogus url``. A Catalogi
+      API allows one catalogus per domain and RSIN.
 
-8. Save the changes. The catalogus and default informatieobjecttype are created, and in
-   the background every information category gets its own informatieobjecttype and the
-   existing documents are updated. A Celery worker must be running for this.
+8. Save the changes. This creates the catalogus and the default informatieobjecttype.
+   In the background, a Celery worker then gives every information category its own
+   informatieobjecttype and updates the existing documents.
+
+   If the admin shows an error instead, fix the cause and save again. Usually the
+   service can't be reached, the ``catalogi.*`` scopes are missing (see
+   :ref:`installation_requirements_catalogi_api`), or the catalogus from step 7 already
+   exists.
 
 9. Check the information categories: navigate to **Metadata** > **Information
    categories** and click **View API resource URLs**. Every information category should
@@ -128,29 +131,22 @@ Configuration in the registration component
    category and save it again. Once all of them have a URL, the **Sync Document API**
    button appears, which updates the existing documents again if that was interrupted.
 
-.. warning:: Until the Catalogi API is configured, document uploads fail. Direct uploads
-   fail with an HTTP 500 error, uploads from a URL fail in the background task.
+.. warning:: Until the Catalogi API is set up, document uploads fail.
 
 **Using the management command**
 
-With Open Zaak, the ``setup_catalogi_api`` management command performs these steps for
-you on an installation that was upgraded from 2.x. On a new installation the general
-configuration can't be saved without a Catalogi API service, so follow the steps above
-instead. Run the command in a container (or Kubernetes pod) of GPP-publicatiebank:
+On an installation upgraded from 2.x, you can run the ``setup_catalogi_api`` management
+command instead of steps 1 to 8, in a container (or Kubernetes pod) of
+GPP-publicatiebank:
 
 .. code-block:: bash
 
     python src/manage.py setup_catalogi_api
 
-If no Catalogi API service is configured yet, it creates one from the Documents API
-service, with the same credentials, and selects it in the global configuration. It then
-runs the same setup as saving the global configuration. Requirements:
-
-* The Documents API service is configured in the global configuration and its API root
-  ends with ``/documenten/api/v1/`` (Open Zaak).
-* The organisation RSIN is set in the global configuration.
-* The Catalogi API is not set up yet - the command stops if both the catalogus URL and
-  the default informatieobjecttype URL are already filled in.
+If no Catalogi API service is selected yet, the command creates one from the Documents
+API service, with the same credentials and ``/catalogi/api/v1/`` instead of
+``/documenten/api/v1/`` in the API root. This only works if one system provides both
+APIs at those paths, as Open Zaak does.
 
 GPP-Zoeken configuration
 ------------------------

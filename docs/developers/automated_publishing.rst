@@ -24,8 +24,7 @@ as:
        "Documenten API", or:
     #. Upload the binary file content of the document.
 
-#. Optionally, register an inspection procedure ("inzageprocedure") for the
-   publication.
+#. Optionally, register an access procedure ("inzageprocedure") for the publication.
 #. Publish the publication, or point an end-user to the GPP-app to finalize the details
    and publish it.
 #. GPP-Publicatiebank sends it to the search index and makes it available for citizens.
@@ -103,12 +102,12 @@ For the remaining metadata properties:
    always has the owner of its publication. Values sent on create or update are ignored,
    and the ``eigenaar`` filter of the documents list has been removed.
 
-Registering an inspection procedure
-===================================
+Registering an access procedure
+===============================
 
 API operation: ``inzageprocedureCreate``.
 
-A publication can have one inspection procedure ("inzageprocedure"), which records how
+A publication can have one access procedure ("inzageprocedure"), which records how
 and until when citizens can respond to the (intended) decision: the announcement URL,
 an explanation, the available legal remedy (``zienswijze`` or ``bezwaar``), the reaction
 form URL and the inspection period.
@@ -121,7 +120,7 @@ form URL and the inspection period.
 * With ``automatischIntrekken``, the publication is revoked automatically on the end
   date of the inspection period, shortly after midnight.
 
-The inspection procedure is also included (read-only) in the ``Publicatie`` resource.
+The access procedure is also included (read-only) in the ``Publicatie`` resource.
 
 Publish the ``Publicatie``
 ==========================

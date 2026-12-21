@@ -31,7 +31,7 @@ De 17 *informatiecategorieën* zijn opgenomen in de landelijke waardelijst `Woo 
 
 In het publicatiebank-component leggen we de *informatiecategorieën* vast op de *publicatie*. Dezelfde *informatiecategorieën* gelden voor de daaraan gekoppelde *documenten*.
 
-Elke *informatiecategorie* heeft een eigen *informatieobjecttype* in de Catalogi API (bijvoorbeeld die van Open Zaak). De Documenten API vereist dat elk document een informatieobjecttype heeft; de documenten van een *publicatie* krijgen het informatieobjecttype van de informatiecategorie van die publicatie. Heeft de publicatie meerdere informatiecategorieën, dan wordt de eerste gebruikt. Het informatieobjecttype wordt automatisch aangemaakt wanneer een informatiecategorie wordt aangemaakt, mits de Catalogi API is ingesteld in de :ref:`algemene instellingen <admin_configuratie_index_alg_inst>`.
+Elke *informatiecategorie* heeft een eigen *informatieobjecttype* in de Catalogi API (bijvoorbeeld die van Open Zaak). De Documenten API vereist dat elk document een informatieobjecttype heeft; de documenten van een *publicatie* krijgen het informatieobjecttype van de informatiecategorie van die publicatie. Heeft de publicatie meerdere informatiecategorieën, dan wordt de eerste gebruikt. Heeft de publicatie (nog) geen informatiecategorie, zoals bij een concept, dan krijgen de documenten het standaard-informatieobjecttype uit de algemene instellingen. Het informatieobjecttype wordt automatisch aangemaakt wanneer een informatiecategorie wordt aangemaakt, mits de Catalogi API is ingesteld in de :ref:`algemene instellingen <admin_configuratie_index_alg_inst>`.
 
 .. warning:: Let op! Bij gebruik van het GPP-burgerportaal zullen zelf-toegevoegde informatiecategorieën op de landelijke `Generieke Woo-voorziening (GWV)`_ getoond worden als de informatiecategorie "inspanningsverplichting art 3.1 Woo". De GWV ondersteunt immers alleen de landelijke waardelijst.
 
@@ -87,10 +87,10 @@ Op een informatiecategorie zijn de volgende gegevens beschikbaar. Op het scherm 
 
 **Catalogi API**
 
-* ``Informatieobjecttype-URL``. De URL van het informatieobjecttype van deze *informatiecategorie* in de Catalogi API. Deze wordt automatisch ingevuld. Bij zelf-toegevoegde informatiecategorieën kan deze handmatig gecorrigeerd worden; bij informatiecategorieën uit de waardelijst is dit veld niet te wijzigen.
+* ``Informatieobjecttype-URL``. De URL van het informatieobjecttype van deze *informatiecategorie* in de Catalogi API. Deze wordt automatisch ingevuld.
 * ``Informatieobjecttype-UUID``. Het UUID van het informatieobjecttype in de Catalogi API. Ook dit veld wordt automatisch ingevuld.
 
-De ``Informatieobjecttype-URL`` en de ``Informatieobjecttype-UUID`` horen bij elkaar: vul ze allebei in of laat ze allebei leeg. Laat je ze allebei leeg bij het opslaan, dan wordt op de achtergrond het informatieobjecttype met de naam van de informatiecategorie opgezocht in de Catalogi API, of aangemaakt als het nog niet bestaat.
+Bij zelf-toegevoegde informatiecategorieën kunnen beide velden handmatig gecorrigeerd worden; bij informatiecategorieën uit de waardelijst zijn ze niet te wijzigen. De ``Informatieobjecttype-URL`` en de ``Informatieobjecttype-UUID`` horen bij elkaar: vul ze allebei in of laat ze allebei leeg. Laat je ze allebei leeg bij het opslaan, dan wordt op de achtergrond het informatieobjecttype met de naam van de informatiecategorie opgezocht in de Catalogi API, of aangemaakt als het nog niet bestaat.
 
 .. _admin_metadata_index_information_categories_iot:
 
@@ -101,7 +101,9 @@ Via de knop **Toon API-resource-URLs** op het beheerscherm van de *informatiecat
 
 Deze URL's heb je nodig wanneer je in de Documenten API (bijvoorbeeld in Open Zaak) autorisaties per informatieobjecttype instelt voor de GPP-publicatiebank. Vergeet daarbij niet ook het standaard-informatieobjecttype uit de :ref:`algemene instellingen <admin_configuratie_index_alg_inst>` te autoriseren. Zie ook :ref:`installation_requirements`.
 
-Hebben alle *informatiecategorieën* een informatieobjecttype, dan staat rechtsboven ook de knop **Documenten API synchroniseren**. Hiermee wordt op de achtergrond het informatieobjecttype van alle bestaande documenten in de Documenten API aangepast naar het informatieobjecttype van hun informatiecategorie. Gebruik deze knop wanneer de automatische synchronisatie, bijvoorbeeld na een upgrade naar versie 3.0.0, onderbroken is.
+Hebben alle *informatiecategorieën* een informatieobjecttype, dan staat rechtsboven ook de knop **Documenten API synchroniseren**. Hiermee wordt op de achtergrond het informatieobjecttype van alle bestaande documenten in de Documenten API aangepast naar het informatieobjecttype van hun informatiecategorie.
+
+.. warning:: Gebruik deze knop alleen wanneer de automatische synchronisatie, bijvoorbeeld na een upgrade naar versie 3.0.0, onderbroken is. De knop werkt elk document in de Documenten API opnieuw bij, wat bij veel documenten lang duurt.
 
 .. note:: Zolang niet alle *informatiecategorieën* een informatieobjecttype hebben, is de knop **Documenten API synchroniseren** niet zichtbaar. Controleer dan of de Catalogi API goed is ingesteld en of er een Celery worker draait. Open daarna elke informatiecategorie zonder URL en sla deze opnieuw op: het informatieobjecttype wordt dan alsnog op de achtergrond aangemaakt.
 
