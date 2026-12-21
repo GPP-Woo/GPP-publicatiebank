@@ -1291,8 +1291,10 @@ msgid "owner"
 msgstr "eigenaar"
 
 #: woo_publications/publications/api/serializers/document.py:104
-msgid "The creator of the document, derived from the audit headers."
-msgstr "De aanmaker van het document, afgeleid uit de audit-headers."
+msgid "The owner of the publication this document belongs to. Read-only."
+msgstr ""
+"De eigenaar van de publicatie waar dit document bij hoort. Kan niet zelf "
+"ingevuld worden."
 
 #: woo_publications/publications/api/serializers/document.py:109
 msgid "The document identifiers attached to this document."
