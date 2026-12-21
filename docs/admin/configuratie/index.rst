@@ -64,8 +64,6 @@ worden weergegeven.
 
 * ``RSIN organisatie``. Het RSIN van de default organisatie (in de praktijk: de gemeente) die
   de bronhouder is van de te publiceren documenten. Deze wordt gebruikt wanneer op de :ref:`organisatie <admin_metadata_index_organisations>` geen RSIN is ingevuld.
-  Het RSIN moet ingevuld zijn voordat de Catalogi API ingesteld kan worden, omdat de
-  catalogus voor dit RSIN aangemaakt wordt.
 
 * ``GPP-zoeken service``. Een keuzemenu om de relevante
   :ref:`service <admin_configuratie_index_services>` met verbindingsparameters te
@@ -104,9 +102,11 @@ worden weergegeven.
 * ``Catalogus-URL``. De URL van de catalogus in de Catalogi API. Laat je dit veld leeg,
   dan wordt de catalogus bij het opslaan automatisch aangemaakt.
 
-  Een Catalogi API staat maar één catalogus per RSIN toe. Bestaat er al een catalogus
-  voor het RSIN van de organisatie, bijvoorbeeld omdat je terugwisselt naar een eerder
-  gebruikte service, dan moet je de URL van die catalogus zelf invullen.
+  Een Catalogi API staat per RSIN maar één catalogus met hetzelfde domein toe, en de
+  GPP-publicatiebank gebruikt het domein ``GPP``. Bestaat die catalogus al voor het RSIN
+  van de organisatie, bijvoorbeeld omdat je terugwisselt naar een eerder gebruikte
+  service, dan moet je de URL ervan zelf invullen. Anders geeft het opslaan een
+  foutmelding.
 
 * ``Standaard-informatieobjecttype-URL``. De URL van het informatieobjecttype voor
   documenten van een :ref:`publicatie <admin_publicaties_index_publicaties>` zonder

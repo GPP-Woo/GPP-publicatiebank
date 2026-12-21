@@ -19,10 +19,8 @@ for anything other than testing. For example, it includes:
 * Admin superuser credentials (``admin`` / ``admin``).
 * An API key ``insecure-ea1a8d297e3b2d3313b8a30b18959c3``.
 
-Besides GPP-publicatiebank (``web``, ``celery``, ``celery-beat`` and ``celery-flower``),
-the stack contains a PostgreSQL database, Redis, Open Zaak (which provides the Documents
-API and the Catalogi API) and the GPP-zoeken API. Elasticsearch is not configured in
-this dev stack.
+Besides GPP-publicatiebank and its Celery processes, the stack runs PostgreSQL, Redis,
+Open Zaak (Documents API and Catalogi API) and GPP-zoeken (without Elasticsearch).
 
 .. _`WSL`: https://docs.microsoft.com/en-us/windows/wsl/
 
@@ -57,9 +55,8 @@ Getting started
       docker compose up
 
 
-   Docker creates the network, the volumes and the containers of the stack and then
-   shows their logs. The first start takes a while, because the images are downloaded
-   and the database migrations are applied.
+   The first start takes a while: Docker downloads the images and the databases are
+   migrated.
 
 3. Navigate to ``http://127.0.0.1:8000/admin/``, where you can log in with the
    ``admin`` username and ``admin`` password.

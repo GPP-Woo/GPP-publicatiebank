@@ -24,12 +24,13 @@ What you'll need
 Configuration for the Authorisations API
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Every document in the Documents API has a document type ("informatieobjecttype").
+Permissions to the Documents API are granted per document type ("informatieobjecttype").
 The Woo Publications component gives every
 :ref:`information category <admin_metadata_index_information_categories>` its own
-informatieobjecttype in the :ref:`Catalogi API <installation_requirements_catalogi_api>`,
-and documents get the informatieobjecttype of the (first) information category of their
-publication. The permissions to the Documents API are based on these document types.
+informatieobjecttype in the :ref:`Catalogi API <installation_requirements_catalogi_api>`.
+A document gets the informatieobjecttype of the first information category of its
+publication, or the default informatieobjecttype if the publication has none, e.g. a
+concept.
 
 **Permission scopes**
 
@@ -39,14 +40,10 @@ publication. The permissions to the Documents API are based on these document ty
 * ``documenten.verwijderen``
 * ``documenten.lock``
 
-Woo Publications requires the scopes listed above, for all informatieobjecttypen of the
-information categories and for the default informatieobjecttype (see below). It reads
-documents to serve downloads, creates and updates documents, locks and unlocks documents
-for (large file) uploads, and deletes documents when they are deleted in Woo
-Publications.
-
-.. tip:: In Open Zaak, an application with "heeft alle autorisaties" (all permissions)
-   doesn't need permissions per informatieobjecttype.
+Woo Publications requires these scopes for the informatieobjecttypen of all information
+categories and for the default informatieobjecttype. It reads documents to serve
+downloads, creates and updates documents, locks and unlocks documents for (large file)
+uploads, and deletes documents when they are deleted in Woo Publications.
 
 The API resource URLs of the informatieobjecttypen are available on a page in the
 admin, once the Catalogi API is configured. Navigate to **Admin** > **Metadata** >
@@ -84,8 +81,6 @@ What you'll need
 ~~~~~~~~~~~~~~~~
 
 * Configure the :ref:`Catalogi API service <configuration_services_catalogi_api>`.
-* The organisation RSIN must be set in the global configuration - the catalogus is
-  created for this RSIN.
 * With Open Zaak, the Catalogi API (ZTC) component must be enabled.
 
 .. warning:: Since version 3.0.0, the Catalogi API is required. Until it is configured,
@@ -99,9 +94,9 @@ Configuration for the Authorisations API
 * ``catalogi.lezen``
 * ``catalogi.schrijven``
 
-Woo Publications creates a catalogus, a default informatieobjecttype for documents of
-publications without an information category, and an informatieobjecttype for every
-information category.
+Woo Publications creates a catalogus (domain ``GPP``, for the organisation RSIN), a
+default informatieobjecttype for documents of publications without an information
+category, and an informatieobjecttype for every information category.
 
 When you grant the Documents API permissions per document type, include the default
 informatieobjecttype. Its URL is shown in the global configuration
