@@ -2,7 +2,79 @@ openapi: 3.0.3
 info:
   title: GPP Publications - Reuse API
   version: 1.0.0
-  description: TODO
+  description: |2
+
+    ## Documentatie
+
+    De hergebruik-API van de GPP-publicatiebank geeft leestoegang tot de
+    gepubliceerde informatie: publicaties, hun documenten en de metadata die ze
+    beschrijft. Deze API-documentatie bevat twee logische 'domeinen'.
+
+    ### Domeinen
+
+    **Metadata**
+
+    Publicaties en hun gerelateerde documenten moeten bepaalde metadata hebben.
+    De metadata-endpoints stellen client-applicaties in staat om die op te
+    halen.
+
+    * [Organisaties](#tag/Organisaties): bekende overheidsorganisaties, zoals
+      gemeentes, provincies...
+    * [Informatiecategorieën](#tag/Informatiecategorieen): de voorgeschreven
+      categorieën voor de
+      [DiWoo](https://standaarden.overheid.nl/diwoo/metadata)-standaard,
+      optioneel uitgebreid met organisatiespecifieke categorieën.
+
+    **Publicaties**
+
+    * [Publicaties](#tag/Publicaties): een publicatie is een logische eenheid
+      van informatie die openbaar gemaakt moet worden - die kan één of meerdere
+      documenten bevatten. Metadata wordt typisch gekoppeld aan de publicatie
+      in plaats van aan de documenten die erin zitten.
+    * [Documenten](#tag/Documenten): de daadwerkelijke bestanden/documenten die
+      openbaar worden gemaakt. Downloads ondersteunen voorwaardelijke
+      verzoeken: stuur de `ETag` van een eerdere download mee in
+      `If-None-Match`; is het bestand niet gewijzigd, dan krijg je
+      `304 Not Modified` zonder de inhoud.
+    * [Onderwerpen](#tag/Onderwerpen): maatschappelijk relevante kwesties waar
+      meerdere publicaties aan gekoppeld zijn.
+
+    ### Authenticatie
+
+    **API-sleutel**
+
+    Elk verzoek heeft een API-sleutel nodig, tenzij de organisatie die hier
+    publiceert verzoeken zonder sleutel toestaat. Een sleutel vraag je aan bij
+    die organisatie. Een sleutel kan een einddatum hebben.
+
+    Wanneer je een API-sleutel hebt, dan moet je deze meesturen in elk verzoek
+    in een request header:
+
+    ```
+    Authorization: Token mijn-voorbeeld-api-sleutel
+    ```
+
+    Vervang `mijn-voorbeeld-api-sleutel` door je eigen API-sleutel.
+
+    Zonder sleutel laat je de `Authorization`-header weg. Elke andere waarde
+    dan `Token` met een geldige sleutel krijgt `401 Unauthorized`, ook als
+    verzoeken zonder sleutel zijn toegestaan: een onbekende of verlopen
+    sleutel, of een ander schema zoals `Bearer`.
+
+    ### Limieten
+
+    Verzoeken met een API-sleutel hebben een limiet per sleutel, verzoeken
+    zonder sleutel een limiet per IP-adres. Beide limieten hangen af van de
+    installatie, meestal is de limiet voor een sleutel hoger.
+
+    Boven de limiet krijg je `429 Too Many Requests`.
+
+    Als de server het druk heeft, kan hij eerst de eigen toepassingen van de
+    organisatie bedienen, dan verzoeken met een sleutel. Andere verzoeken
+    krijgen `503 Service Unavailable`.
+
+    Bij allebei zit een `Retry-After`-header: het aantal seconden dat je moet
+    wachten.
   contact:
     url: https://github.com/GPP-Woo/GPP-publicatiebank
     email: support@maykinmedia.nl
@@ -297,7 +369,7 @@ paths:
   /publicaties:
     get:
       operationId: publicatiesList
-      description: Returns a paginated result list of existing publications.
+      description: Geeft een lijst (met paginering) terug van alle bestaande publicaties.
       summary: Alle beschikbare publicaties.
       parameters:
       - name: cursor
