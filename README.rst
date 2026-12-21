@@ -2,7 +2,7 @@
 Openbare Documenten Registratie
 ===============================
 
-:Version: 3.0.0
+:Version: 3.1.0-rc.0
 :Source: https://github.com/GPP-Woo/GPP-publicatiebank
 :Keywords: WOO, Openbare Documenten, NL, Open Data
 
@@ -42,12 +42,18 @@ API specificatie
 
 |oas|
 
+Applicatie-API
+--------------
+
 ==============  ==============  =============================
 Versie          Release datum   API specificatie
 ==============  ==============  =============================
-latest          n/a             `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/main/src/woo_publications/api/openapi.yaml>`_,
-                                `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/main/src/woo_publications/api/openapi.yaml>`_,
-                                (`verschillen <https://github.com/GPP-Woo/GPP-publicatiebank/compare/3.0.1..main>`_)
+latest          n/a             `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/main/src/woo_publications/api/application_api/openapi.yaml>`_,
+                                `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/main/src/woo_publications/api/application_api/openapi.yaml>`_,
+                                (`verschillen <https://github.com/GPP-Woo/GPP-publicatiebank/compare/3.1.0-rc.0..main>`_)
+3.1.0           2026-12-22      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/3.1.0-rc.0/src/woo_publications/api/application_api/openapi.yaml>`_,
+                                `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/3.1.0-rc.0/src/woo_publications/api/application_api/openapi.yaml>`_,
+                                (`verschillen <https://github.com/GPP-Woo/GPP-publicatiebank/compare/3.0.1..3.1.0-rc.0>`_)
 3.0.1           2026-12-07      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/3.0.1/src/woo_publications/api/openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/3.0.1/src/woo_publications/api/openapi.yaml>`_,
                                 (`verschillen <https://github.com/GPP-Woo/GPP-publicatiebank/compare/3.0.0..3.0.1>`_)
@@ -65,6 +71,19 @@ latest          n/a             `ReDoc <https://redocly.github.io/redoc/?url=htt
                                 (`verschillen <https://github.com/GPP-Woo/GPP-publicatiebank/compare/1.0.0-rc.0..1.2.0>`_)
 1.0.0           2024-12-12      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/1.0.0-rc.0/src/woo_publications/api/openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/1.0.0-rc.0/src/woo_publications/api/openapi.yaml>`_
+==============  ==============  =============================
+
+Hergebruik-API
+--------------
+
+==============  ==============  =============================
+Versie          Release datum   API specificatie
+==============  ==============  =============================
+latest          n/a             `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/main/src/woo_publications/api/reuse_api/openapi.yaml>`__,
+                                `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/main/src/woo_publications/api/reuse_api/openapi.yaml>`__,
+                                (`verschillen <https://github.com/GPP-Woo/GPP-publicatiebank/compare/3.1.0-rc.0..main>`__)
+1.0.0           2026-12-22      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/3.1.0-rc.0/src/woo_publications/api/reuse_api/openapi.yaml>`__,
+                                `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/GPP-Woo/GPP-publicatiebank/3.1.0-rc.0/src/woo_publications/api/reuse_api/openapi.yaml>`__
 ==============  ==============  =============================
 
 Zie: `Alle versies en wijzigingen <https://github.com/GPP-Woo/GPP-publicatiebank/blob/main/CHANGELOG.rst>`_
