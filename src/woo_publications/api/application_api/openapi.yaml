@@ -821,7 +821,7 @@ paths:
         schema:
           type: string
         description: |+
-          ETags from earlier downloads of this document. If the content still matches one of them, the response is 304 Not Modified without a body; otherwise it is 200 with the content.
+          ETags van eerdere downloads van dit document. Komt de inhoud nog overeen met een daarvan, dan is het antwoord 304 Not Modified zonder inhoud; anders is het 200 met de inhoud.
 
         examples:
           SingularETags:
@@ -855,8 +855,8 @@ paths:
             ETag:
               schema:
                 type: string
-              description: Entity tag of this version of the document. It changes
-                whenever the content changes.
+              description: Entity tag van deze versie van het document. Deze verandert
+                zodra de inhoud verandert.
               required: true
             Cache-Control:
               schema:
@@ -874,7 +874,8 @@ paths:
               schema:
                 type: string
               description: '`public, must-revalidate, max-age=0`'
-          description: Not modified - the content still matches an ETag from `If-None-Match`.
+          description: Niet gewijzigd - de inhoud komt nog overeen met een ETag uit
+            `If-None-Match`.
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.
         '502':

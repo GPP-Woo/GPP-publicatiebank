@@ -100,7 +100,7 @@ paths:
         schema:
           type: string
           format: date-time
-        description: Filter on altered items after or on the given value.
+        description: Filter op items die gewijzigd zijn op of na de opgegeven waarde.
       tags:
       - Documenten
       security:
@@ -151,7 +151,7 @@ paths:
         schema:
           type: string
         description: |+
-          ETags from earlier downloads of this document. If the content still matches one of them, the response is 304 Not Modified without a body; otherwise it is 200 with the content.
+          ETags van eerdere downloads van dit document. Komt de inhoud nog overeen met een daarvan, dan is het antwoord 304 Not Modified zonder inhoud; anders is het 200 met de inhoud.
 
         examples:
           SingularETags:
@@ -186,8 +186,8 @@ paths:
             ETag:
               schema:
                 type: string
-              description: Entity tag of this version of the document. It changes
-                whenever the content changes.
+              description: Entity tag van deze versie van het document. Deze verandert
+                zodra de inhoud verandert.
               required: true
             Cache-Control:
               schema:
@@ -205,15 +205,16 @@ paths:
               schema:
                 type: string
               description: '`public, must-revalidate, max-age=0`'
-          description: Not modified - the content still matches an ETag from `If-None-Match`.
+          description: Niet gewijzigd - de inhoud komt nog overeen met een ETag uit
+            `If-None-Match`.
         '409':
           description: Conflict - het document is (nog) niet beschikbaar voor download.
         '502':
           description: Bad gateway - kon de inhoud niet streamen.
         '404':
-          description: Not found - the document does not exist or is not published.
+          description: Niet gevonden - het document bestaat niet of is niet gepubliceerd.
         '410':
-          description: Gone - the document has been revoked.
+          description: Niet langer beschikbaar - het document is ingetrokken.
   /informatiecategorieen:
     get:
       operationId: informatiecategorieenList
@@ -281,7 +282,7 @@ paths:
         schema:
           type: string
           format: date-time
-        description: Filter on altered items after or on the given value.
+        description: Filter op items die gewijzigd zijn op of na de opgegeven waarde.
       tags:
       - Onderwerpen
       security:
@@ -383,7 +384,7 @@ paths:
         schema:
           type: string
           format: date-time
-        description: Filter on altered items after or on the given value.
+        description: Filter op items die gewijzigd zijn op of na de opgegeven waarde.
       tags:
       - Publicaties
       security:
@@ -531,7 +532,7 @@ components:
           type: string
           format: uri
           readOnly: true
-          description: URL to download the binary contents of the document.
+          description: URL om de binaire inhoud van het document te downloaden.
       required:
       - creatiedatum
       - downloadUrl
