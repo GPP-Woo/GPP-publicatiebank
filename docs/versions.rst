@@ -19,21 +19,23 @@ version bump of the backend.
 Backend and API
 ---------------
 
-The backend contains the storage and exposes the API.
+The backend contains the storage and exposes the APIs.
 
-.. table:: API version offered by backend version
+.. table:: API versions offered by backend version
    :widths: auto
 
-   =============== ===========
-   Backend version API version
-   =============== ===========
-   3.0.0           3.0.0
-   2.1.0           2.1.0
-   2.0.0           2.0.0
-   1.2.0           1.1.0
-   1.1.0           1.0.0
-   1.0.0           1.0.0
-   =============== ===========
+   =============== =============== ===========
+   Backend version Application API Reuse API
+   =============== =============== ===========
+   3.1.0-rc.0      3.1.0           1.0.0
+   3.0.1           3.0.1           n/a
+   3.0.0           3.0.0           n/a
+   2.1.0           2.1.0           n/a
+   2.0.0           2.0.0           n/a
+   1.2.0           1.1.0           n/a
+   1.1.0           1.0.0           n/a
+   1.0.0           1.0.0           n/a
+   =============== =============== ===========
 
 Compatibility and requirements
 ------------------------------
